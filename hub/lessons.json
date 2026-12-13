@@ -1,0 +1,243 @@
+[
+{
+  "day": 1,
+  "season": "Mùa 1 · Quán cà phê Seoul",
+  "title": "Chỗ này có ai ngồi chưa?",
+  "ko": {
+    "ep": "Tập 1 · Minh kể",
+    "char": "Minh", "g": "m",
+    "lines": [
+      {"t": "안녕하세요. 저는 민이에요.", "p": "안녕하세요. 저는 미니에요.", "r": "annyeonghaseyo. jeoneun Minieyo.", "vi": "Xin chào. Tôi là Minh."},
+      {"t": "저는 베트남 사람이에요.", "p": "저는 베트남 사라미에요.", "r": "jeoneun Beteunam saramieyo.", "vi": "Tôi là người Việt Nam."},
+      {"t": "지금 서울에서 일해요.", "p": "지금 서우레서 이래요.", "r": "jigeum Seoureseo ilhaeyo.", "vi": "Bây giờ tôi làm việc ở Seoul."},
+      {"t": "오늘 카페에서 친구를 만나요.", "p": "오늘 카페에서 친구를 만나요.", "r": "oneul kapeeseo chingureul mannayo.", "vi": "Hôm nay tôi gặp bạn ở quán cà phê."},
+      {"t": "그런데 친구가 아직 안 와요.", "p": "그런데 친구가 아직 안 와요.", "r": "geureonde chinguga ajik an wayo.", "vi": "Nhưng bạn tôi vẫn chưa đến."},
+      {"t": "그때 어떤 여자가 물어요. \"여기 자리 있어요?\"", "p": "그때 어떤 여자가 무러요. 여기 자리 이써요?", "r": "geuttae eotteon yeojaga mureoyo. \"yeogi jari isseoyo?\"", "vi": "Lúc đó, một cô gái hỏi: \"Chỗ này có ai ngồi chưa?\""}
+    ],
+    "q": {"q": "Ở câu cuối, ai hỏi Minh?", "opts": ["Một cô gái lạ", "Bạn của Minh", "Nhân viên quán"], "a": 0},
+    "core": [
+      {"w": "안녕하세요", "r": "annyeonghaseyo", "vi": "xin chào", "hv": "安寧 · an ninh (nghĩa gốc: bình an)"},
+      {"w": "저", "r": "jeo", "vi": "tôi (khiêm nhường, lịch sự)", "hv": ""},
+      {"w": "사람", "r": "saram", "vi": "người", "hv": ""},
+      {"w": "지금", "r": "jigeum", "vi": "bây giờ", "hv": "只今 · chỉ kim"},
+      {"w": "일하다", "r": "ilhada", "vi": "làm việc", "hv": ""},
+      {"w": "친구", "r": "chingu", "vi": "bạn bè", "hv": "親舊 · thân cựu"},
+      {"w": "만나다", "r": "mannada", "vi": "gặp", "hv": ""},
+      {"w": "자리", "r": "jari", "vi": "chỗ ngồi", "hv": ""}
+    ],
+    "extra": [
+      {"w": "베트남", "r": "Beteunam", "vi": "Việt Nam"},
+      {"w": "서울", "r": "Seoul", "vi": "Seoul"},
+      {"w": "오늘", "r": "oneul", "vi": "hôm nay"},
+      {"w": "카페", "r": "kape", "vi": "quán cà phê"},
+      {"w": "그런데", "r": "geureonde", "vi": "nhưng mà"},
+      {"w": "아직", "r": "ajik", "vi": "vẫn (chưa)"},
+      {"w": "안", "r": "an", "vi": "không (đứng trước động từ)"},
+      {"w": "와요 (오다)", "r": "wayo", "vi": "đến"},
+      {"w": "그때", "r": "geuttae", "vi": "lúc đó"},
+      {"w": "어떤", "r": "eotteon", "vi": "(một người) nào đó"},
+      {"w": "여자", "r": "yeoja", "vi": "cô gái, phụ nữ", "hv": "女子 · nữ tử"},
+      {"w": "물어요 (묻다)", "r": "mureoyo", "vi": "hỏi"},
+      {"w": "여기", "r": "yeogi", "vi": "ở đây"},
+      {"w": "있어요 (있다)", "r": "isseoyo", "vi": "có"}
+    ],
+    "notes": [
+      "민이에요 đọc là [미니에요]: phụ âm cuối ㄴ nối sang nguyên âm phía sau (nối âm). Vì vậy \"Tôi là Min\" nghe y như \"Tôi là Mini\"!",
+      "Dòng trong ngoặc vuông là cách đọc thật. Chữ viết và cách đọc khác nhau vì nối âm: 사람이에요 → [사라미에요], 있어요 → [이써요]. 일해요 khi nói nhanh nghe như [이래요].",
+      "물어요 (hỏi) đến từ 묻다, một động từ bất quy tắc: ㄷ đổi thành ㄹ trước nguyên âm. Hôm nay chỉ cần nhớ nguyên cụm 물어요.",
+      "Trợ từ trong truyện: 는 (chủ đề), 를 (tân ngữ), 가 (chủ ngữ), 에서 (nơi diễn ra hành động). Hôm nay chỉ cần nhận ra, các bài sau học lần lượt.",
+      "여기 자리 있어요? = \"chỗ này có người chưa?\". Trả lời 네, 있어요 nghĩa là CÓ người rồi; 아니요, 없어요 nghĩa là chưa có ai, cứ ngồi."
+    ],
+    "pattern": {
+      "name": "N이에요 / N예요: \"là N\"",
+      "from": "저는 민이에요. · 저는 베트남 사람이에요.",
+      "formula": [{"t": "저는", "c": "Tôi (thì)"}, {"t": "Danh từ", "c": "học sinh, bác sĩ…"}, {"t": "이에요 / 예요", "c": "là"}],
+      "explain": [
+        "이에요 / 예요 gắn liền vào sau danh từ, nghĩa là \"là\", và đứng cuối câu: 저는 학생이에요 = \"Tôi học sinh là\".",
+        "Danh từ kết thúc bằng phụ âm (có phụ âm cuối, 받침) → 이에요: 학생이에요, 사람이에요.",
+        "Danh từ kết thúc bằng nguyên âm → 예요: 의사예요, 가수예요. Khi nói nhanh 예요 nghe như [에요], nhưng vẫn viết là 예요.",
+        "저는 hôm nay học như một cụm cố định: \"tôi thì…\"."
+      ],
+      "examples": [
+        {"t": "저는 학생이에요.", "p": "저는 학쌩이에요.", "r": "jeoneun haksaengieyo.", "vi": "Tôi là học sinh.", "hv": "학생 = 學生 · học sinh"},
+        {"t": "저는 회사원이에요.", "p": "저는 회사워니에요.", "r": "jeoneun hoesawonieyo.", "vi": "Tôi là nhân viên công ty.", "hv": "회사원 = 會社員 · hội xã viên"},
+        {"t": "저는 의사예요.", "p": "저는 의사예요.", "r": "jeoneun uisayeyo.", "vi": "Tôi là bác sĩ.", "hv": "의사 = 醫師 · y sư"}
+      ],
+      "drill": {
+        "type": "ending",
+        "ask": "Chọn đuôi đúng cho từng danh từ:",
+        "choices": ["이에요", "예요"],
+        "items": [
+          {"n": "가수", "r": "gasu", "vi": "ca sĩ", "hv": "歌手 · ca thủ", "ans": "예요", "rr": "jeoneun gasuyeyo."},
+          {"n": "공무원", "r": "gongmuwon", "vi": "công chức", "hv": "公務員 · công vụ viên", "ans": "이에요", "rr": "jeoneun gongmuwonieyo."},
+          {"n": "요리사", "r": "yorisa", "vi": "đầu bếp", "hv": "料理師 · liệu lý sư", "ans": "예요", "rr": "jeoneun yorisayeyo."},
+          {"n": "베트남 사람", "r": "Beteunam saram", "vi": "người Việt Nam", "hv": "", "ans": "이에요", "rr": "jeoneun Beteunam saramieyo."}
+        ]
+      }
+    },
+    "say": [
+      {"vi": "Xin chào. Tôi là Minh.", "t": "안녕하세요. 저는 민이에요.", "r": "annyeonghaseyo. jeoneun Minieyo."},
+      {"vi": "Tôi là người Việt Nam.", "t": "저는 베트남 사람이에요.", "r": "jeoneun Beteunam saramieyo."},
+      {"vi": "Chỗ này có ai ngồi chưa?", "t": "여기 자리 있어요?", "r": "yeogi jari isseoyo?"}
+    ],
+    "mine": "Nói về bạn: 저는 ___이에요/예요. (nghề hoặc quốc tịch của bạn)"
+  },
+  "zh": {
+    "ep": "Tập 1 · Mini kể",
+    "char": "Mini", "g": "f",
+    "tones": {
+      "tip": "Thanh 1 (ā) cao và ngang, cao hơn thanh ngang tiếng Việt. Thanh 4 (à) rơi mạnh từ cao xuống thấp, ngắn và dứt khoát: đừng đọc thành dấu huyền hay dấu nặng.",
+      "items": [
+        {"c": "妈", "p": "mā", "t": 1, "hv": "ma"}, {"c": "麻", "p": "má", "t": 2, "hv": "ma"},
+        {"c": "马", "p": "mǎ", "t": 3, "hv": "mã"}, {"c": "骂", "p": "mà", "t": 4, "hv": "mạ"},
+        {"c": "八", "p": "bā", "t": 1, "hv": "bát"}, {"c": "拔", "p": "bá", "t": 2, "hv": "bạt"},
+        {"c": "把", "p": "bǎ", "t": 3, "hv": "bả"}, {"c": "爸", "p": "bà", "t": 4, "hv": "ba"}
+      ]
+    },
+    "lines": [
+      {"t": "大家好，我叫Mini。", "r": "Dàjiā hǎo, wǒ jiào Mini.", "vi": "Chào mọi người, tôi tên là Mini."},
+      {"t": "我是中国人，我家在上海。", "r": "Wǒ shì Zhōngguórén, wǒ jiā zài Shànghǎi.", "vi": "Tôi là người Trung Quốc, nhà tôi ở Thượng Hải."},
+      {"t": "我现在在首尔学习韩语。", "r": "Wǒ xiànzài zài Shǒu'ěr xuéxí Hányǔ.", "vi": "Bây giờ tôi học tiếng Hàn ở Seoul."},
+      {"t": "今天咖啡馆里人很多。", "r": "Jīntiān kāfēiguǎn li rén hěn duō.", "vi": "Hôm nay trong quán cà phê rất đông người."},
+      {"t": "我看见一个男生，他一个人坐在那儿。", "r": "Wǒ kànjiàn yí ge nánshēng, tā yí ge rén zuò zài nàr.", "vi": "Tôi thấy một chàng trai, anh ấy ngồi một mình ở đó."},
+      {"t": "我问他：\"这里有人吗？\"", "r": "Wǒ wèn tā: \"Zhèlǐ yǒu rén ma?\"", "vi": "Tôi hỏi anh ấy: \"Chỗ này có ai ngồi chưa?\""}
+    ],
+    "q": {"q": "Mini thấy chàng trai đang làm gì?", "opts": ["Ngồi một mình", "Uống cà phê với bạn", "Học tiếng Hàn"], "a": 0},
+    "core": [
+      {"w": "叫", "r": "jiào", "vi": "tên là, gọi", "hv": "khiếu"},
+      {"w": "是", "r": "shì", "vi": "là", "hv": "thị"},
+      {"w": "人", "r": "rén", "vi": "người", "hv": "nhân"},
+      {"w": "现在", "r": "xiànzài", "vi": "bây giờ", "hv": "hiện tại"},
+      {"w": "学习", "r": "xuéxí", "vi": "học", "hv": "học tập"},
+      {"w": "今天", "r": "jīntiān", "vi": "hôm nay", "hv": "kim thiên"},
+      {"w": "坐", "r": "zuò", "vi": "ngồi", "hv": "tọa"},
+      {"w": "问", "r": "wèn", "vi": "hỏi", "hv": "vấn"}
+    ],
+    "extra": [
+      {"w": "大家", "r": "dàjiā", "vi": "mọi người", "hv": "đại gia (nghĩa ở đây: mọi người)"},
+      {"w": "中国", "r": "Zhōngguó", "vi": "Trung Quốc", "hv": "Trung Quốc"},
+      {"w": "家", "r": "jiā", "vi": "nhà", "hv": "gia"},
+      {"w": "在", "r": "zài", "vi": "ở", "hv": "tại"},
+      {"w": "上海", "r": "Shànghǎi", "vi": "Thượng Hải", "hv": "Thượng Hải"},
+      {"w": "首尔", "r": "Shǒu'ěr", "vi": "Seoul", "hv": "Thủ Nhĩ"},
+      {"w": "韩语", "r": "Hányǔ", "vi": "tiếng Hàn", "hv": "Hàn ngữ"},
+      {"w": "咖啡馆", "r": "kāfēiguǎn", "vi": "quán cà phê", "hv": "咖啡 phiên âm \"coffee\" + 馆 quán"},
+      {"w": "里", "r": "li", "vi": "trong", "hv": "lí"},
+      {"w": "很多", "r": "hěn duō", "vi": "rất nhiều", "hv": "ngận đa"},
+      {"w": "看见", "r": "kànjiàn", "vi": "nhìn thấy", "hv": "khán kiến"},
+      {"w": "男生", "r": "nánshēng", "vi": "con trai", "hv": "nam sinh"},
+      {"w": "一个人", "r": "yí ge rén", "vi": "một mình", "hv": "nhất cá nhân"},
+      {"w": "那儿", "r": "nàr", "vi": "chỗ đó", "hv": ""},
+      {"w": "他", "r": "tā", "vi": "anh ấy", "hv": "tha"},
+      {"w": "这里", "r": "zhèlǐ", "vi": "ở đây", "hv": ""},
+      {"w": "有人", "r": "yǒu rén", "vi": "có người", "hv": "hữu nhân"},
+      {"w": "吗", "r": "ma", "vi": "(trợ từ hỏi, cuối câu)", "hv": ""}
+    ],
+    "notes": [
+      "Pinyin ghi thanh gốc của từng chữ, chỉ ghi biến điệu của 一 và 不. Hai thanh 3 đi liền thì thanh đầu đọc thành thanh 2: 你好 → ní hǎo, 首尔 → Shóu'ěr, 这里有人 → zhèlí yǒu rén.",
+      "一个: 一 đứng trước thanh 4 nên đọc yí; 个 vốn là gè (thanh 4) nhưng trong 一个 đọc nhẹ thành ge.",
+      "坐在那儿 (ngồi ở đó): 坐 là động từ chỉ vị trí người kết thúc ở đó, nên 在 + nơi chốn thường đứng SAU động từ. Còn 他在那儿坐着 nghĩa là \"anh ấy đang ngồi ở đó\".",
+      "这里有人吗? = \"chỗ này có người chưa?\". Trả lời 有人 nghĩa là có người rồi; 没有 / 没人 nghĩa là chưa có ai."
+    ],
+    "pattern": {
+      "name": "Chủ ngữ + 在 + nơi chốn + động từ: \"làm gì ở đâu\"",
+      "from": "我现在在首尔学习韩语。",
+      "formula": [{"t": "Chủ ngữ", "c": "tôi, cô ấy…"}, {"t": "(Thời gian)", "c": "hôm nay…"}, {"t": "在 + Nơi chốn", "c": "ở Seoul…"}, {"t": "Động từ", "c": "học, làm việc…"}],
+      "explain": [
+        "Tiếng Việt nói \"tôi học ở Seoul\": động từ trước, nơi chốn sau. Tiếng Trung làm ngược lại: nơi chốn đứng TRƯỚC động từ: 我在首尔学习. Nói 我学习在首尔 là sai.",
+        "Từ chỉ thời gian (今天, 现在) đứng trước 在 + nơi chốn: 我现在在首尔学习 (bây giờ / ở Seoul / học).",
+        "Với động từ chỉ vị trí người hay vật dừng lại ở đó như 住 (sống), 坐 (ngồi), 站 (đứng), 放 (đặt), 在 + nơi chốn thường đứng SAU động từ: 我住在上海, 他坐在那儿. (Riêng 住, nói 我在上海住 cũng đúng.)"
+      ],
+      "examples": [
+        {"t": "我在上海工作。", "r": "Wǒ zài Shànghǎi gōngzuò.", "vi": "Tôi làm việc ở Thượng Hải.", "hv": "工作 · công tác"},
+        {"t": "他在咖啡馆喝咖啡。", "r": "Tā zài kāfēiguǎn hē kāfēi.", "vi": "Anh ấy uống cà phê ở quán cà phê.", "hv": "喝 · hát (uống)"},
+        {"t": "我们在学校学习。", "r": "Wǒmen zài xuéxiào xuéxí.", "vi": "Chúng tôi học ở trường.", "hv": "学校 · học hiệu"}
+      ],
+      "drill": {
+        "type": "order",
+        "ask": "Bấm các ô theo đúng thứ tự để ráp câu (có 1 ô thừa, đừng dùng):",
+        "items": [
+          {"tiles": ["我", "在", "首尔", "学习"], "extra": ["很"], "r": "Wǒ zài Shǒu'ěr xuéxí.", "vi": "Tôi học ở Seoul."},
+          {"tiles": ["她", "在", "上海", "工作"], "extra": ["很"], "r": "Tā zài Shànghǎi gōngzuò.", "vi": "Cô ấy làm việc ở Thượng Hải."},
+          {"tiles": ["我们", "今天", "在", "咖啡馆", "见面"], "extra": ["很"], "alts": [["今天", "我们", "在", "咖啡馆", "见面"]], "r": "Wǒmen jīntiān zài kāfēiguǎn jiànmiàn.", "vi": "Hôm nay chúng tôi gặp nhau ở quán cà phê."}
+        ]
+      }
+    },
+    "say": [
+      {"vi": "Tôi là người Việt Nam.", "t": "我是越南人。", "r": "Wǒ shì Yuènánrén."},
+      {"vi": "Tôi học tiếng Hàn ở Seoul.", "t": "我在首尔学习韩语。", "r": "Wǒ zài Shǒu'ěr xuéxí Hányǔ."},
+      {"vi": "Chỗ này có ai ngồi chưa?", "t": "这里有人吗？", "r": "Zhèlǐ yǒu rén ma?"}
+    ],
+    "mine": "Nói về bạn: 我在 ___ 工作 / 学习。(Wǒ zài ___ gōngzuò / xuéxí: tôi làm việc / học ở ___)"
+  },
+  "bridge": [
+    {"han": "中国", "hanko": "中國", "hv": "Trung Quốc", "zh": "Zhōngguó", "ko": "중국", "kor": "Jungguk", "vi": "nước Trung Quốc", "note": "Người Hàn viết chữ Hán theo lối phồn thể (中國), tiếng Trung đại lục dùng giản thể (中国). Vẫn là một chữ."},
+    {"han": "学习", "hanko": "學習", "hv": "học tập", "zh": "xuéxí", "ko": "학습", "kor": "hakseup", "vi": "học", "note": "Trong tiếng Hàn, 학습 mang sắc thái trang trọng. Nói hằng ngày \"học\" là 공부 (工夫 · công phu)."},
+    {"han": "现在", "hanko": "現在", "hv": "hiện tại", "zh": "xiànzài", "ko": "현재", "kor": "hyeonjae", "vi": "bây giờ", "note": "Tiếng Trung dùng 现在 hằng ngày. Tiếng Hàn dùng 현재 trong văn viết, tin tức; nói chuyện thì dùng 지금 như trong bài."}
+  ],
+  "ielts": {
+    "skill": "Mở bài band 8+: trả lời thẳng câu hỏi ngay từ câu thứ hai",
+    "crit": "Task Response",
+    "why": "Theo band descriptors Task 2, từ band 7 bài viết đã phải có quan điểm rõ ràng xuyên suốt; band 8–9 còn đòi hỏi trả lời đầy đủ mọi phần của đề và phát triển ý trọn vẹn. Mở bài nêu thẳng quan điểm và báo trước 2 ý chính là nền móng cho điều đó. Bài 7.0 hay mất điểm vì mở bài vòng vo, đến kết bài mới lộ quan điểm.",
+    "example_prompt": "In many countries, a growing number of people now work from home rather than in an office. Do the advantages of this development outweigh the disadvantages?",
+    "weak": {"band": "kiểu thường gặp ở band 6", "text": "Nowadays, working from home is becoming more and more popular. There are many advantages and disadvantages of this trend. In this essay, I will discuss both sides and give my opinion."},
+    "strong": {"band": "hướng band 8.5", "text": "Remote work, once a rare perk, has become standard practice for millions of office employees. While it can blur the line between work and private life, I believe its benefits, chiefly the commuting time it returns to workers and the wider talent pool it opens up to employers, clearly outweigh this drawback."},
+    "notes": [
+      "Câu 1 diễn đạt lại đề bằng ý cụ thể, không chép từ đề và không dùng \"Nowadays… more and more popular\".",
+      "Câu 2 trả lời đúng câu hỏi \"outweigh?\": nêu rõ bên nào thắng.",
+      "Báo trước 2 ý thân bài (\"chiefly … and …\") giúp người đọc theo dõi bài, hỗ trợ điểm Coherence & Cohesion.",
+      "Bỏ câu \"In this essay I will…\": câu này không thêm thông tin nào, chỉ tốn chữ."
+    ],
+    "phrases": [
+      {"en": "once a rare perk", "vi": "từng là một đặc quyền hiếm hoi"},
+      {"en": "blur the line between A and B", "vi": "làm mờ ranh giới giữa A và B"},
+      {"en": "chiefly", "vi": "chủ yếu (trang trọng hơn 'mainly')"},
+      {"en": "clearly outweigh this drawback", "vi": "vượt trội rõ ràng so với nhược điểm này"}
+    ],
+    "task_prompt": "Some people think that university education should be free for all students. To what extent do you agree or disagree?",
+    "task": "Viết mở bài 2 câu (40–60 từ) trong 10 phút: câu 1 diễn đạt lại đề, câu 2 nêu rõ mức độ đồng ý và báo trước 2 lý do."
+  },
+  "video": [
+    {
+      "id": "d1-hanviet", "series": "Hán Việt Hack", "title": "3 từ bạn biết sẵn",
+      "hook": "Người Việt biết sẵn 3 từ này bằng cả tiếng Hàn lẫn tiếng Trung",
+      "beats": [
+        {"big": "中国 · 중국", "sub": "Zhōngguó · Jungguk", "vi": "Trung Quốc", "say": [{"text": "中国", "lang": "zh"}, {"text": "중국", "lang": "ko"}], "vo": "Từ đầu tiên: Trung Quốc. Tiếng Trung đọc là… tiếng Hàn đọc là… Nghe quen không?"},
+        {"big": "学习 · 학습", "sub": "xuéxí · hakseup", "vi": "học tập", "say": [{"text": "学习", "lang": "zh"}, {"text": "학습", "lang": "ko"}], "vo": "Từ thứ hai: học tập. Mẹo nhỏ: người Hàn nói chuyện hằng ngày thì dùng 공부, cũng là chữ Hán: công phu."},
+        {"big": "现在 · 현재", "sub": "xiànzài · hyeonjae", "vi": "hiện tại", "say": [{"text": "现在", "lang": "zh"}, {"text": "현재", "lang": "ko"}], "vo": "Từ thứ ba: hiện tại. Vì tiếng Việt, tiếng Hàn và tiếng Trung đều mượn chữ Hán, người Việt có sẵn một lợi thế rất lớn."}
+      ],
+      "cta": "Comment 1 từ Hán Việt, mình tra thử tiếng Hàn & Trung cho bạn",
+      "caption": "Người Việt học tiếng Hàn & tiếng Trung có \"cheat code\" là Hán Việt. Mình đang tự học từ đầu, bạn học cùng không?",
+      "tags": "#hocTiengHan #hocTiengTrung #HanViet #tuhoc #learnontiktok"
+    },
+    {
+      "id": "d1-ko", "series": "1 phút 1 đoạn", "title": "Tiếng Hàn · Tập 1",
+      "hook": "Câu tiếng Hàn này nghe y như \"Tôi là Mini\"",
+      "beats": "ko",
+      "cta": "Tập sau: Mini kể lại đúng cảnh này… bằng tiếng Trung",
+      "caption": "Tập 1 · Mỗi ngày 1 đoạn tiếng Hàn ngắn, có phiên âm và nghĩa. Mình đang tự học, ai giỏi thấy sai thì sửa giúp nha.",
+      "tags": "#hocTiengHan #tiengHanchonguoimoibatdau #koreanstory #tuhoc"
+    },
+    {
+      "id": "d1-zh", "series": "1 phút 1 đoạn", "title": "Tiếng Trung · Tập 1",
+      "hook": "Muốn ngồi ghế trống ở quán Trung Quốc? Hỏi câu này",
+      "beats": "zh",
+      "cta": "Theo dõi để xem họ nói gì tiếp theo",
+      "caption": "Tập 1 · Truyện tiếng Trung giản thể mỗi ngày, có pinyin và nghĩa. Bạn nghe được mấy câu?",
+      "tags": "#hocTiengTrung #tiengTrungGiaoTiep #pinyin #tuhoc"
+    },
+    {
+      "id": "d1-zh-pattern", "series": "1 mẫu câu", "title": "在 · nói ngược tiếng Việt",
+      "hook": "Người Việt hay nói SAI câu tiếng Trung này",
+      "beats": [
+        {"big": "我学习在首尔 ✗", "sub": "dịch từng chữ theo tiếng Việt", "vi": "Sai thứ tự", "vo": "Muốn nói \"tôi học ở Seoul\", nhiều bạn dịch từng chữ như này. Sai rồi nha."},
+        {"big": "我在首尔学习 ✓", "sub": "Wǒ zài Shǒu'ěr xuéxí", "vi": "Nơi chốn đứng TRƯỚC động từ", "say": [{"text": "我在首尔学习。", "lang": "zh"}], "vo": "Tiếng Trung đặt nơi chốn trước động từ: ở Seoul, rồi mới học."},
+        {"big": "我在上海工作", "sub": "Wǒ zài Shànghǎi gōngzuò", "vi": "Tôi làm việc ở Thượng Hải", "say": [{"text": "我在上海工作。", "lang": "zh"}], "vo": "Thêm một câu nữa: tôi làm việc ở Thượng Hải."}
+      ],
+      "cta": "Comment 1 câu \"làm gì ở đâu\" bằng tiếng Trung, mình tra thử, ai giỏi sửa giúp nha",
+      "caption": "Mẹo nhỏ tiếng Trung: nơi chốn đứng trước động từ, ngược với tiếng Việt. Mình cũng đang tự học, lưu lại để không nói sai nha.",
+      "tags": "#hocTiengTrung #nguphaptiengtrung #tiengTrungchonguoimoibatdau #tuhoc"
+    }
+  ]
+}
+]

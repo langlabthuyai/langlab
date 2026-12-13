@@ -1,0 +1,15 @@
+{
+  "name": "LangLab · Hàn · Trung · IELTS",
+  "short_name": "LangLab",
+  "description": "Mỗi ngày một đoạn truyện tiếng Hàn và tiếng Trung, thẻ ôn, mẫu câu và IELTS Writing.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#c8efdf",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
