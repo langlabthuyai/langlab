@@ -362,7 +362,7 @@ const FACTS=[
 
 const DEF={start:today(),streak:0,best:0,last:'',frz:0,fw:'',xp:0,days:{},srs:{},pk:0,pz:0,pw:0,posted:{},showR:null};
 const clone=o=>JSON.parse(JSON.stringify(o));
-let st=clone(DEF),L=[],db=null,ref=null,uid=null,tts=null,sample=null,dict=null,ready=false;
+let dlCap=null,st=clone(DEF),L=[],db=null,ref=null,uid=null,tts=null,sample=null,dict=null,ready=false;
 try{const ls=localStorage.getItem('langlab');if(ls)st=Object.assign(st,JSON.parse(ls))}catch(e){}
 function clean(){for(const k in st.srs)if(!k.includes('|'))delete st.srs[k];['pk','pz','pw'].forEach(k=>{if(typeof st[k]!=='number')st[k]=0});st.posted=st.posted||{}}
 clean();
@@ -909,7 +909,7 @@ $('#copyBank').onclick=async()=>{const g=bankErrors();const t=Object.entries(g).
 
 /* ---------- sao lưu / khôi phục ---------- */
 const backupData=()=>JSON.stringify({app:'langlab',v:1,at:new Date().toISOString(),state:st,bank});
-$('#bkDl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupData()],{type:'application/json'}));a.download='langlab-saoluu-'+today()+'.json';document.body.append(a);a.click();a.remove();toast('Đã tải file sao lưu')}catch(e){toast('Không tải được, hãy dùng Copy dữ liệu')}};
+$('#bkDl').onclick=async()=>{const fn='langlab-saoluu-'+today()+'.json';if(window.claude){if(!dlCap){toast('Máy này chưa tải file được, hãy dùng Copy dữ liệu');return}try{await dlCap.save({filename:fn,data:backupData()});toast('Đã lưu file sao lưu')}catch(e){toast('Chưa lưu được file, hãy dùng Copy dữ liệu')}return}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupData()],{type:'application/json'}));a.download=fn;document.body.append(a);a.click();a.remove();toast('Đã tải file sao lưu')}catch(e){toast('Không tải được, hãy dùng Copy dữ liệu')}};
 $('#bkCp').onclick=async()=>{try{await navigator.clipboard.writeText(backupData());toast('Đã copy. Dán vào ghi chú hoặc email để cất')}catch(e){toast('Không copy được')}};
 async function restore(txt){
   let d;try{d=JSON.parse(txt)}catch(e){toast('Dữ liệu không hợp lệ');return}
@@ -973,7 +973,7 @@ fetch('lessons.json').then(r=>r.json()).then(d=>{
 (async()=>{
   const C=window.claude;
   if(!C||!C.use){$('#sync').textContent='Đang lưu trên máy này';return}
-  const [d,u,t,s,dk,dc]=await Promise.all(['db','user','tts','sample','desktop','dictation'].map(n=>C.use(n).catch(()=>null)));
+  const [d,u,t,s,dk,dc,dl]=await Promise.all(['db','user','tts','sample','desktop','dictation','downloads'].map(n=>C.use(n).catch(()=>null)));dlCap=dl;
   tts=t;sample=s;dict=dc;wireDict();voiceUI();
   if(dk&&dk.install){try{const k=await dk.install.state();if(k==='available'){$('#install').innerHTML='<div class="card"><h3>Cài như ứng dụng</h3><p class="muted">Mở LangLab bằng một cú bấm trên máy tính.</p><button class="pri" id="inst">Cài ứng dụng</button></div>';$('#inst').onclick=()=>dk.install.request()}}catch(e){}}
   if(d&&u){
