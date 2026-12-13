@@ -435,6 +435,7 @@ const CV=['buttery','airy','glassy','rounded'];
 let voices=[];
 const hasSS='speechSynthesis' in window;
 function vlist(l){return voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(l)).sort((a,b)=>/natural|online|neural/i.test(b.name)-/natural|online|neural/i.test(a.name))}
+try{if(localStorage.getItem('langlab-voice-v')!=='2'){localStorage.removeItem('langlab-voice');localStorage.setItem('langlab-voice-v','2')}}catch(e){}
 function vpref(){try{return JSON.parse(localStorage.getItem('langlab-voice')||'{}')}catch(e){return {}}}
 function pick(l){
   const p=vpref()[l],list=vlist(l);
@@ -446,22 +447,43 @@ function pick(l){
   if(tts)return {k:'c',voice:VC[l].g==='f'?'airy':'buttery'};
   return null;
 }
-const AM={},AU={};let curAudio=null;
-fetch('audio/manifest.json').then(r=>r.json()).then(m=>{Object.assign(AM,m);voiceUI()}).catch(()=>{});
+/* Âm thanh thu sẵn. Phát bằng Web Audio (đã "mở khoá" ở lần chạm đầu tiên) nên thẻ nghe và bước luyện thanh
+   vẫn tự phát được dù trình duyệt chặn tự phát. Có file thì KHÔNG bao giờ chuyển sang giọng máy (giọng máy tiếng Hàn là giọng nữ). */
+const AM={},AU={},BUF={};let curAudio=null,curSrc=null,actx=null;
+let AMp=null;
+function loadAM(){if(Object.keys(AM).length)return Promise.resolve();if(!AMp)AMp=fetch('audio/manifest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{if(!m||typeof m!=='object'||!Object.keys(m).length)throw 0;Object.assign(AM,m);voiceUI()}).catch(()=>{AMp=null});return AMp}
+loadAM();
+const ACtor=window.AudioContext||window.webkitAudioContext;
+function unlockAudio(){if(!ACtor)return;try{if(!actx)actx=new ACtor();if(actx.state==='suspended')actx.resume().catch(()=>{})}catch(e){}}
+addEventListener('pointerdown',unlockAudio,true);addEventListener('keydown',unlockAudio,true);
+const aurl=p=>p+(AM._v?'?v='+AM._v:'');
+async function bytes(url){const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer()}
+let PT=0;
+function stopPlayback(){PT++;try{curAudio&&curAudio.pause()}catch(e){};try{curSrc&&curSrc.stop()}catch(e){};curSrc=null;if(hasSS)speechSynthesis.cancel()}
 async function playFile(path,slow){
-  try{if(!AU[path]){const r=await fetch(path);if(!r.ok)return false;AU[path]=URL.createObjectURL(await r.blob())}}catch(e){return false}
+  const url=aurl(path);stopPlayback();const my=PT;
+  if(actx&&actx.state==='running'){
+    try{
+      if(!BUF[url])BUF[url]=await actx.decodeAudioData(await bytes(url));
+      if(my!==PT)return true;
+      return await new Promise(res=>{const s=actx.createBufferSource();s.buffer=BUF[url];s.playbackRate.value=slow?.8:1;s.connect(actx.destination);s.onended=()=>{if(curSrc===s)curSrc=null;res(true)};curSrc=s;s.start()});
+    }catch(e){if(my!==PT)return true}
+  }
+  try{if(!AU[url])AU[url]=URL.createObjectURL(new Blob([await bytes(url)],{type:'audio/wav'}))}catch(e){return my!==PT}
+  if(my!==PT)return true;
   return new Promise(res=>{
-    try{curAudio&&curAudio.pause()}catch(e){}
-    if(hasSS)speechSynthesis.cancel();
-    const a=new Audio(AU[path]);curAudio=a;a.playbackRate=slow?.75:1;
+    const a=new Audio(AU[url]);curAudio=a;a.playbackRate=slow?.75:1;a.preservesPitch=true;
     a.onended=()=>res(true);a.onerror=()=>res(false);a.onpause=()=>res(true);
     a.play().catch(()=>res(false));
   });
 }
 const useFile=l=>!vpref()[l];
-async function say(text,lang,slow){
+async function say(text,lang,slow,inSeq){
+  if(!inSeq)GEN++;
+  const g0=GEN;await loadAM();if(g0!==GEN)return;
   const f=AM[lang+'|'+text];
-  if(f&&useFile(lang)&&await playFile(f,slow))return;
+  if(f&&useFile(lang)){if(!await playFile(f,slow))toast('Chưa phát được âm thanh. Bấm nút nghe thêm lần nữa nhé.');return}
+  if(lang==='ko'&&!vpref().ko){toast(Object.keys(AM).length?'Câu này chưa có âm thanh thu sẵn.':'Chưa tải được âm thanh. Kiểm tra mạng rồi thử lại.');return}
   const p=pick(lang);
   if(!p){toast('Thiết bị này chưa có giọng '+VC[lang].lang+'. Xem mục Cài đặt.');return}
   if(p.k==='c'){
@@ -473,10 +495,9 @@ async function say(text,lang,slow){
     const u=new SpeechSynthesisUtterance(text);u.voice=p.v;u.lang=p.v.lang;u.pitch=p.pitch;u.rate=slow?.7:.95;
     u.onend=u.onerror=()=>res();speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,12000);
   });
-}
-let GEN=0;
+}let GEN=0;
 function stopMic(){if(dTarget){const t=dTarget;dTarget=null;try{dict&&dict.stop().catch(()=>{})}catch(e){};t.b.classList.remove('on')}}
-function stopAudio(){GEN++;stopMic();try{curAudio&&curAudio.pause()}catch(e){};if(hasSS)speechSynthesis.cancel();tts?.stop?.()}
+function stopAudio(){GEN++;stopMic();stopPlayback();tts?.stop?.()}
 function voiceUI(){
   const box=$('#voices');if(!box)return;
   const pr=vpref();
@@ -486,7 +507,7 @@ function voiceUI(){
     const opts=['<option value="">'+(hasFile?'Giọng thu sẵn trong bài (khuyên dùng)':'Tự chọn')+'</option>']
       .concat(list.map(v=>`<option value="d:${esc(v.voiceURI)}" ${pr[l]==='d:'+v.voiceURI?'selected':''}>${esc(v.name)}</option>`))
       .concat(tts?CV.map(n=>`<option value="c:${n}" ${pr[l]==='c:'+n?'selected':''}>Giọng Claude · ${n}</option>`):[]);
-    const now=hasFile&&!pr[l]?'Đang dùng giọng thu sẵn: '+(l==='zh'?'Huihui (nữ)':'Heami, đã hạ cao độ cho trầm hơn')+'. Phát được trên mọi thiết bị.':!p?'<span class="warn">Chưa có giọng '+c.lang+' trên thiết bị này</span>':p.k==='c'?'Đang dùng giọng Claude'+(p.voice?' · '+esc(p.voice):''):'Đang dùng: '+esc(p.v.name);
+    const now=hasFile&&!pr[l]?'Đang dùng giọng thu sẵn: '+(l==='zh'?'Mini, giọng nữ':'Minh, giọng nam trầm')+'. Phát được trên mọi thiết bị.':!p?'<span class="warn">Chưa có giọng '+c.lang+' trên thiết bị này</span>':p.k==='c'?'Đang dùng giọng Claude'+(p.voice?' · '+esc(p.voice):''):'Đang dùng: '+esc(p.v.name);
     return `<div class="vrow"><h3>${c.who} · ${c.lang} · giọng ${c.g==='m'?'nam':'nữ'}</h3><select data-l="${l}">${opts.join('')}</select><div class="row"><button class="ghost" data-t="${l}">Nghe thử</button></div><p class="muted">${now}</p></div>`;
   }).join('');
   box.querySelectorAll('select').forEach(s=>s.onchange=()=>{const p=vpref();if(s.value)p[s.dataset.l]=s.value;else delete p[s.dataset.l];try{localStorage.setItem('langlab-voice',JSON.stringify(p))}catch(e){};voiceUI()});
@@ -589,12 +610,12 @@ $('#tiredBtn').onclick=()=>{
 /* ---------- khung buổi học từng bước ---------- */
 let OV=null;
 function openOverlay(steps){OV={steps,i:0};$('#sess').classList.add('on');document.body.style.overflow='hidden';drawStep()}
-function closeOverlay(){stopAudio();$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday();if(location.hash==='#review')renderReview()}
+function closeOverlay(){stopAudio();$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday()}
 $('#sx').onclick=()=>closeOverlay();
 function drawStep(){
   const s=OV.steps[OV.i];
   $('#sdots').innerHTML=OV.steps.length>1?OV.steps.map((x,j)=>`<i class="${j<=OV.i?'on':''}"></i>`).join(''):'';
-  const box=$('#sbody');box.innerHTML='';box.parentElement.scrollTop=0;s.r(box);
+  const box=$('#sbody');box.onclick=null;box.innerHTML='';box.parentElement.scrollTop=0;s.r(box);
 }
 function nextBtn(label){return `<div class="row" style="justify-content:flex-end;margin-top:20px"><button class="pri" data-next="1">${label||'Tiếp tục →'}</button></div>`}
 $('#sbody').addEventListener('click',e=>{
@@ -602,7 +623,7 @@ $('#sbody').addEventListener('click',e=>{
 });
 async function playLines(lines,g,slow,el){
   stopAudio();const my=GEN;
-  for(let k=0;k<lines.length;k++){if(GEN!==my)return;const row=el&&el.querySelector(`[data-li="${k}"]`);row&&row.classList.add('playing');await say(lines[k].t,g,slow);row&&row.classList.remove('playing');await wait(350)}
+  for(let k=0;k<lines.length;k++){if(GEN!==my)return;const row=el&&el.querySelector(`[data-li="${k}"]`);row&&row.classList.add('playing');await say(lines[k].t,g,slow,true);if(GEN!==my)return;row&&row.classList.remove('playing');await wait(350)}
 }
 function lineHTML(x,g,k,showR,hideVi){
   return `<div class="line" data-li="${k}"><div class="t">${esc(x.t)}</div>${g==='ko'&&x.p&&norm(x.p)!==norm(x.t)?`<div class="pron">[${esc(x.p)}]</div>`:''}${showR||g==='zh'?`<div class="r">${esc(x.r)}</div>`:''}<div class="vi ${hideVi?'vh':''}">${esc(x.vi)}</div></div>`;
@@ -761,6 +782,7 @@ function wireDict(){
   dict.onState(({state})=>{if(!dTarget)return;const on=state==='listening';dTarget.b.classList.toggle('on',on);dTarget.b.textContent=on?'■ Dừng':'🎙 Nói lại';if(!on&&dTarget.onEnd)dTarget.onEnd()});
 }
 function speakStep(box,c,g,k){
+  stopMic();stopAudio();
   const items=c.say||[];
   if(k>=items.length){
     box.innerHTML=`<span class="steptag">Nói · câu của riêng bạn</span><h2>${esc(c.mine)}</h2><p class="muted">Dùng mẫu câu hôm nay để nói một câu thật về bạn. Câu này cũng là nội dung hay cho video "học cùng mình".</p><div id="mm"></div><div class="heard" id="mh" style="display:none"></div>${nextBtn('Hoàn thành bài →')}`;
@@ -811,6 +833,8 @@ function renderGame(){
   const right=shuffle(pick.map((c,i)=>`<button class="tile" data-s="R" data-i="${i}">${esc(c.vi)}</button>`));
   $('#game').innerHTML=`<h3>Ghép cặp: từ ↔ nghĩa</h3><p class="muted">Chọn một từ bên trái, rồi chọn nghĩa đúng bên phải.</p><div class="grid2"><div style="display:grid;gap:8px">${left.join('')}</div><div style="display:grid;gap:8px">${right.join('')}</div></div><p id="gs" class="muted"></p>`;
   $('#game').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('ok'))return;
+    if(b.classList.contains('ok'))return;
     if(b.dataset.s==='L'){$('#game').querySelectorAll('.tile.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(pick[+b.dataset.i].w,pick[+b.dataset.i].g);return}
     if(!sel)return;
     if(sel.dataset.i===b.dataset.i){sel.classList.add('ok');b.classList.add('ok');sel=null;ok++;if(ok===5)$('#gs').textContent='Hoàn thành trong '+Math.round((Date.now()-t0)/1000)+' giây!'}
@@ -820,11 +844,11 @@ function renderGame(){
 function listenGame(cards){
   let n=0,score=0;
   const round=()=>{
-    if(n===5){$('#game').innerHTML=`<h3>Nghe đoán nghĩa</h3><p>Bạn đúng ${score}/5.</p><button class="ghost" id="ga">Chơi lại</button>`;$('#ga').onclick=renderGame;return}
+    if(n>=5){$('#game').innerHTML=`<h3>Nghe đoán nghĩa</h3><p>Bạn đúng ${score}/5.</p><button class="ghost" id="ga">Chơi lại</button>`;$('#ga').onclick=renderGame;return}
     const opts=shuffle(cards).slice(0,4),ans=opts[Math.floor(Math.random()*opts.length)];
     $('#game').innerHTML=`<h3>Nghe đoán nghĩa · ${n+1}/5</h3><button class="pri" id="gp">Nghe lại</button><div class="grid2" style="margin-top:10px">${opts.map((o,i)=>`<button class="tile" data-i="${i}">${esc(o.vi)}</button>`).join('')}</div>`;
     $('#gp').onclick=()=>say(ans.w,ans.g);say(ans.w,ans.g);
-    $('#game').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(o===ans){score++;toast('Đúng: '+ans.w+' · '+ans.r)}else toast('Đáp án: '+ans.vi+' ('+ans.w+')');n++;setTimeout(round,700)});
+    $('#game').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{$('#game').querySelectorAll('.tile').forEach(x=>x.disabled=true);const o=opts[+b.dataset.i];if(o===ans){score++;toast('Đúng: '+ans.w+' · '+ans.r)}else toast('Đáp án: '+ans.vi+' ('+ans.w+')');n++;setTimeout(round,700)});
   };
   $('#game').innerHTML='<h3>Nghe đoán nghĩa</h3><p class="muted">Nghe từ rồi chọn nghĩa đúng, 5 câu.</p><button class="pri" id="gst">Bắt đầu</button>';
   $('#gst').onclick=round;
@@ -849,7 +873,9 @@ async function grade(kind,prompt,text,out){
   if(!text.trim()){toast('Bạn chưa viết gì');return}
   const scope=kind==='intro'?'Đây chỉ là đoạn MỞ BÀI. Chấm chủ yếu theo việc nó trả lời đề, nêu quan điểm và báo trước ý; ghi điểm ước lượng cho 4 tiêu chí nếu bài này mở đầu một bài viết hoàn chỉnh.':'Đây là bài Task 2 đầy đủ.';
   const input=RUBRIC+'\n'+scope+'\n\nĐỀ: '+prompt+'\n\nBÀI VIẾT:\n'+text;
+  let fin=false;
   const done=r=>{
+    if(fin)return;fin=true;
     showRes(r,out);
     bankAdd({at:Date.now(),date:today(),day:curL('w').day,kind,prompt,text,res:r});
     const first=mark('w',15);
@@ -867,6 +893,7 @@ async function grade(kind,prompt,text,out){
     };
     return;
   }
+  if(out.dataset.busy)return;out.dataset.busy='1';
   out.innerHTML='<p class="muted">Đang chấm, khoảng 20–40 giây…</p>';
   try{
     let r;
@@ -874,6 +901,7 @@ async function grade(kind,prompt,text,out){
     else{const a=await sample(input,{modelTier:'complex'});r=JSON.parse(a.text.slice(a.text.indexOf('{'),a.text.lastIndexOf('}')+1))}
     done(r);
   }catch(e){out.innerHTML='<p class="muted">Chưa chấm được ('+esc(e&&e.code||'lỗi')+'). Thử lại sau ít phút.</p>'}
+  finally{delete out.dataset.busy}
 }
 function showRes(r,out){
   const c=r.criteria||{};
@@ -921,7 +949,9 @@ async function restore(txt){
 $('#bkRs').onclick=async()=>{const f=$('#bkFile').files[0];restore(f?await f.text():$('#bkTxt').value)};
 
 /* ---------- Studio ---------- */
-let vi=0,stopV=false;
+let vi=0,VT=0;
+const stopVideo=()=>{VT++;stopAudio()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#stage').classList.contains('full'))stopVideo()});
 function vids(){
   const n=Math.min(L.length,Math.max(st.pk,st.pz)+1);
   const all=L.slice(0,n).flatMap(l=>l.video.map(v=>{
@@ -932,7 +962,7 @@ function vids(){
 function renderStudio(){
   const vs=vids();if(!vs.length)return;if(vi>=vs.length)vi=0;const v=vs[vi];
   $('#vidPick').innerHTML=vs.map((x,i)=>`<button class="${i===vi?'pri':'ghost'}" data-i="${i}">${st.posted[x.id]?'✓ ':''}${esc(x.series)}: ${esc(x.title)}</button>`).join('');
-  $('#vidPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{vi=+b.dataset.i;renderStudio()});
+  $('#vidPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{stopVideo();vi=+b.dataset.i;renderStudio()});
   frame(v.beats[0],v.series,v.hook);
   $('#vo').innerHTML=`<div class="vo"><b>0–3 giây (nói ngay, hình đã hiện đáp án):</b> ${esc(v.hook)}</div>`+v.beats.map((b,i)=>`<div class="vo"><b>Cảnh ${i+1}:</b> ${esc(b.vo||b.vi)}</div>`).join('')+`<div class="vo"><b>Kết:</b> ${esc(v.cta)}</div>`;
   $('#cap').textContent=v.caption+'\n'+v.tags;
@@ -940,16 +970,17 @@ function renderStudio(){
 }
 function frame(b,ser,hook){$('#stage').innerHTML=`<div class="ser">${esc(ser)}</div>${hook?`<div class="sv" style="margin:0 0 14px">${esc(hook)}</div>`:''}<div class="sb">${esc(b.big)}</div>${b.sub?`<div class="ss">${esc(b.sub)}</div>`:''}${b.vi?`<div class="sv">${esc(b.vi)}</div>`:''}<div class="ft">Học tiếng Hàn & Trung qua Hán Việt</div>`}
 async function play(full){
-  const v=vids()[vi];stopV=false;const s=$('#stage');
+  const v=vids()[vi];if(!v)return;stopVideo();const my=VT;const stopV=()=>VT!==my;const s=$('#stage');
   if(full){s.classList.add('full');try{await s.requestFullscreen?.()}catch(e){}}
-  for(let k=0;k<v.beats.length;k++){const b=v.beats[k];if(stopV)break;frame(b,v.series,k===0?v.hook:'');await wait(k===0?300:500);
-    if(b.say)for(const x of b.say){if(stopV)break;await say(x.text,x.lang);await wait(450)}
+  for(let k=0;k<v.beats.length;k++){const b=v.beats[k];if(stopV())break;frame(b,v.series,k===0?v.hook:'');await wait(k===0?300:500);
+    if(b.say)for(const x of b.say){if(stopV())break;await say(x.text,x.lang,false,true);await wait(450)}
     await wait(b.say?(k===0?2200:1500):3200)}
-  if(!stopV){frame({big:v.cta},v.series);await wait(2800)}
+  if(!stopV()){frame({big:v.cta},v.series);await wait(2800)}
+  if(VT!==my&&!s.classList.contains('full'))return;
   s.classList.remove('full');try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}
   renderStudio();
 }
-$('#stage').onclick=()=>{if($('#stage').classList.contains('full')){stopV=true;stopAudio()}};
+$('#stage').onclick=()=>stopVideo();
 $('#playV').onclick=()=>play(true);$('#prevV').onclick=()=>play(false);
 $('#copyCap').onclick=async()=>{try{await navigator.clipboard.writeText($('#cap').textContent);toast('Đã copy caption')}catch(e){toast('Không copy được')}};
 $('#posted').onclick=()=>{const v=vids()[vi];if(!v||st.posted[v.id])return;st.posted[v.id]=today();if(mark('v',10))gift('Đăng video');save();renderStudio();renderToday()};
@@ -958,6 +989,8 @@ $('#posted').onclick=()=>{const v=vids()[vi];if(!v||st.posted[v.id])return;st.po
 const VIEWS=['today','review','writing','studio','caidat'];
 function route(){
   const h=(location.hash||'#today').slice(1);const v=VIEWS.includes(h)?h:'today';
+  VT++;stopAudio();
+  VT++;stopAudio();
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   if(v==='review')renderReview();

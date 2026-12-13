@@ -1,7 +1,10 @@
 ﻿# Tạo file âm thanh cho mọi câu/từ trong hub/lessons.json bằng giọng Windows đã cài.
-# Mini (tiếng Trung): Microsoft Huihui (nữ). Minh (tiếng Hàn): Microsoft Heami, hạ cao độ cho trầm hơn.
+# Mini (tiếng Trung): Microsoft Huihui (nữ).
+# Minh (tiếng Hàn): Windows không có giọng nam tiếng Hàn, nên dùng Heami đọc nhanh hơn rồi ghi tần số mẫu thấp hơn
+# (phát chậm lại 0,76 lần): hạ cả cao độ lẫn âm sắc xuống vùng giọng nam (~130 Hz) mà độ dài câu gần như giữ nguyên.
+# Đổi cách tạo giọng thì đặt -Redo ko để tạo lại toàn bộ file của ngôn ngữ đó.
 # Chạy lại mỗi khi thêm bài mới: chỉ tạo file cho câu chưa có.
-param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string[]]$Redo = @())
 Add-Type -AssemblyName System.Speech
 $hub = Join-Path $Root 'hub'
 $outDir = Join-Path $hub 'audio'
@@ -38,7 +41,14 @@ foreach ($l in @($lessons)) {
 
 $voice = @{ ko = 'Microsoft Heami Desktop'; zh = 'Microsoft Huihui Desktop' }
 $xmlLang = @{ ko = 'ko-KR'; zh = 'zh-CN' }
-$pitch = @{ ko = '-25%'; zh = '+0%' }
+$pitch = @{ ko = '-20%'; zh = '+0%' }
+$rate = @{ ko = '+30%'; zh = '+0%' }
+$slow = @{ ko = 0.76; zh = 1 }   # hệ số phát chậm (đổi tần số mẫu trong header WAV)
+if ($Redo.Count) { $man['_v'] = [int]$man['_v'] + 1 }   # đổi số phiên bản để máy người dùng tải lại file mới
+foreach ($lg in $Redo) {
+  foreach ($k in @($man.Keys)) { if ($k.StartsWith("$lg|")) { $man.Remove($k) } }
+  Get-ChildItem $outDir -Filter "$lg-*.wav" | Remove-Item -Force
+}
 $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(22050, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
 $n = 0
 foreach ($it in $items) {
@@ -49,8 +59,12 @@ foreach ($it in $items) {
   $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
   $s.SetOutputToWaveFile((Join-Path $outDir $name), $fmt)
   $t = [System.Security.SecurityElement]::Escape($text)
-  $ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='$($xmlLang[$lang])'><voice name='$($voice[$lang])'><prosody pitch='$($pitch[$lang])'>$t</prosody></voice></speak>"
+  $ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='$($xmlLang[$lang])'><voice name='$($voice[$lang])'><prosody pitch='$($pitch[$lang])' rate='$($rate[$lang])'>$t</prosody></voice></speak>"
   $s.SpeakSsml($ssml); $s.Dispose()
+  if ($slow[$lang] -ne 1) {
+    $f = Join-Path $outDir $name; $b = [IO.File]::ReadAllBytes($f); $sr = [int](22050 * $slow[$lang])
+    [BitConverter]::GetBytes($sr).CopyTo($b, 24); [BitConverter]::GetBytes($sr * 2).CopyTo($b, 28); [IO.File]::WriteAllBytes($f, $b)
+  }
   $man[$key] = "audio/$name"; $n++
 }
 $man | ConvertTo-Json | Set-Content $manPath -Encoding UTF8
