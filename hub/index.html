@@ -935,7 +935,21 @@ function catSVG(stg,md,wear){
   ${md==='vui'?'<path d="M134 44c-4-6-12-2-8 4l8 7 8-7c4-6-4-10-8-4z" fill="#ff8fa3"/>':''}
   </svg>`;
 }
-const MEOW=['야옹! · ya-ong (mèo kêu, tiếng Hàn)','喵～ · miāo (mèo kêu, tiếng Trung)','고양이 · goyangi = con mèo','猫 · māo = con mèo · Hán Việt: miêu','배고파요 · baegopayo = Con đói rồi!','我饿了 · wǒ è le = Con đói rồi!'];
+const MEOW=[{t:'야옹',g:'ko',s:'야옹! · ya-ong (mèo kêu, tiếng Hàn)'},{t:'喵',g:'zh',s:'喵～ · miāo (mèo kêu, tiếng Trung)'},{t:'고양이',g:'ko',s:'고양이 · goyangi = con mèo'},{t:'猫',g:'zh',s:'猫 · māo = con mèo · Hán Việt: miêu'},{t:'배고파요',g:'ko',s:'배고파요 · baegopayo = Con đói rồi!'},{t:'我饿了',g:'zh',s:'我饿了 · wǒ è le = Con đói rồi!'}];
+// Tiếng "meo" tổng hợp bằng Web Audio (không cần file): sóng răng cưa qua bộ lọc, cao độ vút lên rồi hạ xuống.
+function meowFx(){
+  unlockAudio();if(!actx)return Promise.resolve();
+  try{
+    const t=actx.currentTime+.02,o=actx.createOscillator(),f=actx.createBiquadFilter(),v=actx.createGain();
+    const p=.9+Math.random()*.25;
+    o.type='sawtooth';o.frequency.setValueAtTime(480*p,t);o.frequency.linearRampToValueAtTime(800*p,t+.18);o.frequency.linearRampToValueAtTime(560*p,t+.5);
+    f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(1900,t+.2);f.frequency.linearRampToValueAtTime(1000,t+.5);
+    v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.4,t+.05);v.gain.setValueAtTime(.4,t+.3);v.gain.exponentialRampToValueAtTime(.0001,t+.55);
+    o.connect(f);f.connect(v);v.connect(actx.destination);o.start(t);o.stop(t+.6);
+  }catch(e){}
+  return wait(650);
+}
+let catTok=0;
 let meowI=0;
 function showModal(icon,title,body){$('#mI').innerHTML=icon;$('#mT').textContent=title;$('#mB').textContent=body;$('#modal').classList.add('on')}
 function renderPet(){
@@ -968,7 +982,7 @@ function renderPet(){
   if($('#feedA'))$('#feedA').onclick=()=>feed(bal());
   $('#petN').onclick=()=>{const P=st.pet,v=prompt('Đặt tên cho mèo của quán',P.name);if(v&&v.trim()){P.name=v.trim().slice(0,16);P.ts=Date.now();save();renderPet()}};
   box.querySelectorAll('[data-wear]').forEach(el=>el.onclick=()=>{const P=st.pet;P.wear=P.wear===el.dataset.wear?'':el.dataset.wear;P.ts=Date.now();save();renderPet()});
-  $('#petC').onclick=()=>{const bb=$('#petB');bb.textContent=MEOW[meowI++%MEOW.length];bb.classList.add('on');const c=$('#petC');c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');clearTimeout(renderPet.h);renderPet.h=setTimeout(()=>bb.classList.remove('on'),2600)};
+  $('#petC').onclick=()=>{const bb=$('#petB');const m=MEOW[meowI++%MEOW.length];bb.textContent=m.s;bb.classList.add('on');stopAudio();const my=++catTok;meowFx().then(()=>{if(my===catTok&&document.contains(bb))say(m.t,m.g)});const c=$('#petC');c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');clearTimeout(renderPet.h);renderPet.h=setTimeout(()=>bb.classList.remove('on'),2600)};
 }
 {const f=$('#fishS');const go=()=>{location.hash='today';setTimeout(()=>$('#pet')&&$('#pet').scrollIntoView({behavior:'smooth',block:'center'}),60)};f.onclick=go;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
 

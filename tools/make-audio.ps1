@@ -15,7 +15,7 @@ if (Test-Path $manPath) { (Get-Content $manPath -Raw -Encoding UTF8 | ConvertFro
 
 $lessons = Get-Content (Join-Path $hub 'lessons.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $items = New-Object System.Collections.Generic.List[object]
-function Add-Item($lang, $text) { if ($text) { $items.Add(@($lang, $text)) } }
+function Add-Item($lang, $text, $style = '') { if ($text) { $items.Add(@($lang, $text, $style)) } }
 Add-Item 'ko' '안녕하세요. 저는 민이에요.'
 Add-Item 'zh' '大家好，我叫Mini。'
 foreach ($l in @($lessons)) {
@@ -39,6 +39,9 @@ foreach ($l in @($lessons)) {
   foreach ($b in $l.bridge) { Add-Item 'zh' $b.han; Add-Item 'ko' $b.ko }
 }
 
+# Câu mèo Mochi nói khi bấm vào mèo: giọng cao, nhí nhảnh, không hạ giọng như Minh.
+foreach ($x in @(@('ko','야옹'),@('ko','고양이'),@('ko','배고파요'),@('zh','喵'),@('zh','猫'),@('zh','我饿了'))) { Add-Item $x[0] $x[1] 'cat' }
+
 $voice = @{ ko = 'Microsoft Heami Desktop'; zh = 'Microsoft Huihui Desktop' }
 $xmlLang = @{ ko = 'ko-KR'; zh = 'zh-CN' }
 $pitch = @{ ko = '-20%'; zh = '+0%' }
@@ -52,16 +55,16 @@ foreach ($lg in $Redo) {
 $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(22050, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
 $n = 0
 foreach ($it in $items) {
-  $lang = $it[0]; $text = $it[1]; $key = "$lang|$text"
+  $lang = $it[0]; $text = $it[1]; $cat = $it[2] -eq 'cat'; $key = "$lang|$text"
   if ($man.ContainsKey($key) -and (Test-Path (Join-Path $hub $man[$key]))) { continue }
   $i = 1; while (Test-Path (Join-Path $outDir ("{0}-{1:D4}.wav" -f $lang, $i))) { $i++ }
   $name = "{0}-{1:D4}.wav" -f $lang, $i
   $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
   $s.SetOutputToWaveFile((Join-Path $outDir $name), $fmt)
   $t = [System.Security.SecurityElement]::Escape($text)
-  $ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='$($xmlLang[$lang])'><voice name='$($voice[$lang])'><prosody pitch='$($pitch[$lang])' rate='$($rate[$lang])'>$t</prosody></voice></speak>"
+  $ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='$($xmlLang[$lang])'><voice name='$($voice[$lang])'><prosody pitch='$(if ($cat) {'+30%'} else {$pitch[$lang]})' rate='$(if ($cat) {'+0%'} else {$rate[$lang]})'>$t</prosody></voice></speak>"
   $s.SpeakSsml($ssml); $s.Dispose()
-  if ($slow[$lang] -ne 1) {
+  if (-not $cat -and $slow[$lang] -ne 1) {
     $f = Join-Path $outDir $name; $b = [IO.File]::ReadAllBytes($f); $sr = [int](22050 * $slow[$lang])
     [BitConverter]::GetBytes($sr).CopyTo($b, 24); [BitConverter]::GetBytes($sr * 2).CopyTo($b, 28); [IO.File]::WriteAllBytes($f, $b)
   }
