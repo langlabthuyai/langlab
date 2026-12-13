@@ -175,6 +175,50 @@ select{width:100%;min-height:44px;border-radius:16px;border:2px solid var(--line
 .mic.on{background:var(--red);color:#fff}
 details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 .lib .line{margin:0}
+/* mèo của quán */
+#fishS{cursor:pointer}
+.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25)}}
+.petw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:420px){.petw{grid-template-columns:118px minmax(0,1fr)}}
+.petc{position:relative;cursor:pointer}
+.cat{width:100%;height:auto;display:block}
+.petc.hop .cat{animation:hop .45s 2}@keyframes hop{50%{transform:translateY(-12px)}}
+.bub{position:absolute;left:0;right:-30px;top:-14px;margin:auto;width:max-content;max-width:210px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700;display:none;z-index:2;text-align:center}
+.bub.on{display:block}
+.nm{background:none;padding:0;min-height:0;font-size:19px;font-weight:800;box-shadow:none;text-align:left}
+.wear{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.wear button{min-height:38px;font-size:14px;padding:0 12px}
+.hrt{position:absolute;left:44%;top:30%;font-size:22px;animation:up .9s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+#mI .cat{width:150px;margin:0 auto 6px}
+/* trò chơi */
+.seg button{min-height:38px;font-size:14px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.gm{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;height:auto;padding:14px;border-radius:22px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);gap:2px}
+.gm .ge{font-size:30px;line-height:1.2}.gm b{font-size:16px}.gm small{color:var(--mute);font-weight:600;font-size:13px;line-height:1.35}
+.badge{position:absolute;top:10px;right:10px;font-style:normal;background:var(--pink);color:#fff;border-radius:99px;font-size:12px;padding:2px 8px}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:6px 0 10px;gap:8px}
+.fall{position:relative;height:min(40vh,330px);background:linear-gradient(#eef8fe,#fffcf5);border-radius:24px;overflow:hidden;border:2px solid var(--line)}
+.fw{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#fff;border-radius:18px;padding:8px 18px;font-size:30px;font-weight:800;box-shadow:0 4px 0 var(--line);text-align:center;white-space:nowrap;max-width:92%}
+.fw.got,.fw.lost{white-space:normal;width:max-content}
+.fw small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.fw.got{background:var(--mint)}.fw.lost{background:#ffe1e6}
+.gnd{position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--peach)}
+.tile.right{border-color:var(--leaf);background:var(--mint2)}.tile.wrong{border-color:var(--red);background:#fff1f3}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(min-width:560px){.mem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{min-height:86px;height:auto;border-radius:18px;background:var(--sky);padding:6px;font-size:22px;box-shadow:0 3px 0 #9fcde6}
+.mc.open{background:#fff;border:2px solid var(--line);box-shadow:none}.mc.done{background:var(--mint2);border:2px solid var(--leaf);box-shadow:none}
+.mc b{font-size:24px}.mc .mv{font-size:14px;font-weight:700;line-height:1.3}
+.tk{background:#fff;border:2px solid var(--line);border-radius:14px;font-size:20px;min-height:46px;padding:0 14px}
+.tk:disabled{opacity:.3}.tk.on{background:var(--butter);border-color:#f0d27a}
+.arrs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px}
+.blank{display:inline-block;min-width:56px;border-bottom:3px solid var(--pink);color:var(--pink);text-align:center}
+.bossw{position:relative;max-width:190px;margin:0 auto;text-align:center}
+.bossv{display:block;margin:0 auto;transition:width .3s}
+.bossv.hit{animation:hit .4s}@keyframes hit{25%{transform:translateX(-8px) rotate(-4deg);filter:brightness(1.2)}75%{transform:translateX(8px) rotate(4deg)}}
+.dmg{font-weight:800;color:var(--red);font-size:15px;min-height:22px}
+.hpw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800}.hp i{background:var(--pink)}
+.tfb{min-height:64px;font-size:20px}
+.flash.okf{background:var(--mint)}.flash.badf{background:#ffe1e6}
 
 </style>
 </head>
@@ -187,6 +231,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
     <div class="stat hot"><b id="streak">0</b> ngày liên tiếp</div>
     <div class="stat"><b id="xp">0</b> XP</div>
     <div class="stat"><b id="frz">1</b> lượt đóng băng</div>
+    <div class="stat" id="fishS" role="button" tabindex="0" title="Xem mèo của quán"><b id="fish">0</b> 🐟 cá</div>
   </div>
   <div class="prog" id="prog"></div><a class="gear" href="#caidat">Cài đặt · Sao lưu</a>
   <div class="sync" id="sync">Đang kết nối đồng bộ…</div><div class="acct" id="acct"></div>
@@ -232,6 +277,8 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 <section id="today">
   <div class="start" id="start"></div>
   <button class="tired" id="tiredBtn">Hôm nay mệt · Ôn 5 thẻ trong 2 phút, vẫn giữ chuỗi</button>
+  <h2>Mèo của quán</h2>
+  <div class="card" id="pet"></div>
   <h2>Mục tiêu tuần này</h2>
   <div class="card wk" id="week"></div>
   <div class="card" id="mile"></div>
@@ -249,8 +296,8 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
   <p class="muted" id="revInfo"></p>
   <div class="bar"><i id="revBar" style="width:0"></i></div>
   <div id="revBox"></div>
-  <h2>Mini-game</h2>
-  <div class="card" id="game"></div>
+  <h2>Trò chơi</h2>
+  <div id="games"></div>
   <h2>Thư viện bài đã học</h2>
   <div id="lib" class="lib"></div>
 </section>
@@ -326,7 +373,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 </nav>
 
 <div class="sess" id="sess"><div class="shead"><button class="ghost" id="sx" aria-label="Đóng">✕</button><div class="sdots" id="sdots"></div></div><div class="sbody"><div id="sbody"></div></div></div>
-<div class="modal" id="modal"><div class="box"><div class="gift"></div><h3 id="mT">Hộp quà!</h3><p id="mB"></p><button class="pri" id="mC">Nhận</button></div></div>
+<div class="modal" id="modal"><div class="box"><div id="mI"><div class="gift"></div></div><h3 id="mT">Hộp quà!</h3><p id="mB"></p><button class="pri" id="mC">Nhận</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -360,11 +407,14 @@ const FACTS=[
  '민이에요 đọc là [미니에요]: nối âm làm "Tôi là Min" nghe y như "Tôi là Mini".'
 ];
 
-const DEF={start:today(),streak:0,best:0,last:'',frz:0,fw:'',xp:0,days:{},srs:{},pk:0,pz:0,pw:0,posted:{},showR:null};
+const DEF={start:today(),streak:0,best:0,last:'',frz:0,fw:'',xp:0,days:{},srs:{},pk:0,pz:0,pw:0,posted:{},showR:null,pet:{name:"Mochi",earn:0,fed:0,e:{},f:{},wear:"",ts:0,gd:{d:"",n:0},de:{d:"",n:0}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let dlCap=null,st=clone(DEF),L=[],db=null,ref=null,uid=null,tts=null,sample=null,dict=null,ready=false;
 try{const ls=localStorage.getItem('langlab');if(ls)st=Object.assign(st,JSON.parse(ls))}catch(e){}
-function clean(){for(const k in st.srs)if(!k.includes('|'))delete st.srs[k];['pk','pz','pw'].forEach(k=>{if(typeof st[k]!=='number')st[k]=0});st.posted=st.posted||{}}
+function clean(){for(const k in st.srs)if(!k.includes('|'))delete st.srs[k];['pk','pz','pw'].forEach(k=>{if(typeof st[k]!=='number')st[k]=0});st.posted=st.posted||{};
+  st.pet=Object.assign(clone(DEF.pet),st.pet||{});
+  ['gd','de'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k].n!=='number')st.pet[k]={d:'',n:0}});
+  ['earn','fed'].forEach(k=>{if(typeof st.pet[k]!=='number')st.pet[k]=0});['e','f'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k]!=='object')st.pet[k]={}})}
 clean();
 
 /* ---------- lưu & đồng bộ ---------- */
@@ -381,13 +431,18 @@ function merge(a,b){
   else if(b.last===a.last)r.streak=Math.max(a.streak||0,b.streak||0);
   r.days={...(b.days||{})};for(const d in a.days||{})r.days[d]={...(r.days[d]||{}),...a.days[d]};
   r.posted={...(b.posted||{}),...(a.posted||{})};
-  r.srs={...(b.srs||{})};for(const k in a.srs||{}){const x=a.srs[k],y=r.srs[k];if(!y||x.due>y.due||(x.due===y.due&&x.b>y.b))r.srs[k]=x}
+  r.srs={...(b.srs||{})};for(const k in a.srs||{}){const x=a.srs[k],y=r.srs[k];if(!y||((x.t||y.t)?(x.t||0)>(y.t||0):(x.due>y.due||(x.due===y.due&&x.b>y.b))))r.srs[k]=x}
+  const pa=a.pet||{},pb=b.pet||{};r.pet=Object.assign(clone(DEF.pet),pa);
+  r.pet.earn=Math.max(pa.earn||0,pb.earn||0);r.pet.fed=Math.max(pa.fed||0,pb.fed||0);
+  ["e","f"].forEach(k=>{const m={...(pb[k]||{})};for(const d in pa[k]||{})m[d]=Math.max(m[d]||0,pa[k][d]||0);r.pet[k]=m});
+  if((pb.ts||0)>(pa.ts||0)){r.pet.name=pb.name;r.pet.wear=pb.wear;r.pet.ts=pb.ts}
+  ["gd","de"].forEach(k=>{const x=pa[k]||{d:"",n:0},y=pb[k]||{d:"",n:0};r.pet[k]=x.d===y.d?{d:x.d,n:Math.max(x.n||0,y.n||0)}:(x.d>y.d?x:y)});
   if(a.showR===null&&b.showR!==undefined)r.showR=b.showR;
   return r;
 }
 async function flush(){
   if(saving||!dirty)return;saving=true;dirty=false;
-  try{const s=await ref.get();if(s.exists){st=merge(st,s.data());clean()}await ref.set(clone(st));$('#sync').textContent='Đã đồng bộ điện thoại ↔ máy tính'}
+  try{const s=await ref.get();if(s.exists){const pv=JSON.stringify(st.pet);st=merge(st,s.data());clean();head();if(JSON.stringify(st.pet)!==pv&&$('#today').classList.contains('on'))renderPet()}await ref.set(clone(st));$('#sync').textContent='Đã đồng bộ điện thoại ↔ máy tính'}
   catch(e){$('#sync').textContent='Chưa đồng bộ được, đã lưu trên máy này'}
   saving=false;if(dirty)flush();
 }
@@ -410,13 +465,13 @@ function mark(key,xp){
 function gift(title){
   const f=FACTS[Math.floor(Math.random()*FACTS.length)];
   const bonus=[10,10,15,20,30][Math.floor(Math.random()*5)];
-  st.xp+=bonus;save();head();
+  st.xp+=bonus;save();head();$("#mI").innerHTML='<div class="gift"></div>';
   $('#mT').textContent=(title||'Hộp quà')+': +'+bonus+' XP';$('#mB').textContent=f;$('#modal').classList.add('on');
 }
 $('#mC').onclick=()=>$('#modal').classList.remove('on');
 function head(){
   let s=st.streak;if(st.last&&diff(st.last,today())>(st.frz>0?2:1))s=0;
-  $('#streak').textContent=s;$('#xp').textContent=st.xp;$('#frz').textContent=st.frz;
+  $('#streak').textContent=s;$('#xp').textContent=st.xp;$('#frz').textContent=st.frz;$('#fish').textContent=bal();
   if(L.length)$('#prog').textContent='Tiếng Hàn: bài '+Math.min(st.pk+1,L.length)+' · Tiếng Trung: bài '+Math.min(st.pz+1,L.length)+' · Đã thuộc '+known()+' từ';
 }
 
@@ -536,9 +591,10 @@ function known(){return Object.keys(st.srs).filter(id=>id.includes('|r|')&&st.sr
 function rate(id,q,queue){
   const c=st.srs[id]||{b:0};
   if(c.due>today()&&q>0)return;
-  if(q===0){st.srs[id]={b:0,due:today()};queue.push(id)}
-  else if(q===1){const b=Math.max(1,c.b);st.srs[id]={b,due:addD(today(),1)}}
-  else{const b=Math.min(c.b+1,7);st.srs[id]={b,due:addD(today(),IV[b])};
+  const now=Date.now(),paid=c.t&&dstr(new Date(c.t))===today();
+  if(q===0){st.srs[id]={b:0,due:today(),t:now};queue.push(id)}
+  else if(q===1){const b=Math.max(1,c.b);st.srs[id]={b,due:addD(today(),1),t:now};if(!paid)earn(1)}
+  else{const b=Math.min(c.b+1,7);st.srs[id]={b,due:addD(today(),IV[b]),t:now};if(!paid)earn(1);
     if(id.includes('|r|')&&b>=2){const p=id.replace('|r|','|p|');if(!st.srs[p])st.srs[p]={b:0,due:addD(today(),1)}}}
   save();
 }
@@ -590,7 +646,7 @@ function renderToday(){
     <div class="two"><button data-i="${i}" data-l="zh"><small>Tiếng Trung · bấm nghe</small><span>${esc(b.han)}</span>${esc(b.zh)}</button><button data-i="${i}" data-l="ko"><small>Tiếng Hàn · bấm nghe</small><span>${esc(b.ko)}</span>${esc(b.kor)}${b.hanko?' · chữ Hán: '+esc(b.hanko):''}</button></div>
     ${b.note?`<p class="muted">${esc(b.note)}</p>`:''}</div>`).join('');
   $('#bridge').querySelectorAll('button').forEach(el=>el.onclick=()=>{const b=bl.bridge[+el.dataset.i];say(el.dataset.l==='zh'?b.han:b.ko,el.dataset.l)});
-  head();
+  renderPet();head();
 }
 
 /* ---------- chế độ 2 phút (luôn được tính) ---------- */
@@ -601,16 +657,16 @@ $('#tiredBtn').onclick=()=>{
   openOverlay([{t:'Chế độ 2 phút',r:box=>{
     if(!q.length){box.innerHTML=`<h2>Chế độ 2 phút</h2><p>Bạn chưa có thẻ nào để ôn. Hôm nay nghe lại đoạn truyện một lần nhé.</p><div class="row"><button class="pri" id="m2">Nghe đoạn tiếng Hàn</button><button class="ghost" id="m3">Nghe đoạn tiếng Trung</button></div><div class="row"><button class="pri" id="m4">Xong, giữ chuỗi</button></div>`;
       $('#m2').onclick=()=>playLines(curL('ko').ko.lines,'ko');$('#m3').onclick=()=>playLines(curL('zh').zh.lines,'zh');
-      $('#m4').onclick=()=>{mark('mini',5);toast('Đã giữ chuỗi ngày học. Mai học tiếp nhé!');closeOverlay();renderToday()};return}
+      $('#m4').onclick=()=>{if(mark('mini',5))earn(3);toast('Đã giữ chuỗi ngày học. Mai học tiếp nhé!');closeOverlay();renderToday()};return}
     box.innerHTML='<h2>Chế độ 2 phút: 5 thẻ</h2><div id="mrv"></div>';
-    runReview($('#mrv'),q,()=>{mark('mini',5);$('#mrv').insertAdjacentHTML('beforeend','<div class="row" style="justify-content:center"><button class="pri" id="mdone">Xong, đã giữ chuỗi</button></div>');$('#mdone').onclick=()=>{closeOverlay();renderToday()}});
+    runReview($('#mrv'),q,()=>{if(mark('mini',5))earn(3);$('#mrv').insertAdjacentHTML('beforeend','<div class="row" style="justify-content:center"><button class="pri" id="mdone">Xong, đã giữ chuỗi</button></div>');$('#mdone').onclick=()=>{closeOverlay();renderToday()}});
   }}]);
 };
 
 /* ---------- khung buổi học từng bước ---------- */
 let OV=null;
 function openOverlay(steps){OV={steps,i:0};$('#sess').classList.add('on');document.body.style.overflow='hidden';drawStep()}
-function closeOverlay(){stopAudio();$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday()}
+function closeOverlay(){stopAudio();$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday();if($('#review').classList.contains('on'))renderGames()}
 $('#sx').onclick=()=>closeOverlay();
 function drawStep(){
   const s=OV.steps[OV.i];
@@ -681,8 +737,8 @@ function openSession(g){
   steps.push({t:'Xong',r:box=>{
     const first=curIdx(g)===st[LK[g]]&&!allDone(g);
     if(first){addCards(g,l);st[LK[g]]++}
-    const got=mark(g,20);save();
-    box.innerHTML=`<div class="card flash"><div class="big2">Xong bài ${l.day} ${LN[g]}!</div><p>${first?`${c.core.length} từ mới và ${(c.say||[]).length} câu đã vào thẻ ôn. Ngày mai chúng sẽ quay lại.`:'Bạn vừa học lại bài này.'}</p><p class="muted">Ngày nào bận, chỉ cần bấm "Hôm nay mệt" để giữ chuỗi.</p></div>${nextBtn('Về trang chính')}`;
+    const got=mark(g,20);if(got)earn(10);save();
+    box.innerHTML=`<div class="card flash"><div class="big2">Xong bài ${l.day} ${LN[g]}!</div><p>${first?`${c.core.length} từ mới và ${(c.say||[]).length} câu đã vào thẻ ôn. Ngày mai chúng sẽ quay lại.`:'Bạn vừa học lại bài này.'}</p>${got?`<p><b>+10 🐟 cho ${esc(st.pet.name)}</b>. Về trang chính để cho mèo ăn nhé!</p>`:''}<p class="muted">Ngày nào bận, chỉ cần bấm "Hôm nay mệt" để giữ chuỗi.</p></div>${nextBtn('Về trang chính')}`;
     if(got)setTimeout(()=>gift('Hoàn thành bài'),400);
   }});
   openOverlay(steps);
@@ -815,43 +871,389 @@ function renderReview(){
   $('#revInfo').textContent=q.length?`${q.length} thẻ đến hạn · Hàn ${by('ko')} · Trung ${by('zh')}. Thẻ gồm 4 loại: nhìn-hiểu, nghe-hiểu, nói từ, nói câu.`:'Không còn thẻ nào đến hạn. Thẻ mới vào sau mỗi bài học.';
   const box=$('#revBox');box.dataset.bar='#revBar';
   if(q.length)runReview(box,q.slice(0,30),()=>{});else{box.innerHTML='';$('#revBar').style.width='100%'}
-  renderGame();
+  renderGames();
   const libs=L.filter((l,i)=>i<st.pk||i<st.pz);
   $('#lib').innerHTML=libs.length?libs.map(l=>`<details class="card"><summary>Bài ${l.day}: ${esc(l.title)}</summary>${['ko','zh'].filter(g=>L.indexOf(l)<st[LK[g]]).map(g=>`<h3 style="margin-top:12px">${esc(l[g].ep)}</h3>${l[g].lines.map((x,k)=>`<div class="line" data-lg="${g}" data-lt="${esc(x.t)}">${lineHTML(x,g,k,true,false).replace(/^<div class="line" data-li="\d+">|<\/div>$/g,'')}</div>`).join('')}`).join('')}</details>`).join(''):'<p class="muted">Học xong bài đầu tiên, bài sẽ xuất hiện ở đây để bạn nghe lại.</p>';
   $('#lib').onclick=e=>{const r=e.target.closest('[data-lg]');if(r)say(r.dataset.lt,r.dataset.lg)};
 }
+/* ---------- mèo của quán: phần thưởng khi học ---------- */
+// Cá chỉ có khi học thật: nhớ thẻ đến hạn, xong bài, chấm Writing, đăng video. Trò chơi có trần mỗi ngày.
+// Bỏ học thì mèo chỉ ngủ gật, không bao giờ ốm hay biến mất.
+const PST=[[0,'Mèo sơ sinh'],[40,'Mèo con'],[150,'Mèo nhỡ'],[400,'Mèo lớn'],[900,'Mèo phụ quán'],[2000,'Mèo chủ quán']];
+const ITEMS=[['no','Nơ hồng',20],['khan','Khăn quàng',80],['mu','Mũ barista',250],['kinh','Kính tròn',600],['vuong','Vương miện',1200]];
+const GCAP=15;
+// Cá đếm riêng theo từng máy rồi cộng lại, để hai máy cùng kiếm cá không mất của nhau khi đồng bộ.
+const DEV=(()=>{try{let d=localStorage.getItem('langlab-dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('langlab-dev',d)}return d}catch(e){return 'x'}})();
+const sumM=m=>Object.values(m||{}).reduce((a,b)=>a+(+b||0),0);
+function earnT(){return (st.pet.earn||0)+sumM(st.pet.e)}
+function fedT(){return (st.pet.fed||0)+sumM(st.pet.f)}
+function bal(){return Math.max(0,earnT()-fedT())}
+const stageOf=f=>{let s=0;PST.forEach(([n],i)=>{if(f>=n)s=i});return s};
+function earn(n){
+  if(!n)return 0;const d=today();
+  if(st.pet.de.d!==d)st.pet.de={d,n:0};
+  st.pet.de.n+=n;st.pet.e[DEV]=(st.pet.e[DEV]||0)+n;save();head();
+  const f=$('#fishS');if(f){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}
+  return n;
+}
+function gfish(n){
+  const d=today();if(st.pet.gd.d!==d)st.pet.gd={d,n:0};
+  const g=Math.max(0,Math.min(n,GCAP-st.pet.gd.n));st.pet.gd.n+=g;earn(g);return g;
+}
+function mood(){const d=today();if(st.days[d]&&Object.keys(st.days[d]).length)return 'vui';if(st.last&&diff(st.last,d)<=1)return 'cho';return 'ngu'}
+function catSVG(stg,md,wear){
+  const s=[.6,.7,.8,.88,.95,1][stg]||1;
+  const eyes=md==='vui'?'<path d="M60 67q6-8 12 0M88 67q6-8 12 0" stroke="#33403b" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    :md==='ngu'?'<path d="M60 66h12M88 66h12" stroke="#33403b" stroke-width="3.4" stroke-linecap="round"/>'
+    :'<circle cx="66" cy="65" r="5" fill="#33403b"/><circle cx="94" cy="65" r="5" fill="#33403b"/><circle cx="68" cy="63" r="1.6" fill="#fff"/><circle cx="96" cy="63" r="1.6" fill="#fff"/>';
+  const W={
+    no:'<g transform="translate(55 31) rotate(-20)"><path d="M0 0l-13-8v16zM0 0l13-8v16z" fill="#ff8fa3"/><circle r="4" fill="#ff6f8a"/></g>',
+    khan:'<path d="M50 92q30 12 60 0v9q-30 12-60 0z" fill="#5bbf8f"/><path d="M96 100l6 20 9-3-5-19z" fill="#4aa87b"/>',
+    mu:'<path d="M54 34q26-30 52 0z" fill="#8a5a3c"/><ellipse cx="80" cy="34" rx="32" ry="6" fill="#a8714d"/>',
+    kinh:'<g fill="none" stroke="#33403b" stroke-width="2.6"><circle cx="66" cy="65" r="10"/><circle cx="94" cy="65" r="10"/><path d="M76 65h8"/></g>',
+    vuong:'<path d="M62 32V16l9 8 9-12 9 12 9-8v16z" fill="#ffd25e" stroke="#e8b33a" stroke-width="2" stroke-linejoin="round"/>'
+  };
+  return `<svg viewBox="0 0 160 150" class="cat" role="img" aria-label="Mèo của quán">
+  <ellipse cx="80" cy="144" rx="46" ry="5" fill="#000" opacity=".06"/>
+  <g transform="translate(80 144) scale(${s}) translate(-80 -144)">
+   <path d="M116 124q34-4 28-42" stroke="#f4b26b" stroke-width="11" fill="none" stroke-linecap="round"/>
+   <ellipse cx="80" cy="114" rx="40" ry="30" fill="#ffd9a8"/>
+   <ellipse cx="80" cy="121" rx="22" ry="18" fill="#fff3e0"/>
+   <ellipse cx="64" cy="140" rx="11" ry="6" fill="#ffd9a8"/><ellipse cx="96" cy="140" rx="11" ry="6" fill="#ffd9a8"/>
+   <path d="M50 46L46 12L76 32Z" fill="#ffd9a8"/><path d="M110 46L114 12L84 32Z" fill="#ffd9a8"/>
+   <path d="M53 38L51 21L67 32Z" fill="#ffb3b3"/><path d="M107 38L109 21L93 32Z" fill="#ffb3b3"/>
+   <circle cx="80" cy="64" r="36" fill="#ffd9a8"/>
+   <path d="M72 31l2 10M80 29v11M88 31l-2 10" stroke="#f4b26b" stroke-width="3.5" stroke-linecap="round"/>
+   ${eyes}
+   <ellipse cx="58" cy="77" rx="6" ry="3.5" fill="#ffb3b3"/><ellipse cx="102" cy="77" rx="6" ry="3.5" fill="#ffb3b3"/>
+   <path d="M77 72h6l-3 3z" fill="#ff8fa3"/>
+   <path d="M74 78q3 4 6 0q3 4 6 0" stroke="#33403b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+   <path d="M46 72h-14M46 78l-13 3M114 72h14M114 78l13 3" stroke="#d9a678" stroke-width="1.8" stroke-linecap="round"/>
+   ${W[wear]||''}
+  </g>
+  ${md==='ngu'?'<text x="120" y="42" font-size="16" font-weight="800" fill="#7a857f">z</text><text x="132" y="26" font-size="21" font-weight="800" fill="#7a857f">Z</text>':''}
+  ${md==='vui'?'<path d="M134 44c-4-6-12-2-8 4l8 7 8-7c4-6-4-10-8-4z" fill="#ff8fa3"/>':''}
+  </svg>`;
+}
+const MEOW=['야옹! · ya-ong (mèo kêu, tiếng Hàn)','喵～ · miāo (mèo kêu, tiếng Trung)','고양이 · goyangi = con mèo','猫 · māo = con mèo · Hán Việt: miêu','배고파요 · baegopayo = Con đói rồi!','我饿了 · wǒ è le = Con đói rồi!'];
+let meowI=0;
+function showModal(icon,title,body){$('#mI').innerHTML=icon;$('#mT').textContent=title;$('#mB').textContent=body;$('#modal').classList.add('on')}
+function renderPet(){
+  const box=$('#pet');if(!box)return;
+  const p=st.pet,F=fedT(),stg=stageOf(F),md=mood(),nx=PST[stg+1],b=bal(),nm=esc(p.name);
+  const msg={vui:`${nm} vui lắm vì hôm nay bạn đã học!`,cho:`${nm} đang chờ bạn học bài hôm nay.`,ngu:`${nm} ngủ gật vì nhớ bạn. Học một chút là nó dậy ngay.`}[md];
+  box.innerHTML=`<div class="petw"><div class="petc" id="petC" title="Bấm vào mèo">${catSVG(stg,md,p.wear)}<div class="bub" id="petB"></div></div>
+    <div><h3 style="margin:0"><button class="nm" id="petN" aria-label="Đổi tên mèo">${nm} ✎</button></h3>
+    <div class="muted"><b>${PST[stg][1]}</b> · đã ăn ${F} 🐟</div>
+    ${nx?`<div class="bar" style="margin:6px 0"><i style="width:${(F-PST[stg][0])/(nx[0]-PST[stg][0])*100}%"></i></div><div class="muted">Còn ${nx[0]-F} 🐟 nữa để thành ${nx[1]}</div>`:'<div class="muted">Đã lớn hết cỡ, là mèo chủ quán rồi!</div>'}
+    <p style="margin:8px 0 0">${msg}</p>
+    <div class="row"><button class="pri" id="feed1" ${b?'':'disabled'}>Cho ăn 🐟 · còn ${b}</button>${b>1?'<button class="ghost" id="feedA">Cho ăn hết</button>':''}</div>
+    ${b?'':'<p class="muted" style="margin:6px 0 0">Hết cá rồi. Ôn thẻ, học bài hoặc chơi game để kiếm thêm.</p>'}</div></div>
+    <div class="wear">${ITEMS.map(([k,n,need])=>F>=need?`<button class="${p.wear===k?'pri':'ghost'}" data-wear="${k}">${n}</button>`:`<button class="ghost" disabled>🔒 ${n} · ${need} 🐟</button>`).join('')}</div>
+    <p class="muted" style="margin:8px 0 0">Hôm nay kiếm được ${p.de.d===today()?p.de.n:0} 🐟.</p>
+    <details><summary>Cách kiếm cá</summary><ul>
+      <li>Mỗi thẻ ôn đến hạn bạn nhớ được: +1 🐟</li><li>Xong một bài tiếng Hàn hoặc tiếng Trung: +10 🐟</li>
+      <li>Chấm một bài Writing: +8 🐟 · Đăng video: +5 🐟 · Chế độ 2 phút: +3 🐟</li><li>Đánh bại Boss ôn tập: +5 🐟</li>
+      <li>Trò chơi: tối đa ${GCAP} 🐟 mỗi ngày, để bạn học thật chứ không cày game</li></ul>
+      <p class="muted">Bỏ học vài ngày thì ${nm} chỉ ngủ gật, không bao giờ ốm hay biến mất.</p></details>`;
+  const feed=n=>{
+    if(!n)return;const P=st.pet,f0=fedT(),s0=stageOf(f0);P.f[DEV]=(P.f[DEV]||0)+n;const f1=fedT();save();renderPet();head();
+    const c=$('#petC');c.classList.add('hop');for(let k=0;k<Math.min(n,4);k++){const h=document.createElement('span');h.className='hrt';h.textContent=k%2?'💕':'🐟';h.style.left=(30+k*12)+'%';h.style.animationDelay=k*.12+'s';c.append(h)}
+    const nu=ITEMS.filter(([,,need])=>f0<need&&f1>=need);
+    const s1=stageOf(f1);
+    if(s1>s0)setTimeout(()=>showModal(catSVG(s1,'vui',P.wear),`${P.name} đã lớn: ${PST[s1][1]}!`,nu.length?'Mở khoá thêm: '+nu.map(x=>x[1]).join(', ')+'. Bấm vào món đồ để đeo cho mèo.':'Cảm ơn bạn đã học đều. Cứ thế này mèo sẽ thành chủ quán!'),700);
+    else if(nu.length)toast('Mở khoá: '+nu.map(x=>x[1]).join(', ')+'. Bấm để đeo cho '+P.name);
+  };
+  $('#feed1').onclick=()=>feed(Math.min(1,bal()));
+  if($('#feedA'))$('#feedA').onclick=()=>feed(bal());
+  $('#petN').onclick=()=>{const P=st.pet,v=prompt('Đặt tên cho mèo của quán',P.name);if(v&&v.trim()){P.name=v.trim().slice(0,16);P.ts=Date.now();save();renderPet()}};
+  box.querySelectorAll('[data-wear]').forEach(el=>el.onclick=()=>{const P=st.pet;P.wear=P.wear===el.dataset.wear?'':el.dataset.wear;P.ts=Date.now();save();renderPet()});
+  $('#petC').onclick=()=>{const bb=$('#petB');bb.textContent=MEOW[meowI++%MEOW.length];bb.classList.add('on');const c=$('#petC');c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');clearTimeout(renderPet.h);renderPet.h=setTimeout(()=>bb.classList.remove('on'),2600)};
+}
+{const f=$('#fishS');const go=()=>{location.hash='today';setTimeout(()=>$('#pet')&&$('#pet').scrollIntoView({behavior:'smooth',block:'center'}),60)};f.onclick=go;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+
+/* ---------- trò chơi ---------- */
+const GL=()=>{try{return localStorage.getItem('langlab-gl')||'all'}catch(e){return 'all'}};
+const GLS=()=>GL()==='all'?['ko','zh']:[GL()];
+const uniqVi=a=>a.filter((x,i)=>a.findIndex(y=>y.vi===x.vi)===i);
+const srcL=g=>{const a=learned(g);return a.length?a:[curL(g)]};
 function gameCards(){
-  let w=[];['ko','zh'].forEach(g=>learned(g).forEach(l=>l[g].core.forEach(v=>w.push({g,...v}))));
-  if(w.length<5)['ko','zh'].forEach(g=>curL(g)[g].core.forEach(v=>w.push({g,...v})));
+  const gs=GLS();let w=[];
+  gs.forEach(g=>learned(g).forEach(l=>l[g].core.forEach(v=>{if(!w.some(x=>x.g===g&&x.w===v.w))w.push({g,...v})})));
+  if(w.length<6)gs.forEach(g=>curL(g)[g].core.forEach(v=>{if(!w.some(x=>x.g===g&&x.w===v.w))w.push({g,...v})}));
   return w;
 }
-function renderGame(){
-  const cards=gameCards();
-  if(new Date().getDate()%2)return listenGame(cards);
-  const pick=shuffle(cards).slice(0,5);let sel=null,ok=0;const t0=Date.now();
-  const left=pick.map((c,i)=>`<button class="tile" data-s="L" data-i="${i}">${esc(c.w)}</button>`);
-  const right=shuffle(pick.map((c,i)=>`<button class="tile" data-s="R" data-i="${i}">${esc(c.vi)}</button>`));
-  $('#game').innerHTML=`<h3>Ghép cặp: từ ↔ nghĩa</h3><p class="muted">Chọn một từ bên trái, rồi chọn nghĩa đúng bên phải.</p><div class="grid2"><div style="display:grid;gap:8px">${left.join('')}</div><div style="display:grid;gap:8px">${right.join('')}</div></div><p id="gs" class="muted"></p>`;
-  $('#game').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
-    if(b.classList.contains('ok'))return;
-    if(b.classList.contains('ok'))return;
-    if(b.dataset.s==='L'){$('#game').querySelectorAll('.tile.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(pick[+b.dataset.i].w,pick[+b.dataset.i].g);return}
-    if(!sel)return;
-    if(sel.dataset.i===b.dataset.i){sel.classList.add('ok');b.classList.add('ok');sel=null;ok++;if(ok===5)$('#gs').textContent='Hoàn thành trong '+Math.round((Date.now()-t0)/1000)+' giây!'}
-    else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400)}
+// Chơi sai từ nào thì thẻ nhìn-hiểu của từ đó quay lại sớm hơn (ngày mai), không bị đặt lại từ đầu.
+function miss(c){
+  if(!c||!c.w)return;const id=c.g+'|r|'+c.w,s=st.srs[id];if(!s)return;
+  const t=addD(today(),1);if(s.due>t){st.srs[id]={...s,due:t,t:Date.now()};save()}
+}
+const alive=ov=>OV===ov;
+function few(box,need){box.innerHTML=`<h2>Chưa đủ từ để chơi</h2><p>Trò này cần ít nhất ${need} từ. Học thêm bài, hoặc chọn "Cả hai" ngôn ngữ ở danh sách trò chơi.</p><div class="row"><button class="pri" id="gBack">Về danh sách</button></div>`;$('#gBack').onclick=()=>closeOverlay()}
+function gameOver(box,k,title,lines,got,want){
+  const g=GAMES.find(x=>x.k===k);
+  box.innerHTML=`<div class="card flash"><div style="font-size:44px;line-height:1.2">${g.e}</div><div class="big2">${title}</div>${lines.map(x=>`<p style="margin:2px 0">${x}</p>`).join('')}
+    <p style="margin-top:10px"><b>${got?`+${got} 🐟 cho ${esc(st.pet.name)}`:want?`Hôm nay đã nhận đủ ${GCAP} 🐟 từ trò chơi. Ôn thẻ và học bài vẫn được cá nhé!`:''}</b></p></div>
+    <div class="row" style="justify-content:center"><button class="pri" id="gAgain">Chơi lại</button><button class="ghost" id="gBack">Về danh sách</button></div>`;
+  $('#gAgain').onclick=()=>{stopAudio();box.innerHTML='';g.run(box)};$('#gBack').onclick=()=>closeOverlay();
+}
+const GAMES=[
+  {k:'boss',e:'👾',n:'Boss ôn tập',d:'Thẻ đến hạn thành quái vật. Nhớ đúng là ra đòn.',run:bossGame},
+  {k:'fall',e:'🌧️',n:'Hứng từ rơi',d:'Chạm đúng nghĩa trước khi từ rơi xuống đất.',run:fallGame},
+  {k:'mem',e:'🃏',n:'Lật thẻ trí nhớ',d:'Lật tìm các cặp từ và nghĩa.',run:memGame},
+  {k:'arr',e:'🧩',n:'Xếp câu trong truyện',d:'Xếp lại câu của Minh và Mini, nhớ cả ngữ pháp.',run:arrGame},
+  {k:'cloze',e:'✏️',n:'Điền từ vào câu',d:'Chọn từ còn thiếu trong câu truyện.',run:clozeGame},
+  {k:'tf',e:'⚡',n:'Đúng hay sai 60 giây',d:'Từ và nghĩa có khớp không? Bấm thật nhanh.',run:tfGame},
+  {k:'match',e:'🔗',n:'Ghép cặp',d:'Nối 5 từ với nghĩa đúng.',run:matchGame},
+  {k:'listen',e:'🎧',n:'Nghe đoán nghĩa',d:'Nghe từ rồi chọn nghĩa.',run:listenGame}
+];
+function renderGames(){
+  const box=$('#games');if(!box)return;
+  const gl=GL(),gd=st.pet.gd.d===today()?st.pet.gd.n:0,due=dueCards(gl==='all'?undefined:gl).length;
+  box.innerHTML=`<p class="muted" style="margin-top:0">Cá cho ${esc(st.pet.name)} từ trò chơi hôm nay: <b>${gd}/${GCAP}</b> 🐟. Chơi sai từ nào, từ đó sẽ quay lại thẻ ôn sớm hơn.</p>
+    <div class="row seg" style="margin-top:0">${[['all','Cả hai'],['ko','Tiếng Hàn'],['zh','Tiếng Trung']].map(([k,n])=>`<button class="${gl===k?'pri':'ghost'}" data-gl="${k}">${n}</button>`).join('')}</div>
+    <div class="games">${GAMES.map(g=>`<button class="gm" data-gm="${g.k}"><span class="ge">${g.e}</span><b>${g.n}</b><small>${g.d}</small>${g.k==='boss'&&due?`<i class="badge">${due} thẻ</i>`:''}</button>`).join('')}</div>`;
+  box.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('langlab-gl',b.dataset.gl)}catch(e){};renderGames()});
+  box.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{const g=GAMES.find(x=>x.k===b.dataset.gm);openOverlay([{t:g.n,r:bx=>g.run(bx)}])});
+}
+
+/* Boss ôn tập: thẻ đến hạn thật, chấm như ôn thường (có tính lịch ôn) */
+function bossSVG(r,hit){
+  return `<svg viewBox="0 0 120 110" class="bossv ${hit?'hit':''}" style="width:${55+45*r}%" role="img" aria-label="Quái Quên">
+  <ellipse cx="60" cy="105" rx="38" ry="5" fill="#000" opacity=".07"/>
+  <path d="M18 96c-6-40 10-74 42-74s48 34 42 74c-8 6-14-4-21 2s-14 6-21 0-13 4-21-2-14 6-21 0z" fill="#c9b8f5"/>
+  <path d="M60 22q-4-12 6-16" stroke="#c9b8f5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="67" cy="6" r="4" fill="#ff8fa3"/>
+  <circle cx="46" cy="56" r="10" fill="#fff"/><circle cx="76" cy="56" r="10" fill="#fff"/>
+  ${hit?'<path d="M41 52l10 8M51 52l-10 8M71 52l10 8M81 52l-10 8" stroke="#4b3a7a" stroke-width="3" stroke-linecap="round"/>':'<circle cx="48" cy="58" r="4.5" fill="#4b3a7a"/><circle cx="78" cy="58" r="4.5" fill="#4b3a7a"/>'}
+  <path d="M36 42l16 6M86 42l-16 6" stroke="#4b3a7a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 78q14 ${hit?-8:9} 28 0" stroke="#4b3a7a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="36" cy="72" rx="6" ry="3.5" fill="#f7a8c4"/><ellipse cx="86" cy="72" rx="6" ry="3.5" fill="#f7a8c4"/></svg>`;
+}
+function bossGame(box){
+  const ov=OV,gl=GL();
+  let q=shuffle(dueCards(gl==='all'?undefined:gl)).slice(0,20),practice=false;
+  if(!q.length){practice=true;q=shuffle(Object.keys(st.srs).filter(id=>(gl==='all'||id.startsWith(gl+'|'))&&cardInfo(id))).slice(0,8)}
+  if(!q.length){box.innerHTML='<h2>Boss ôn tập</h2><p>Chưa có thẻ nào. Học xong bài đầu tiên, Quái Quên sẽ xuất hiện.</p><div class="row"><button class="pri" id="gBack">Về danh sách</button></div>';$('#gBack').onclick=()=>closeOverlay();return}
+  const max=q.length;let hp=max,i=0,flip=false,hits=0,last='';
+  const win=()=>{
+    const got=practice?gfish(2):(mark('boss',0)?earn(5):0);
+    gameOver(box,'boss',practice?'Thắng trận tập!':'Đánh bại Quái Quên!',[`Bạn ra ${hits} đòn.`,practice?'Trận tập không đổi lịch ôn.':'Các thẻ đã được xếp lịch ôn mới.'],got,practice?2:0);
+    if(!practice)$('#gAgain').remove();
+  };
+  const draw=hit=>{
+    if(!alive(ov))return;
+    const id=q[i];
+    if(!id||hp<=0){win();return}
+    const c=cardInfo(id);if(!c){i++;hp--;draw();return}
+    box.innerHTML=`<div class="hpw"><span>👾 Quái Quên</span><div class="bar hp"><i style="width:${hp/max*100}%"></i></div><span>${hp}/${max}</span></div>
+      <div class="bossw">${bossSVG(hp/max,hit)}<div class="dmg">${last}</div></div>
+      <div class="card flash" style="min-height:190px">${flip?cardBack(c):cardFront(c)}</div>
+      <div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi ⚔</button>':'<button class="ghost" data-a="1">Nghe</button><button class="pri" data-f="1">Lật thẻ</button>'}</div>`;
+    last='';
+    if(!flip&&c.t==='l')say(c.w,c.g);
+    const a=box.querySelector('[data-a]');if(a)a.onclick=()=>say(c.w,c.g);
+    const f=box.querySelector('[data-f]');if(f)f.onclick=()=>{flip=true;draw();if(c.t!=='l')say(c.w,c.g)};
+    box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+      const v=+b.dataset.q;
+      if(!practice)rate(id,v,q);else if(v===0)q.push(id);
+      if(v>=1){hp--;hits++;last=v===2?'💥 Trúng đòn!':'Trúng nhẹ!'}else last='Quái Quên cười hả hả… thẻ này sẽ quay lại';
+      i++;flip=false;draw(v>=1);
+    });
+  };
+  box.innerHTML=`<span class="steptag">Boss ôn tập</span><h2>${practice?'Đánh tập với Quái Quên':'Quái Quên xuất hiện!'}</h2><div class="bossw">${bossSVG(1)}</div>
+    <p>${practice?'Hôm nay không còn thẻ đến hạn, nên đây là trận tập: không đổi lịch ôn.':`Nó có <b>${max} máu</b>, bằng số thẻ đến hạn. Mỗi thẻ bạn nhớ được là một đòn. Quên thì thẻ quay lại cuối trận.`}</p>
+    <div class="row"><button class="pri" id="bgo">Vào trận</button></div>`;
+  $('#bgo').onclick=()=>draw();
+}
+
+/* Hứng từ rơi */
+function fallGame(box){
+  const ov=OV,p=uniqVi(gameCards());if(p.length<4)return few(box,4);
+  const N=15;let lives=3,score=0,n=0,combo=0,best=0,raf=0,lock=true,lastW='';
+  box.innerHTML=`<span class="steptag">Hứng từ rơi</span><div class="ghud"><span id="fl"></span><span>Điểm <b id="fs">0</b></span><span id="fc"></span></div>
+    <div class="fall" id="fa"><div class="fw" id="fw">Sẵn sàng?</div><div class="gnd"></div></div><div class="grid2" id="fo" style="margin-top:10px"></div>`;
+  const fa=$('#fa'),fw=$('#fw'),fo=$('#fo');
+  const hud=()=>{$('#fl').textContent='❤️'.repeat(lives)+'🤍'.repeat(3-lives);$('#fs').textContent=score;$('#fc').textContent=combo>=3?'Combo x'+combo:''};
+  const end=()=>{cancelAnimationFrame(raf);const want=Math.min(3,Math.floor(score/5))+(lives===3&&score>=N?1:0);gameOver(box,'fall',lives>0?'Hết lượt!':'Hết tim rồi',[`Đúng ${score}/${n} từ`,`Combo dài nhất: ${best}`],gfish(want),want)};
+  const fail=(ans)=>{
+    if(lock)return;lock=true;cancelAnimationFrame(raf);lives--;combo=0;miss(ans);
+    fw.classList.add('lost');fw.innerHTML=`${esc(ans.w)}<small>${esc(ans.r)} · ${esc(ans.vi)}</small>`;
+    fo.querySelectorAll('.tile').forEach(x=>{x.disabled=true;if(x.dataset.ok)x.classList.add('right')});hud();
+    setTimeout(()=>alive(ov)&&next(),1500);
+  };
+  const next=()=>{
+    if(!alive(ov))return;
+    if(n>=N||lives<=0)return end();
+    n++;
+    const pool=p.filter(x=>x.w!==lastW),ans=pool[Math.floor(Math.random()*pool.length)];lastW=ans.w;
+    const same=shuffle(p.filter(x=>x!==ans&&x.g===ans.g)),other=shuffle(p.filter(x=>x!==ans&&x.g!==ans.g));
+    const opts=shuffle([ans,...same.concat(other).slice(0,3)]);
+    fw.className='fw';fw.textContent=ans.w;fw.style.top='0px';
+    fo.innerHTML=opts.map((o,i)=>`<button class="tile" data-i="${i}" ${o===ans?'data-ok="1"':''}>${esc(o.vi)}</button>`).join('');
+    fo.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+      if(lock)return;const o=opts[+b.dataset.i];
+      if(o===ans){lock=true;cancelAnimationFrame(raf);score++;combo++;best=Math.max(best,combo);b.classList.add('right');fw.classList.add('got');fw.innerHTML=`${esc(ans.w)}<small>${esc(ans.r)}</small>`;hud();setTimeout(()=>alive(ov)&&next(),700)}
+      else{b.classList.add('wrong');fail(ans)}
+    });
+    say(ans.w,ans.g);
+    const dur=Math.max(3800,7500-n*260),t0=performance.now();lock=false;
+    const tick=t=>{if(!alive(ov)||lock)return;const H=fa.clientHeight-fw.offsetHeight-14;fw.style.top=Math.min(1,(t-t0)/dur)*H+'px';if(t-t0>=dur)fail(ans);else raf=requestAnimationFrame(tick)};
+    raf=requestAnimationFrame(tick);
+  };
+  hud();
+  fo.innerHTML='<button class="pri" id="fgo" style="grid-column:1/-1">Bắt đầu</button><p class="muted" style="grid-column:1/-1;margin:0">Từ rơi dần xuống. Chạm vào nghĩa đúng trước khi nó chạm đất. Sai hoặc để rơi mất 1 tim; có 3 tim, 15 từ.</p>';
+  $('#fgo').onclick=next;
+}
+
+/* Lật thẻ trí nhớ */
+function memGame(box){
+  const ov=OV,p=uniqVi(gameCards());if(p.length<3)return few(box,3);
+  const k=Math.min(6,p.length),ws=shuffle(p).slice(0,k);
+  const cs=shuffle(ws.flatMap((w,i)=>[{i,s:'w'},{i,s:'m'}]));
+  let open=[],moves=0,done=0;const t0=Date.now();
+  box.innerHTML=`<span class="steptag">Lật thẻ trí nhớ</span><h2>Tìm ${k} cặp từ và nghĩa</h2><p class="muted" id="mm">Lượt lật: 0</p>
+    <div class="mem">${cs.map((c,j)=>`<button class="mc" data-j="${j}" aria-label="Thẻ úp"><span>🐾</span></button>`).join('')}</div>`;
+  const show=(b,c)=>{const w=ws[c.i];b.classList.add('open');b.innerHTML=c.s==='w'?`<b>${esc(w.w)}</b>`:`<span class="mv">${esc(w.vi)}</span>`};
+  const hide=b=>{b.classList.remove('open');b.innerHTML='<span>🐾</span>'};
+  box.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+    if(!alive(ov)||b.classList.contains('open')||open.length>=2)return;
+    const c=cs[+b.dataset.j];show(b,c);if(c.s==='w')say(ws[c.i].w,ws[c.i].g);
+    open.push([b,c]);if(open.length<2)return;
+    moves++;$('#mm').textContent='Lượt lật: '+moves;
+    const[[b1,c1],[b2,c2]]=open;
+    if(c1.i===c2.i){b1.classList.add('done');b2.classList.add('done');b1.disabled=b2.disabled=true;open=[];done++;
+      if(done===k)setTimeout(()=>{if(!alive(ov))return;const sec=Math.round((Date.now()-t0)/1000),want=k<6?1:moves<=k+4?3:2;gameOver(box,'mem','Tìm đủ cặp rồi!',[`${moves} lượt lật · ${sec} giây`],gfish(want),want)},700)}
+    else setTimeout(()=>{if(!alive(ov))return;hide(b1);hide(b2);open=[]},950);
   });
 }
-function listenGame(cards){
+
+/* Xếp câu trong truyện (dữ liệu "arrange" trong lessons.json, có cả các thứ tự khác cũng đúng) */
+function arrGame(box){
+  const ov=OV,all=[];GLS().forEach(g=>srcL(g).forEach(l=>(l[g].arrange||[]).forEach(x=>all.push({g,...x}))));
+  if(!all.length){box.innerHTML='<h2>Chưa có câu để xếp</h2><p>Bài này chưa có dữ liệu xếp câu.</p><div class="row"><button class="pri" id="gBack">Về danh sách</button></div>';$('#gBack').onclick=()=>closeOverlay();return}
+  const items=shuffle(all).slice(0,5);let i=0,score=0,picked=[],order=null,missed=false,done=false;
+  const draw=()=>{
+    if(!alive(ov))return;
+    if(i>=items.length){const want=score>=5?3:score>=3?2:score?1:0;return gameOver(box,'arr','Xếp xong!',[`Đúng ngay lần đầu: ${score}/${items.length} câu`],gfish(want),want)}
+    const it=items[i];
+    if(!order){order=shuffle(it.tiles.map((_,k)=>k));if(it.tiles.length>1&&order.every((k,j)=>it.tiles[k]===it.tiles[j]))order.push(order.shift())}
+    box.innerHTML=`<span class="steptag">Xếp câu · ${i+1}/${items.length} · ${LN[it.g]}</span><h2>${esc(it.vi)}</h2>
+      <div class="slot arrs">${picked.map((k,j)=>`<button class="tk on" data-u="${j}" ${done?'disabled style="opacity:1"':''}>${esc(it.tiles[k])}</button>`).join('')}${done?'<span class="ok"> ✓</span>':''}</div>
+      ${done?`<div class="t">${esc(it.t)}</div><div class="r">${esc(it.r)}</div><div class="row"><button class="ghost" id="aL">Nghe lại</button><button class="pri" id="aN">${i+1<items.length?'Câu tiếp →':'Xem kết quả'}</button></div>`
+      :`<div class="row">${order.map(k=>`<button class="tk" data-k="${k}" ${picked.includes(k)?'disabled':''}>${esc(it.tiles[k])}</button>`).join('')}</div>
+        <p class="muted">Bấm các mảnh theo đúng thứ tự. Bấm mảnh đã chọn để bỏ ra.</p><div class="row"><button class="ghost" id="aS">Xem đáp án</button></div>`}`;
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      picked.push(+b.dataset.k);
+      if(picked.length===it.tiles.length){
+        const got=picked.map(k=>it.tiles[k]).join('|');
+        if([it.tiles].concat(it.alts||[]).some(a=>a.join('|')===got)){done=true;if(!missed)score++;say(it.t,it.g)}
+        else{missed=true;picked=[];toast('Chưa đúng thứ tự, thử lại nhé')}
+      }
+      draw();
+    });
+    box.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(done)return;picked.splice(+b.dataset.u,1);draw()});
+    const s=$('#aS');if(s)s.onclick=()=>{missed=true;done=true;picked=it.tiles.map((_,k)=>k);say(it.t,it.g);draw()};
+    const lb=$('#aL');if(lb)lb.onclick=()=>say(it.t,it.g);
+    const nb=$('#aN');if(nb)nb.onclick=()=>{stopAudio();i++;picked=[];order=null;missed=false;done=false;draw()};
+  };
+  draw();
+}
+
+/* Điền từ vào câu: câu trong truyện, mẫu câu và câu luyện nói */
+function clozeGame(box){
+  const ov=OV,p=gameCards(),out=[],seen=new Set();
+  GLS().forEach(g=>{
+    const words=p.filter(w=>w.g===g);
+    srcL(g).forEach(l=>{const c=l[g];[...c.lines,...(c.say||[]),...((c.pattern&&c.pattern.examples)||[])].forEach(s=>{
+      if(seen.has(s.t))return;const tl=((l[g].arrange||[]).find(a=>a.t===s.t)||{}).tiles;const m=words.filter(w=>g==='ko'?new RegExp('(^|[\\s"“])'+w.w).test(s.t):tl?tl.includes(w.w):s.t.includes(w.w));if(!m.length)return;
+      const w=m[Math.floor(Math.random()*m.length)],ds=shuffle(words.filter(x=>x.w!==w.w&&!s.t.includes(x.w))).slice(0,3);
+      if(ds.length<2)return;seen.add(s.t);out.push({g,s,w,opts:shuffle([w,...ds])});
+    })});
+  });
+  if(out.length<2)return few(box,4);
+  const items=shuffle(out).slice(0,6);let i=0,score=0;
+  const draw=()=>{
+    if(!alive(ov))return;
+    if(i>=items.length){const want=score>=5?3:score>=3?2:score?1:0;return gameOver(box,'cloze','Xong!',[`Đúng ${score}/${items.length} câu`],gfish(want),want)}
+    const it=items[i],parts=it.s.t.split(it.w.w),before=esc(parts[0]),after=esc(parts.slice(1).join(it.w.w));
+    box.innerHTML=`<span class="steptag">Điền từ · ${i+1}/${items.length} · ${LN[it.g]}</span><h2>Chọn từ còn thiếu</h2>
+      <div class="card"><div class="t" id="cz">${before}<span class="blank">？</span>${after}</div><div class="vi">${esc(it.s.vi)}</div><div class="r" id="cr" style="display:none">${esc(it.s.r)}</div></div>
+      <div class="grid2">${it.opts.map((o,k)=>`<button class="tile" data-k="${k}">${esc(o.w)}</button>`).join('')}</div><div id="cn"></div>`;
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      const o=it.opts[+b.dataset.k],ok=o===it.w;if(ok)score++;else{b.classList.add('wrong');miss(it.w)}
+      box.querySelectorAll('[data-k]').forEach(x=>{x.disabled=true;if(it.opts[+x.dataset.k]===it.w)x.classList.add('right')});
+      $('#cz').innerHTML=`${before}<span class="blank" style="color:var(--leaf);border-color:var(--leaf)">${esc(it.w.w)}</span>${after}`;$('#cr').style.display='block';
+      $('#cn').innerHTML=`<p>${ok?'<b style="color:var(--leaf)">Đúng!</b>':'<b style="color:var(--red)">Chưa đúng.</b>'} ${esc(it.w.w)} · ${esc(it.w.r)} = ${esc(it.w.vi)}</p><div class="row"><button class="ghost" id="cL">Nghe câu</button><button class="pri" id="cN">${i+1<items.length?'Câu tiếp →':'Xem kết quả'}</button></div>`;
+      say(it.s.t,it.g);$('#cL').onclick=()=>say(it.s.t,it.g);$('#cN').onclick=()=>{stopAudio();i++;draw()};
+    });
+  };
+  draw();
+}
+
+/* Đúng hay sai 60 giây */
+function tfGame(box){
+  const ov=OV,p=uniqVi(gameCards());if(p.length<3)return few(box,3);
+  let score=0,wrong=0,combo=0,best=0,cur=null,endAt=0,tm=0,fin=false;
+  const kd=e=>{if(!alive(ov)||fin){removeEventListener('keydown',kd);return}if(e.repeat)return;if(e.key==='ArrowRight')answer(true);else if(e.key==='ArrowLeft')answer(false)};
+  const finish=()=>{if(fin)return;fin=true;clearInterval(tm);removeEventListener('keydown',kd);const want=Math.min(3,Math.floor(Math.max(0,score-wrong)/6));gameOver(box,'tf','Hết giờ!',[`Đúng ${score} · sai ${wrong}`,`Combo dài nhất: ${best}`],gfish(want),want)};
+  const nextQ=()=>{
+    const w=p[Math.floor(Math.random()*p.length)],others=p.filter(x=>x!==w),sl=others.filter(x=>x.g===w.g),d=sl.length?sl:others;
+    const truth=Math.random()<.5,shown=truth?w.vi:d[Math.floor(Math.random()*d.length)].vi;cur={w,truth};
+    $('#tq').className='card flash';
+    $('#tq').innerHTML=`<span class="tag ${w.g}">${w.g==='ko'?'Hàn':'Trung'}</span><div class="big">${esc(w.w)}</div><p class="muted" style="margin:0">nghĩa là</p><div class="big2">${esc(shown)}</div>`;
+  };
+  const answer=yes=>{
+    if(fin||!cur)return;const ok=yes===cur.truth,w=cur.w;
+    if(ok){score++;combo++;best=Math.max(best,combo);$('#tf').textContent=combo>=3?'Combo x'+combo+'!':'Đúng!'}
+    else{wrong++;combo=0;miss(w);$('#tf').textContent=`Sai rồi: ${w.w} (${w.r}) = ${w.vi}`}
+    $('#ts').textContent=score;nextQ();$('#tq').classList.add(ok?'okf':'badf');
+  };
+  box.innerHTML=`<span class="steptag">Đúng hay sai 60 giây</span><h2>Từ và nghĩa có khớp không?</h2><p>Bấm <b>✓ Đúng</b> nếu nghĩa đúng, <b>✗ Sai</b> nếu không. Trả lời càng nhiều càng tốt trong 60 giây.</p><p class="muted">Trên máy tính có thể dùng phím mũi tên ← (Sai) và → (Đúng).</p><div class="row"><button class="pri" id="tgo">Bắt đầu</button></div>`;
+  $('#tgo').onclick=()=>{
+    box.innerHTML=`<div class="ghud"><span>⏱ <b id="tt">60</b> giây</span><span>Đúng <b id="ts">0</b></span></div><div class="bar"><i id="tb" style="width:100%"></i></div>
+      <div class="card flash" id="tq" style="min-height:200px"></div><div class="grid2" style="margin-top:12px"><button class="ghost tfb" id="tN">✗ Sai</button><button class="pri tfb" id="tY">✓ Đúng</button></div><p class="muted" id="tf" style="text-align:center;min-height:24px"></p>`;
+    $('#tN').onclick=()=>answer(false);$('#tY').onclick=()=>answer(true);addEventListener('keydown',kd);
+    endAt=Date.now()+60000;nextQ();
+    tm=setInterval(()=>{if(!alive(ov)){clearInterval(tm);removeEventListener('keydown',kd);return}const left=Math.max(0,endAt-Date.now());$('#tt').textContent=Math.ceil(left/1000);$('#tb').style.width=left/600+'%';if(!left)finish()},200);
+  };
+}
+
+/* Ghép cặp */
+function matchGame(box){
+  const ov=OV,cards=uniqVi(gameCards());if(cards.length<3)return few(box,3);
+  const pick=shuffle(cards).slice(0,5),k=pick.length;let sel=null,ok=0,errs=0;const t0=Date.now();
+  box.innerHTML=`<span class="steptag">Ghép cặp</span><h2>Nối từ với nghĩa</h2><p class="muted">Chọn một từ bên trái, rồi chọn nghĩa đúng bên phải.</p>
+    <div class="grid2"><div style="display:grid;gap:8px">${pick.map((c,i)=>`<button class="tile" data-s="L" data-i="${i}">${esc(c.w)}</button>`).join('')}</div>
+    <div style="display:grid;gap:8px">${shuffle(pick.map((c,i)=>`<button class="tile" data-s="R" data-i="${i}">${esc(c.vi)}</button>`)).join('')}</div></div>`;
+  box.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    if(!alive(ov)||b.classList.contains('ok'))return;
+    if(b.dataset.s==='L'){box.querySelectorAll('.tile.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;const c=pick[+b.dataset.i];say(c.w,c.g);return}
+    if(!sel)return;
+    if(sel.dataset.i===b.dataset.i){sel.classList.remove('sel');sel.classList.add('ok');b.classList.add('ok');sel=null;ok++;
+      if(ok===k)setTimeout(()=>{if(!alive(ov))return;const sec=Math.round((Date.now()-t0)/1000),want=sec<=30&&!errs?2:1;gameOver(box,'match','Ghép xong!',[`${sec} giây · ${errs} lần chọn sai`],gfish(want),want)},500)}
+    else{errs++;miss(pick[+sel.dataset.i]);b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400)}
+  });
+}
+
+/* Nghe đoán nghĩa */
+function listenGame(box){
+  const ov=OV,cards=uniqVi(gameCards());if(cards.length<4)return few(box,4);
   let n=0,score=0;
   const round=()=>{
-    if(n>=5){$('#game').innerHTML=`<h3>Nghe đoán nghĩa</h3><p>Bạn đúng ${score}/5.</p><button class="ghost" id="ga">Chơi lại</button>`;$('#ga').onclick=renderGame;return}
+    if(!alive(ov))return;
+    if(n>=5){const want=score>=4?2:score>=2?1:0;return gameOver(box,'listen','Xong!',[`Bạn đúng ${score}/5`],gfish(want),want)}
     const opts=shuffle(cards).slice(0,4),ans=opts[Math.floor(Math.random()*opts.length)];
-    $('#game').innerHTML=`<h3>Nghe đoán nghĩa · ${n+1}/5</h3><button class="pri" id="gp">Nghe lại</button><div class="grid2" style="margin-top:10px">${opts.map((o,i)=>`<button class="tile" data-i="${i}">${esc(o.vi)}</button>`).join('')}</div>`;
+    box.innerHTML=`<span class="steptag">Nghe đoán nghĩa · ${n+1}/5</span><h2>Nghe và chọn nghĩa</h2><button class="pri" id="gp">🔊 Nghe lại</button>
+      <div class="grid2" style="margin-top:10px">${opts.map((o,i)=>`<button class="tile" data-i="${i}">${esc(o.vi)}</button>`).join('')}</div><p id="lr"></p>`;
     $('#gp').onclick=()=>say(ans.w,ans.g);say(ans.w,ans.g);
-    $('#game').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{$('#game').querySelectorAll('.tile').forEach(x=>x.disabled=true);const o=opts[+b.dataset.i];if(o===ans){score++;toast('Đúng: '+ans.w+' · '+ans.r)}else toast('Đáp án: '+ans.vi+' ('+ans.w+')');n++;setTimeout(round,700)});
+    box.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+      const o=opts[+b.dataset.i];box.querySelectorAll('.tile').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===ans)x.classList.add('right')});
+      if(o===ans)score++;else{b.classList.add('wrong');miss(ans)}
+      $('#lr').innerHTML=`${o===ans?'<b style="color:var(--leaf)">Đúng!</b>':'<b style="color:var(--red)">Chưa đúng.</b>'} ${esc(ans.w)} · ${esc(ans.r)} = ${esc(ans.vi)}`;
+      n++;setTimeout(round,1500);
+    });
   };
-  $('#game').innerHTML='<h3>Nghe đoán nghĩa</h3><p class="muted">Nghe từ rồi chọn nghĩa đúng, 5 câu.</p><button class="pri" id="gst">Bắt đầu</button>';
-  $('#gst').onclick=round;
+  round();
 }
 
 /* ---------- Writing ---------- */
@@ -880,7 +1282,7 @@ async function grade(kind,prompt,text,out){
     bankAdd({at:Date.now(),date:today(),day:curL('w').day,kind,prompt,text,res:r});
     const first=mark('w',15);
     if(first&&kind==='intro'&&st.pw<L.length){st.pw++}
-    if(first)gift();save();renderToday();
+    if(first){earn(8);gift()}save();renderToday();
   };
   if(!sample){
     out.innerHTML=`<p class="muted">Chấm bằng Claude của bạn: 1) Bấm Copy. 2) Mở claude.ai, tạo cuộc trò chuyện mới và dán vào. 3) Copy toàn bộ câu trả lời, dán vào ô dưới rồi bấm Xem kết quả. Lỗi sẽ tự vào kho lỗi.</p>
@@ -983,7 +1385,7 @@ async function play(full){
 $('#stage').onclick=()=>stopVideo();
 $('#playV').onclick=()=>play(true);$('#prevV').onclick=()=>play(false);
 $('#copyCap').onclick=async()=>{try{await navigator.clipboard.writeText($('#cap').textContent);toast('Đã copy caption')}catch(e){toast('Không copy được')}};
-$('#posted').onclick=()=>{const v=vids()[vi];if(!v||st.posted[v.id])return;st.posted[v.id]=today();if(mark('v',10))gift('Đăng video');save();renderStudio();renderToday()};
+$('#posted').onclick=()=>{const v=vids()[vi];if(!v||st.posted[v.id])return;st.posted[v.id]=today();if(mark('v',10)){earn(5);gift('Đăng video')}save();renderStudio();renderToday()};
 
 /* ---------- điều hướng ---------- */
 const VIEWS=['today','review','writing','studio','caidat'];

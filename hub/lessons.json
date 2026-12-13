@@ -80,7 +80,14 @@
       {"vi": "Tôi là người Việt Nam.", "t": "저는 베트남 사람이에요.", "r": "jeoneun Beteunam saramieyo."},
       {"vi": "Chỗ này có ai ngồi chưa?", "t": "여기 자리 있어요?", "r": "yeogi jari isseoyo?"}
     ],
-    "mine": "Nói về bạn: 저는 ___이에요/예요. (nghề hoặc quốc tịch của bạn)"
+    "mine": "Nói về bạn: 저는 ___이에요/예요. (nghề hoặc quốc tịch của bạn)",
+    "arrange": [
+      {"t": "저는 베트남 사람이에요.", "r": "jeoneun Beteunam saramieyo.", "vi": "Tôi là người Việt Nam.", "tiles": ["저는", "베트남", "사람이에요"]},
+      {"t": "지금 서울에서 일해요.", "r": "jigeum Seoureseo ilhaeyo.", "vi": "Bây giờ tôi làm việc ở Seoul.", "tiles": ["지금", "서울에서", "일해요"], "alts": [["서울에서", "지금", "일해요"]]},
+      {"t": "오늘 카페에서 친구를 만나요.", "r": "oneul kapeeseo chingureul mannayo.", "vi": "Hôm nay tôi gặp bạn ở quán cà phê.", "tiles": ["오늘", "카페에서", "친구를", "만나요"], "alts": [["카페에서", "오늘", "친구를", "만나요"], ["오늘", "친구를", "카페에서", "만나요"], ["친구를", "오늘", "카페에서", "만나요"]]},
+      {"t": "그런데 친구가 아직 안 와요.", "r": "geureonde chinguga ajik an wayo.", "vi": "Nhưng bạn tôi vẫn chưa đến.", "tiles": ["그런데", "친구가", "아직", "안", "와요"], "alts": [["그런데", "아직", "친구가", "안", "와요"]]},
+      {"t": "여기 자리 있어요?", "r": "yeogi jari isseoyo?", "vi": "Chỗ này có ai ngồi chưa?", "tiles": ["여기", "자리", "있어요"]}
+    ]
   },
   "zh": {
     "ep": "Tập 1 · Mini kể",
@@ -168,7 +175,19 @@
       {"vi": "Tôi học tiếng Hàn ở Seoul.", "t": "我在首尔学习韩语。", "r": "Wǒ zài Shǒu'ěr xuéxí Hányǔ."},
       {"vi": "Chỗ này có ai ngồi chưa?", "t": "这里有人吗？", "r": "Zhèlǐ yǒu rén ma?"}
     ],
-    "mine": "Nói về bạn: 我在 ___ 工作 / 学习。(Wǒ zài ___ gōngzuò / xuéxí: tôi làm việc / học ở ___)"
+    "mine": "Nói về bạn: 我在 ___ 工作 / 学习。(Wǒ zài ___ gōngzuò / xuéxí: tôi làm việc / học ở ___)",
+    "arrange": [
+      {"t": "大家好，我叫Mini。", "r": "Dàjiā hǎo, wǒ jiào Mini.", "vi": "Chào mọi người, tôi tên là Mini.", "tiles": ["大家", "好", "我", "叫", "Mini"]},
+      {"t": "我是中国人，我家在上海。", "r": "Wǒ shì Zhōngguórén, wǒ jiā zài Shànghǎi.", "vi": "Tôi là người Trung Quốc, nhà tôi ở Thượng Hải.", "tiles": ["我", "是", "中国人", "我", "家", "在", "上海"], "alts": [["我", "家", "在", "上海", "我", "是", "中国人"]]},
+      {"t": "我现在在首尔学习韩语。", "r": "Wǒ xiànzài zài Shǒu'ěr xuéxí Hányǔ.", "vi": "Bây giờ tôi học tiếng Hàn ở Seoul.", "tiles": ["我", "现在", "在", "首尔", "学习", "韩语"], "alts": [["现在", "我", "在", "首尔", "学习", "韩语"]]},
+      {"t": "今天咖啡馆里人很多。", "r": "Jīntiān kāfēiguǎn li rén hěn duō.", "vi": "Hôm nay trong quán cà phê rất đông người.", "tiles": ["今天", "咖啡馆", "里", "人", "很", "多"], "alts": [["咖啡馆", "里", "今天", "人", "很", "多"]]},
+      {"t": "我看见一个男生，他一个人坐在那儿。", "r": "Wǒ kànjiàn yí ge nánshēng, tā yí ge rén zuò zài nàr.", "vi": "Tôi thấy một chàng trai, anh ấy ngồi một mình ở đó.", "tiles": ["我", "看见", "一个", "男生", "他", "一个人", "坐在", "那儿"]},
+      {"t": "这里有人吗？", "r": "Zhèlǐ yǒu rén ma?", "vi": "Chỗ này có ai ngồi chưa?", "tiles": ["这里", "有", "人", "吗"]},
+      {"t": "我在首尔学习韩语。", "r": "Wǒ zài Shǒu'ěr xuéxí Hányǔ.", "vi": "Tôi học tiếng Hàn ở Seoul.", "tiles": ["我", "在", "首尔", "学习", "韩语"]},
+      {"t": "我在上海工作。", "r": "Wǒ zài Shànghǎi gōngzuò.", "vi": "Tôi làm việc ở Thượng Hải.", "tiles": ["我", "在", "上海", "工作"]},
+      {"t": "他在咖啡馆喝咖啡。", "r": "Tā zài kāfēiguǎn hē kāfēi.", "vi": "Anh ấy uống cà phê ở quán cà phê.", "tiles": ["他", "在", "咖啡馆", "喝", "咖啡"]},
+      {"t": "我们在学校学习。", "r": "Wǒmen zài xuéxiào xuéxí.", "vi": "Chúng tôi học ở trường.", "tiles": ["我们", "在", "学校", "学习"]}
+    ]
   },
   "bridge": [
     {"han": "中国", "hanko": "中國", "hv": "Trung Quốc", "zh": "Zhōngguó", "ko": "중국", "kor": "Jungguk", "vi": "nước Trung Quốc", "note": "Người Hàn viết chữ Hán theo lối phồn thể (中國), tiếng Trung đại lục dùng giản thể (中国). Vẫn là một chữ."},
