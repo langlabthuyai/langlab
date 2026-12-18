@@ -111,14 +111,14 @@
     ],
     "q": {"q": "Mini thấy chàng trai đang làm gì?", "opts": ["Ngồi một mình", "Uống cà phê với bạn", "Học tiếng Hàn"], "a": 0},
     "core": [
-      {"w": "叫", "r": "jiào", "vi": "tên là, gọi", "hv": "khiếu"},
-      {"w": "是", "r": "shì", "vi": "là", "hv": "thị"},
-      {"w": "人", "r": "rén", "vi": "người", "hv": "nhân"},
-      {"w": "现在", "r": "xiànzài", "vi": "bây giờ", "hv": "hiện tại"},
-      {"w": "学习", "r": "xuéxí", "vi": "học", "hv": "học tập"},
-      {"w": "今天", "r": "jīntiān", "vi": "hôm nay", "hv": "kim thiên"},
-      {"w": "坐", "r": "zuò", "vi": "ngồi", "hv": "tọa"},
-      {"w": "问", "r": "wèn", "vi": "hỏi", "hv": "vấn"}
+      {"w": "叫", "r": "jiào", "vi": "tên là, gọi", "hv": "khiếu", "parts": "叫 = 口 (khẩu: miệng) + 丩 (gợi âm jiū). Dùng miệng để gọi."},
+      {"w": "是", "r": "shì", "vi": "là", "hv": "thị", "parts": "是 = 日 (nhật: mặt trời) ở trên + phần dưới biến từ 正 (chính: ngay thẳng). Ngay thẳng dưới mặt trời: đúng, là."},
+      {"w": "人", "r": "rén", "vi": "người", "hv": "nhân", "parts": "人: hình một người đang bước, hai nét như hai chân. Là bộ thủ, đứng bên trái chữ khác thì viết thành 亻."},
+      {"w": "现在", "r": "xiànzài", "vi": "bây giờ", "hv": "hiện tại", "parts": "现 = 王 (bộ Ngọc, viết như chữ vương) + 见 (kiến: thấy). Ngọc lộ ra cho thấy: hiện. 在 = 才 (tài, gợi âm) + 土 (thổ: đất). Có mặt trên mặt đất: tại, ở."},
+      {"w": "学习", "r": "xuéxí", "vi": "học", "hv": "học tập", "parts": "学 = mái nhà 冖 có ba nét trên + 子 (tử: đứa trẻ). Đứa trẻ dưới mái nhà: học. 习 là dạng giản thể của 習: chim non vỗ cánh tập bay, nên là tập."},
+      {"w": "今天", "r": "jīntiān", "vi": "hôm nay", "hv": "kim thiên", "parts": "今 (kim: nay, như trong kim nhật). 天 = 一 (nhất) + 大 (đại: người dang tay). Vạch trên đầu người là bầu trời, cũng là ngày."},
+      {"w": "坐", "r": "zuò", "vi": "ngồi", "hv": "tọa", "parts": "坐 = hai chữ 人 (nhân) + 土 (thổ: đất). Hai người ngồi trên mặt đất."},
+      {"w": "问", "r": "wèn", "vi": "hỏi", "hv": "vấn", "parts": "问 = 门 (môn: cửa) + 口 (khẩu: miệng). Ghé miệng vào cửa để hỏi."}
     ],
     "extra": [
       {"w": "大家", "r": "dàjiā", "vi": "mọi người", "hv": "đại gia (nghĩa ở đây: mọi người)"},

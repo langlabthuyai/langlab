@@ -218,6 +218,17 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 .dmg{font-weight:800;color:var(--red);font-size:15px;min-height:22px}
 .hpw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800}.hp i{background:var(--pink)}
 .tfb{min-height:64px;font-size:20px}
+/* chữ Hán */
+.hzrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.hz{width:150px;height:150px;border:2px solid var(--line);border-radius:18px;touch-action:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 50H100M50 0V100M0 0L100 100M100 0L0 100' stroke='%23efe5d6' stroke-width='.8' stroke-dasharray='3 3' fill='none'/%3E%3C/svg%3E") center/100% 100%}
+.hz.cur{border-color:var(--pink)}
+@media(max-width:380px){.hz{width:130px;height:130px}}
+.tag.en{background:var(--butter);color:#7a5b00}
+.flash textarea{min-height:90px;margin-top:8px;text-align:left}
+.enp{border-left:4px solid var(--leaf);padding:8px 12px;margin:8px 0;background:var(--mint2);border-radius:0 14px 14px 0;font-size:15px}
+.enp b{font-size:16px}.enp s{color:var(--mute)}
+.tgt{background:#fff8e6;border-radius:18px;padding:12px 14px;margin:10px 0;font-size:15px}
+.etype{display:grid;grid-template-columns:minmax(0,1fr) 120px 30px;gap:8px;align-items:center;font-size:14px;font-weight:700;margin:6px 0}
 .flash.okf{background:var(--mint)}.flash.badf{background:#ffe1e6}
 
 </style>
@@ -309,6 +320,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
   <div class="card">
     <p id="wTask"></p>
     <p class="muted" id="wPrompt"></p>
+    <div id="wTgt"></div>
     <div class="row"><button class="ghost" id="timerBtn">Bấm giờ 10:00</button></div>
     <textarea id="wText" placeholder="Viết mở bài của bạn ở đây…"></textarea>
     <div class="row"><button class="pri" id="gradeBtn">Chấm bài</button><span class="muted" id="wCount">0 từ</span></div>
@@ -321,6 +333,11 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
     <div class="row"><button class="pri" id="diagBtn">Chẩn đoán</button></div>
     <div class="res" id="dRes"></div>
   </div>
+  <h2>Cụm band 8.5+ để dùng chủ động</h2>
+  <p class="muted">Mỗi lần chấm bài, các cụm hay mà bạn chưa dùng được lưu ở đây và thành thẻ ôn: bạn phải tự viết lại câu của mình bằng cụm đó. Cụm được tính là "đã làm chủ" khi bạn dùng đúng trong 2 bài viết thật.</p>
+  <div id="enP"></div>
+  <h2>Phân tích lỗi của bạn</h2>
+  <div id="enX"></div>
   <h2>Kho lỗi của bạn</h2>
   <p class="muted">Mọi lỗi đã chấm được gom theo tiêu chí. Đây là tài liệu để bạn dạy lại sau này.</p>
   <div class="row"><button class="ghost" id="copyBank">Copy kho lỗi</button></div>
@@ -407,14 +424,15 @@ const FACTS=[
  '민이에요 đọc là [미니에요]: nối âm làm "Tôi là Min" nghe y như "Tôi là Mini".'
 ];
 
-const DEF={start:today(),streak:0,best:0,last:'',frz:0,fw:'',xp:0,days:{},srs:{},pk:0,pz:0,pw:0,posted:{},showR:null,pet:{name:"Mochi",earn:0,fed:0,e:{},f:{},wear:"",ts:0,gd:{d:"",n:0},de:{d:"",n:0}}};
+const DEF={start:today(),streak:0,best:0,last:'',frz:0,fw:'',xp:0,days:{},srs:{},pk:0,pz:0,pw:0,posted:{},showR:null,en:{p:{},x:{},imp:{}},pet:{name:"Mochi",earn:0,fed:0,e:{},f:{},wear:"",ts:0,gd:{d:"",n:0},de:{d:"",n:0}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let dlCap=null,st=clone(DEF),L=[],db=null,ref=null,uid=null,tts=null,sample=null,dict=null,ready=false;
 try{const ls=localStorage.getItem('langlab');if(ls)st=Object.assign(st,JSON.parse(ls))}catch(e){}
 function clean(){for(const k in st.srs)if(!k.includes('|'))delete st.srs[k];['pk','pz','pw'].forEach(k=>{if(typeof st[k]!=='number')st[k]=0});st.posted=st.posted||{};
   st.pet=Object.assign(clone(DEF.pet),st.pet||{});
   ['gd','de'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k].n!=='number')st.pet[k]={d:'',n:0}});
-  ['earn','fed'].forEach(k=>{if(typeof st.pet[k]!=='number')st.pet[k]=0});['e','f'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k]!=='object')st.pet[k]={}})}
+  ['earn','fed'].forEach(k=>{if(typeof st.pet[k]!=='number')st.pet[k]=0});['e','f'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k]!=='object')st.pet[k]={}});
+  st.en=Object.assign({p:{},x:{},imp:{}},st.en||{});['p','x','imp'].forEach(k=>{if(!st.en[k]||typeof st.en[k]!=='object')st.en[k]={}})}
 clean();
 
 /* ---------- lưu & đồng bộ ---------- */
@@ -437,6 +455,8 @@ function merge(a,b){
   ["e","f"].forEach(k=>{const m={...(pb[k]||{})};for(const d in pa[k]||{})m[d]=Math.max(m[d]||0,pa[k][d]||0);r.pet[k]=m});
   if((pb.ts||0)>(pa.ts||0)){r.pet.name=pb.name;r.pet.wear=pb.wear;r.pet.ts=pb.ts}
   ["gd","de"].forEach(k=>{const x=pa[k]||{d:"",n:0},y=pb[k]||{d:"",n:0};r.pet[k]=x.d===y.d?{d:x.d,n:Math.max(x.n||0,y.n||0)}:(x.d>y.d?x:y)});
+  const ea=a.en||{},eb=b.en||{};r.en={p:{...(eb.p||{}),...(ea.p||{})},x:{...(eb.x||{}),...(ea.x||{})},imp:{...(eb.imp||{}),...(ea.imp||{})}};
+  for(const k in r.en.p){const x=(ea.p||{})[k],y=(eb.p||{})[k];if(x&&y){const u={...(y.usedIn||{}),...(x.usedIn||{})};r.en.p[k]={...x,usedIn:u,used:Math.max(x.used||0,y.used||0,Object.keys(u).length)}}}
   if(a.showR===null&&b.showR!==undefined)r.showR=b.showR;
   return r;
 }
@@ -575,6 +595,10 @@ if(hasSS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 const IV=[0,1,3,7,14,30,60,120];
 function cardInfo(id){
   const [g,t,key]=id.split('|');
+  if(g==='en'){
+    if(t==='p'){const o=st.en.p[key];return o?{id,g,t,key,w:o.phrase,vi:o.vi,orig:o.orig,ex:o.ex,why:o.why}:null}
+    const o=st.en.x[key];return o?{id,g,t,key,w:o.fix,quote:o.quote,why:o.why,type:o.type}:null;
+  }
   for(const l of L){
     if(t==='s'){const s=(l[g].say||[]).find(x=>x.t===key);if(s)return {id,g,t,key,w:s.t,r:s.r,vi:s.vi}}
     else{const w=(l[g].core||[]).find(x=>x.w===key);if(w)return {id,g,t,key,...w}}
@@ -583,9 +607,11 @@ function cardInfo(id){
 }
 function addCards(g,l){
   const due=addD(today(),1);
-  l[g].core.forEach(w=>['r','l'].forEach(t=>{const id=g+'|'+t+'|'+w.w;if(!st.srs[id])st.srs[id]={b:0,due}}));
+  l[g].core.forEach(w=>(g==='zh'?['r','l','w']:['r','l']).forEach(t=>{const id=g+'|'+t+'|'+w.w;if(!st.srs[id])st.srs[id]={b:0,due}}));
   (l[g].say||[]).forEach(s=>{const id=g+'|s|'+s.t;if(!st.srs[id])st.srs[id]={b:0,due}});
 }
+// Thẻ viết chữ Hán cho các bài tiếng Trung đã học trước khi có tính năng này.
+function backfillW(){let n=0;learned('zh').forEach(l=>l.zh.core.forEach(w=>{const id='zh|w|'+w.w;if(!st.srs[id]){st.srs[id]={b:0,due:today()};n++}}));if(n)save()}
 function dueCards(g){const t=today();return Object.keys(st.srs).filter(id=>(!g||id.startsWith(g+'|'))&&st.srs[id].due<=t&&cardInfo(id))}
 function known(){return Object.keys(st.srs).filter(id=>id.includes('|r|')&&st.srs[id].b>=2).length}
 function rate(id,q,queue){
@@ -599,25 +625,50 @@ function rate(id,q,queue){
   save();
 }
 function cardFront(c){
+  if(c.g==='en'){
+    if(c.t==='p')return `<span class="tag en">Writing · cụm band 8.5+</span>${c.orig?`<p class="muted">Viết lại cho hay hơn, dùng một cụm có nghĩa “${esc(c.vi)}”:</p><div class="big2" style="font-size:20px">${esc(c.orig)}</div>`:`<p class="muted">Cụm band 8.5+ nào có nghĩa:</p><div class="big2" style="font-size:22px">${esc(c.vi)}</div><p class="muted">Nhớ ra cụm đó rồi đặt một câu IELTS của bạn có dùng nó.</p>`}<textarea data-en placeholder="Gõ câu của bạn (hoặc nói to), rồi lật thẻ"></textarea>`;
+    return `<span class="tag en">Writing · sửa lỗi${c.type?' · '+esc(c.type):''}</span><p class="muted">Câu này của bạn có lỗi. Sửa lại:</p><div class="big2" style="font-size:20px">${esc(c.quote)}</div><textarea data-en placeholder="Gõ câu đã sửa (hoặc nghĩ trong đầu), rồi lật thẻ"></textarea>`;
+  }
   const tag=`<span class="tag ${c.g}">${c.g==='ko'?'Hàn':'Trung'}</span>`;
+  if(c.t==='w')return tag+`<p class="muted">Viết chữ Hán của từ:</p><div class="big2">${esc(c.vi)}</div><div class="r">${esc(c.r)}</div><div class="hzrow" data-hzq></div><p class="muted" data-hzm>Viết từng nét theo đúng thứ tự. Sai 3 lần sẽ có gợi ý.</p>`;
   if(c.t==='r')return tag+`<div class="big">${esc(c.w)}</div><p class="muted">Nghĩa là gì?</p>`;
   if(c.t==='l')return tag+`<div class="big2">Nghe và đoán nghĩa</div><p class="muted">Chưa nhìn chữ. Bấm Nghe nếu cần nghe lại.</p>`;
   if(c.t==='p')return tag+`<p class="muted">Nói to bằng ${LN[c.g]}:</p><div class="big2">${esc(c.vi)}</div>`;
   return tag+`<p class="muted">Nói to cả câu bằng ${LN[c.g]}:</p><div class="big2">${esc(c.vi)}</div>`;
 }
-function cardBack(c){return `<div class="big" style="font-size:${c.t==='s'?28:44}px">${esc(c.w)}</div><div class="r">${esc(c.r)}</div><div>${esc(c.vi)}</div>${c.hv?`<div class="muted">Hán Việt: ${esc(c.hv)}</div>`:''}`}
+const normEn=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function cardBack(c,typed){
+  if(c.g==='en'){
+    const you=typed&&typed.trim()?`<p class="muted" style="margin:8px 0 0">Bạn viết: ${esc(typed)}${c.t==='p'&&normEn(typed).includes(normEn(c.w))?' <b style="color:var(--leaf)">✓ có dùng cụm này</b>':''}</p>`:'';
+    if(c.t==='p')return `<span class="tag en">Cụm band 8.5+</span><div class="big2">${esc(c.w)}</div>${c.ex?`<div class="ex s" style="text-align:left">${esc(c.ex)}</div>`:''}${c.why?`<p class="muted">${esc(c.why)}</p>`:''}${you}`;
+    return `<span class="tag en">Bản sửa</span><div style="text-align:left;margin-top:8px"><s style="color:var(--mute)">${esc(c.quote)}</s><div class="big2" style="font-size:20px;color:#2f8f6b">${esc(c.w)}</div>${c.why?`<p class="muted">${esc(c.why)}</p>`:''}</div>${you}`;
+  }
+  if(c.t==='w')return `<div class="hzrow" data-hza></div><div class="r">${esc(c.r)}</div><div>${esc(c.vi)}${c.hv?' · Hán Việt: '+esc(c.hv):''}</div>`;
+  return cardBackX(c);
+}
+function cardBackX(c){return `<div class="big" style="font-size:${c.t==='s'?28:44}px">${esc(c.w)}</div><div class="r">${esc(c.r)}</div><div>${esc(c.vi)}</div>${c.hv?`<div class="muted">Hán Việt: ${esc(c.hv)}</div>`:''}`}
+// Gắn phần viết chữ (thẻ 'w') sau khi vẽ thẻ.
+function cardMount(box,c,flip){
+  if(!flip)box._hzm=null;
+  if(c.t!=='w')return;
+  if(!flip){const el=box.querySelector('[data-hzq]');if(el)hanzi(el,c.w,'recall',m=>{const p=box.querySelector('[data-hzm]');box._hzm=m;if(p&&m!==null)p.innerHTML=m===0?'<b style="color:var(--leaf)">Viết đúng hết, không sai nét nào!</b> Lật thẻ rồi bấm "Nhớ rồi".':m<3?`Viết xong, sai ${m} nét. Lật thẻ, gợi ý bấm "Khó".`:`Sai ${m} nét (đã cần gợi ý). Lật thẻ, gợi ý bấm "Quên".`})}
+  else{const el=box.querySelector('[data-hza]');if(el)hanzi(el,c.w,'anim');
+    const m=box._hzm;if(m!=null){const q=m===0?2:m<3?1:0,b=box.querySelector(`[data-q="${q}"]`);if(b){box.querySelectorAll('[data-q]').forEach(x=>x.className='ghost');b.className='pri'}}}
+}
+const typedVal=box=>{const t=box.querySelector('[data-en]');return t?t.value:''};
 function runReview(box,queue,onDone){
-  let i=0,flip=false;const total=queue.length;
+  let i=0,flip=false,typed='';const total=queue.length;
   const draw=()=>{
     const id=queue[i];
     if(box.dataset.bar)$(box.dataset.bar).style.width=(total?Math.min(i,total)/Math.max(queue.length,1)*100:100)+'%';
     if(!id){box.innerHTML='<div class="card flash"><div class="big2">Xong phần ôn!</div><p class="muted">Thẻ sẽ quay lại đúng lúc bạn sắp quên.</p></div>';onDone&&onDone(total);return}
     const c=cardInfo(id);if(!c){i++;draw();return}
-    box.innerHTML=`<div class="card flash">${flip?cardBack(c):cardFront(c)}</div><div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi</button>':'<button class="ghost" data-a="1">Nghe</button><button class="pri" data-f="1">Lật thẻ</button>'}</div><p class="muted" style="text-align:center">${i+1}/${queue.length}</p>`;
+    box.innerHTML=`<div class="card flash">${flip?cardBack(c,typed):cardFront(c)}</div><div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi</button>':`${c.g==='en'?'':'<button class="ghost" data-a="1">Nghe</button>'}<button class="pri" data-f="1">Lật thẻ</button>`}</div><p class="muted" style="text-align:center">${i+1}/${queue.length}</p>`;
+    cardMount(box,c,flip);
     if(!flip&&c.t==='l')say(c.w,c.g);
     box.querySelector('[data-a]')&&(box.querySelector('[data-a]').onclick=()=>say(c.w,c.g));
-    box.querySelector('[data-f]')&&(box.querySelector('[data-f]').onclick=()=>{flip=true;draw();if(c.t!=='l')say(c.w,c.g)});
-    box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{rate(id,+b.dataset.q,queue);i++;flip=false;draw()});
+    box.querySelector('[data-f]')&&(box.querySelector('[data-f]').onclick=()=>{typed=typedVal(box);flip=true;draw();if(c.t!=='l'&&c.g!=='en')say(c.w,c.g)});
+    box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{rate(id,+b.dataset.q,queue);i++;flip=false;typed='';draw()});
   };
   draw();
 }
@@ -666,7 +717,7 @@ $('#tiredBtn').onclick=()=>{
 /* ---------- khung buổi học từng bước ---------- */
 let OV=null;
 function openOverlay(steps){OV={steps,i:0};$('#sess').classList.add('on');document.body.style.overflow='hidden';drawStep()}
-function closeOverlay(){stopAudio();$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday();if($('#review').classList.contains('on'))renderGames()}
+function closeOverlay(){stopAudio();document.querySelectorAll('#sbody .hzrow').forEach(hzStop);$('#sbody').innerHTML='';$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday();if($('#review').classList.contains('on'))renderGames()}
 $('#sx').onclick=()=>closeOverlay();
 function drawStep(){
   const s=OV.steps[OV.i];
@@ -725,6 +776,7 @@ function openSession(g){
       <details><summary>Các từ khác trong truyện (chỉ cần nhận ra)</summary><div class="vocab">${c.extra.map(v=>`<div class="voc" data-w="${esc(v.w.split(' ')[0])}"><b>${esc(v.w)}</b><span>${esc(v.r)} · ${esc(v.vi)}</span>${v.hv?`<i>${esc(v.hv)}</i>`:''}</div>`).join('')}</div></details>${nextBtn()}`;
     box.querySelectorAll('.voc').forEach(el=>el.onclick=e=>{if(e.target.closest('a'))return;say(el.dataset.w,g)});
   }});
+  if(g==='zh')steps.push({t:'Viết chữ',r:box=>writeStep(box,c.core,0,0)});
   steps.push({t:'Mẫu câu',r:box=>{
     box.innerHTML=`<span class="steptag">Mẫu câu</span>${patternHTML(l,g)}${nextBtn()}`;
     DS[g]=null;renderDrill(l,g);
@@ -738,10 +790,86 @@ function openSession(g){
     const first=curIdx(g)===st[LK[g]]&&!allDone(g);
     if(first){addCards(g,l);st[LK[g]]++}
     const got=mark(g,20);if(got)earn(10);save();
-    box.innerHTML=`<div class="card flash"><div class="big2">Xong bài ${l.day} ${LN[g]}!</div><p>${first?`${c.core.length} từ mới và ${(c.say||[]).length} câu đã vào thẻ ôn. Ngày mai chúng sẽ quay lại.`:'Bạn vừa học lại bài này.'}</p>${got?`<p><b>+10 🐟 cho ${esc(st.pet.name)}</b>. Về trang chính để cho mèo ăn nhé!</p>`:''}<p class="muted">Ngày nào bận, chỉ cần bấm "Hôm nay mệt" để giữ chuỗi.</p></div>${nextBtn('Về trang chính')}`;
+    box.innerHTML=`<div class="card flash"><div class="big2">Xong bài ${l.day} ${LN[g]}!</div><p>${first?`${c.core.length} từ mới${g==='zh'?' (cả thẻ viết chữ)':''} và ${(c.say||[]).length} câu đã vào thẻ ôn. Ngày mai chúng sẽ quay lại.`:'Bạn vừa học lại bài này.'}</p>${got?`<p><b>+10 🐟 cho ${esc(st.pet.name)}</b>. Về trang chính để cho mèo ăn nhé!</p>`:''}<p class="muted">Ngày nào bận, chỉ cần bấm "Hôm nay mệt" để giữ chuỗi.</p></div>${nextBtn('Về trang chính')}`;
     if(got)setTimeout(()=>gift('Hoàn thành bài'),400);
   }});
   openOverlay(steps);
+}
+
+/* ---------- chữ Hán: thứ tự nét, tô theo, viết không nhìn (thư viện Hanzi Writer, MIT) ---------- */
+let HWp=null;
+function loadHW(){
+  if(window.HanziWriter)return Promise.resolve(window.HanziWriter);
+  if(!HWp)HWp=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js';
+    s.onload=()=>window.HanziWriter?res(window.HanziWriter):rej(new Error('hw'));s.onerror=()=>{HWp=null;s.remove();rej(new Error('hw'))};document.head.append(s)});
+  return HWp;
+}
+const hzSize=()=>innerWidth<380?130:150;
+// mode: 'anim' xem thứ tự nét · 'trace' tô theo nét mờ · 'recall' viết không nhìn. onDone(số nét sai | null nếu không tải được)
+function hzStop(el){(el._ws||[]).forEach(w=>{try{w.cancelQuiz()}catch(e){}try{w.pauseAnimation()}catch(e){}});el._ws=[]}
+async function hanzi(el,word,mode,onDone){
+  const g=el._g=(el._g||0)+1;hzStop(el);
+  const chars=[...word].filter(ch=>/\p{Script=Han}/u.test(ch));
+  el.innerHTML=chars.map((_,i)=>`<div class="hz" data-hz="${i}"></div>`).join('');
+  const offline=()=>{if(el._g!==g||!el.isConnected)return;hzStop(el);el.innerHTML=`<div style="font-size:72px;font-weight:700">${mode==='recall'?'？':esc(word)}</div><p class="muted" style="width:100%">Chưa tải được phần luyện viết (cần mạng). ${mode==='recall'?'Hãy viết ra giấy rồi lật thẻ để so.':'Hãy viết ra giấy 3 lần nhé.'}</p>`;onDone&&onDone(null)};
+  let HW;try{HW=await loadHW()}catch(e){offline();return}
+  if(el._g!==g||!el.isConnected)return;
+  const sz=hzSize(),bad=new Set();
+  const ws=el._ws=chars.map((ch,i)=>{const d=el.querySelector(`[data-hz="${i}"]`);return HW.create(d,ch,{width:sz,height:sz,padding:10,strokeColor:'#33403b',radicalColor:'#2f9f73',outlineColor:'#e6dccd',drawingColor:'#ff6f8a',drawingWidth:20,highlightColor:'#ffb8a8',strokeAnimationSpeed:1.1,delayBetweenStrokes:200,showCharacter:mode==='anim',showOutline:mode!=='recall',
+    onLoadCharDataError:()=>{bad.add(i);if(mode!=='anim'&&i===k)setTimeout(next,0)}})});
+  let done=false,miss=0,k=0;const fin=m=>{if(done||el._g!==g)return;done=true;el.querySelectorAll('.hz').forEach(d=>d.classList.remove('cur'));onDone&&onDone(m)};
+  if(mode==='anim'){for(const w of ws){if(el._g!==g||!el.isConnected)return;try{await w.animateCharacter()}catch(e){}}
+    if(bad.size===ws.length)return offline();fin(0);return}
+
+  const next=()=>{
+    if(el._g!==g||!el.isConnected)return;
+    while(k<ws.length&&bad.has(k))k++;
+    if(k>=ws.length){if(bad.size===ws.length)return offline();return fin(miss)}
+    el.querySelectorAll('.hz').forEach((d,j)=>d.classList.toggle('cur',j===k));
+    const kk=k;
+    try{ws[k].quiz({showHintAfterMisses:mode==='recall'?3:2,highlightOnComplete:true,onMistake:()=>{miss++},onComplete:()=>{if(k===kk){k++;setTimeout(next,400)}}})}
+    catch(e){bad.add(k);k++;next()}
+  };
+  next();
+}
+// Bước "Viết chữ" trong bài tiếng Trung: lượt 1 xem + tô từng từ (kèm phân tích bộ phận), lượt 2 viết không nhìn cả bài, thứ tự xáo trộn.
+function writeStep(box,words,k,phase,order){
+  const N=words.length;
+  if(phase===2&&!order)order=shuffle(words.map((_,i)=>i));
+  if(k>=N&&phase<2)return writeStep(box,words,0,2);
+  if(k>=N){box.innerHTML=`<span class="steptag">Viết chữ Hán</span><h2>Xong phần viết chữ!</h2><p>Bạn vừa xem, tô và tự viết lại ${N} từ. Từ mai, thẻ "viết chữ" sẽ quay lại trong phần ôn để bạn viết từ trí nhớ.</p><p class="muted">Mẹo: nhớ chữ theo bộ phận + âm Hán Việt. 问 = 门 + 口: thấy 门 (môn) bên ngoài, bạn đoán được âm wèn và vấn.</p>${nextBtn()}`;return}
+  const v=words[phase===2?order[k]:k],chars=[...v.w],hv=(v.hv||'').split(' ');
+  const ov=OV;
+  if(phase===2){
+    box.innerHTML=`<span class="steptag">Viết chữ Hán · lượt 2: viết không nhìn · ${k+1}/${N}</span>
+      <h2 style="margin-bottom:2px">${esc(v.vi)}</h2><div class="r">${esc(v.r)}${v.hv?' · Hán Việt: '+esc(v.hv):''}</div>
+      <div class="hzrow" id="hzw"></div><p class="muted" id="hzm" style="text-align:center">Viết từ trí nhớ, đúng thứ tự nét. Sai 3 lần sẽ có gợi ý.</p>
+      <div class="row" style="justify-content:center"><button class="ghost" id="hzL">Nghe</button><button class="ghost" id="hzN">Từ tiếp →</button></div>
+      <div class="row" style="justify-content:flex-end"><button class="ghost" data-next="1">Bỏ qua phần viết hôm nay</button></div>`;
+    const el=$('#hzw');$('#hzL').onclick=()=>say(v.w,'zh');$('#hzN').onclick=()=>{if(OV!==ov)return;hzStop(el);writeStep(box,words,k+1,2,order)};
+    hanzi(el,v.w,'recall',m=>{
+      if(OV!==ov||m===null)return;const msg=$('#hzm');if(!msg)return;say(v.w,'zh');
+      if(m>=3)miss(v,'w');
+      msg.innerHTML=m===0?'<b style="color:var(--leaf)">Tuyệt! Viết đúng hết, không sai nét nào.</b>':m<3?`Viết xong, sai ${m} nét.`:`Sai ${m} nét: chữ này sẽ quay lại thẻ ôn ngay ngày mai.`;$('#hzN').className='pri';
+    });
+    return;
+  }
+  const P=['Xem thứ tự nét','Tô theo nét mờ'];
+  const tip=['Xem kỹ thứ tự nét: ngang trước sổ sau, trên trước dưới sau, trái trước phải sau. Nét màu xanh là bộ thủ.','Dùng ngón tay hoặc chuột tô theo nét mờ, đúng thứ tự.'][phase];
+  box.innerHTML=`<span class="steptag">Viết chữ Hán · lượt 1 · từ ${k+1}/${N} · ${P[phase]}</span>
+    <h2 style="margin-bottom:2px">${esc(v.w)} <span class="r">${esc(v.r)}</span></h2><p style="margin:0">${esc(v.vi)}${v.hv?` · Hán Việt: <b>${esc(v.hv)}</b>`:''}</p>
+    ${chars.length>1&&hv.length===chars.length?`<p class="muted" style="margin:2px 0 0">${chars.map((ch,i)=>`${esc(ch)} = ${esc(hv[i])}`).join(' · ')}</p>`:''}
+    ${v.parts?`<div class="enp" style="margin-top:8px">${esc(v.parts)}</div>`:''}
+    <div class="hzrow" id="hzw"></div><p class="muted" id="hzm" style="text-align:center">${tip}</p>
+    <div class="row" style="justify-content:center"><button class="ghost" id="hzL">Nghe</button>${phase===0?'<button class="ghost" id="hzA">Xem lại</button>':''}<button class="${phase===0?'pri':'ghost'}" id="hzN">${phase===0?'Tô theo →':'Từ tiếp →'}</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="ghost" data-next="1">Bỏ qua phần viết hôm nay</button></div>`;
+  const el=$('#hzw'),go=()=>{if(OV!==ov)return;stopAudio();hzStop(el);phase===0?writeStep(box,words,k,1):writeStep(box,words,k+1,0)};
+  $('#hzL').onclick=()=>say(v.w,'zh');$('#hzN').onclick=go;
+  if(phase===0){say(v.w,'zh');hanzi(el,v.w,'anim');$('#hzA').onclick=()=>hanzi(el,v.w,'anim')}
+  else hanzi(el,v.w,'trace',m=>{
+    if(OV!==ov||m===null)return;const msg=$('#hzm');if(!msg)return;
+    msg.textContent=k+1<N?'Tô xong! Sang từ tiếp.':'Tô xong cả bài! Giờ tự viết lại từng từ, không nhìn.';setTimeout(()=>{if(el.isConnected)go()},900);
+  });
 }
 
 /* ---------- luyện thanh điệu ---------- */
@@ -868,7 +996,7 @@ function speakStep(box,c,g,k){
 function renderReview(){
   const q=shuffle(dueCards());
   const by=g=>q.filter(id=>id.startsWith(g+'|')).length;
-  $('#revInfo').textContent=q.length?`${q.length} thẻ đến hạn · Hàn ${by('ko')} · Trung ${by('zh')}. Thẻ gồm 4 loại: nhìn-hiểu, nghe-hiểu, nói từ, nói câu.`:'Không còn thẻ nào đến hạn. Thẻ mới vào sau mỗi bài học.';
+  $('#revInfo').textContent=q.length?`${q.length} thẻ đến hạn · Hàn ${by('ko')} · Trung ${by('zh')}${by('en')?' · Writing '+by('en'):''}. Thẻ gồm: nhìn-hiểu, nghe-hiểu, nói từ, nói câu, viết chữ Hán, cụm và lỗi Writing.`:'Không còn thẻ nào đến hạn. Thẻ mới vào sau mỗi bài học.';
   const box=$('#revBox');box.dataset.bar='#revBar';
   if(q.length)runReview(box,q.slice(0,30),()=>{});else{box.innerHTML='';$('#revBar').style.width='100%'}
   renderGames();
@@ -998,8 +1126,8 @@ function gameCards(){
   return w;
 }
 // Chơi sai từ nào thì thẻ nhìn-hiểu của từ đó quay lại sớm hơn (ngày mai), không bị đặt lại từ đầu.
-function miss(c){
-  if(!c||!c.w)return;const id=c.g+'|r|'+c.w,s=st.srs[id];if(!s)return;
+function miss(c,tp){
+  if(!c||!c.w)return;const id=c.g+'|'+(tp||'r')+'|'+c.w,s=st.srs[id];if(!s)return;
   const t=addD(today(),1);if(s.due>t){st.srs[id]={...s,due:t,t:Date.now()};save()}
 }
 const alive=ov=>OV===ov;
@@ -1018,6 +1146,7 @@ const GAMES=[
   {k:'arr',e:'🧩',n:'Xếp câu trong truyện',d:'Xếp lại câu của Minh và Mini, nhớ cả ngữ pháp.',run:arrGame},
   {k:'cloze',e:'✏️',n:'Điền từ vào câu',d:'Chọn từ còn thiếu trong câu truyện.',run:clozeGame},
   {k:'tf',e:'⚡',n:'Đúng hay sai 60 giây',d:'Từ và nghĩa có khớp không? Bấm thật nhanh.',run:tfGame},
+  {k:'hz',e:'✍️',n:'Luyện viết chữ Hán',d:'Viết lại chữ Hán từ trí nhớ, đúng thứ tự nét.',run:hzGame},
   {k:'match',e:'🔗',n:'Ghép cặp',d:'Nối 5 từ với nghĩa đúng.',run:matchGame},
   {k:'listen',e:'🎧',n:'Nghe đoán nghĩa',d:'Nghe từ rồi chọn nghĩa.',run:listenGame}
 ];
@@ -1048,7 +1177,7 @@ function bossGame(box){
   let q=shuffle(dueCards(gl==='all'?undefined:gl)).slice(0,20),practice=false;
   if(!q.length){practice=true;q=shuffle(Object.keys(st.srs).filter(id=>(gl==='all'||id.startsWith(gl+'|'))&&cardInfo(id))).slice(0,8)}
   if(!q.length){box.innerHTML='<h2>Boss ôn tập</h2><p>Chưa có thẻ nào. Học xong bài đầu tiên, Quái Quên sẽ xuất hiện.</p><div class="row"><button class="pri" id="gBack">Về danh sách</button></div>';$('#gBack').onclick=()=>closeOverlay();return}
-  const max=q.length;let hp=max,i=0,flip=false,hits=0,last='';
+  const max=q.length;let hp=max,i=0,flip=false,hits=0,last='',typed='';
   const win=()=>{
     const got=practice?gfish(2):(mark('boss',0)?earn(5):0);
     gameOver(box,'boss',practice?'Thắng trận tập!':'Đánh bại Quái Quên!',[`Bạn ra ${hits} đòn.`,practice?'Trận tập không đổi lịch ôn.':'Các thẻ đã được xếp lịch ôn mới.'],got,practice?2:0);
@@ -1061,17 +1190,17 @@ function bossGame(box){
     const c=cardInfo(id);if(!c){i++;hp--;draw();return}
     box.innerHTML=`<div class="hpw"><span>👾 Quái Quên</span><div class="bar hp"><i style="width:${hp/max*100}%"></i></div><span>${hp}/${max}</span></div>
       <div class="bossw">${bossSVG(hp/max,hit)}<div class="dmg">${last}</div></div>
-      <div class="card flash" style="min-height:190px">${flip?cardBack(c):cardFront(c)}</div>
-      <div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi ⚔</button>':'<button class="ghost" data-a="1">Nghe</button><button class="pri" data-f="1">Lật thẻ</button>'}</div>`;
-    last='';
+      <div class="card flash" style="min-height:190px">${flip?cardBack(c,typed):cardFront(c)}</div>
+      <div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi ⚔</button>':`${c.g==='en'?'':'<button class="ghost" data-a="1">Nghe</button>'}<button class="pri" data-f="1">Lật thẻ</button>`}</div>`;
+    last='';cardMount(box,c,flip);
     if(!flip&&c.t==='l')say(c.w,c.g);
     const a=box.querySelector('[data-a]');if(a)a.onclick=()=>say(c.w,c.g);
-    const f=box.querySelector('[data-f]');if(f)f.onclick=()=>{flip=true;draw();if(c.t!=='l')say(c.w,c.g)};
+    const f=box.querySelector('[data-f]');if(f)f.onclick=()=>{typed=typedVal(box);flip=true;draw();if(c.t!=='l'&&c.g!=='en')say(c.w,c.g)};
     box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
       const v=+b.dataset.q;
       if(!practice)rate(id,v,q);else if(v===0)q.push(id);
       if(v>=1){hp--;hits++;last=v===2?'💥 Trúng đòn!':'Trúng nhẹ!'}else last='Quái Quên cười hả hả… thẻ này sẽ quay lại';
-      i++;flip=false;draw(v>=1);
+      i++;flip=false;typed='';draw(v>=1);
     });
   };
   box.innerHTML=`<span class="steptag">Boss ôn tập</span><h2>${practice?'Đánh tập với Quái Quên':'Quái Quên xuất hiện!'}</h2><div class="bossw">${bossSVG(1)}</div>
@@ -1232,6 +1361,30 @@ function tfGame(box){
   };
 }
 
+/* Luyện viết chữ Hán: 5 từ tiếng Trung đã học, viết không nhìn */
+function hzGame(box){
+  const ov=OV,ws=[];srcL('zh').forEach(l=>l.zh.core.forEach(v=>{if(!ws.some(x=>x.w===v.w))ws.push({g:'zh',...v})}));
+  if(!ws.length)return few(box,1);
+  const items=shuffle(ws).slice(0,5);let i=0,good=0;
+  const draw=()=>{
+    if(!alive(ov))return;
+    if(i>=items.length){const want=good>=5?3:good>=3?2:good?1:0;return gameOver(box,'hz','Viết xong!',[`Viết đúng (sai tối đa 1 nét): ${good}/${items.length} từ`],gfish(want),want)}
+    const v=items[i];
+    box.innerHTML=`<span class="steptag">Luyện viết chữ Hán · ${i+1}/${items.length}</span><h2>${esc(v.vi)}</h2><div class="r">${esc(v.r)}${v.hv?' · Hán Việt: '+esc(v.hv):''}</div>
+      <div class="hzrow" id="hzg"></div><p class="muted" id="hzgm" style="text-align:center">Viết từ trí nhớ. Sai 3 lần sẽ có gợi ý.</p>
+      <div class="row" style="justify-content:center"><button class="ghost" id="hgL">Nghe</button><button class="ghost" id="hgS">Xem cách viết</button><button class="ghost" id="hgN">Bỏ qua</button></div>`;
+    const el=$('#hzg');let shown=false;
+    $('#hgL').onclick=()=>say(v.w,'zh');
+    $('#hgS').onclick=()=>{shown=true;hanzi(el,v.w,'anim',()=>{if(alive(ov)&&el.isConnected)hanzi(el,v.w,'trace',m=>{if(m!==null)fin(99)})})};
+    let off=false;$('#hgN').onclick=()=>{if(!off)miss(v,'w');i++;draw()};
+    const fin=m=>{if(!alive(ov))return;const ok=m<=1&&!shown;if(ok)good++;else miss(v,'w');
+      $('#hzgm').innerHTML=ok?'<b style="color:var(--leaf)">Đúng rồi!</b>':'Chữ này sẽ quay lại thẻ ôn sớm hơn.';
+      $('#hgN').textContent=i+1<items.length?'Từ tiếp →':'Xem kết quả';$('#hgN').className='pri';$('#hgN').onclick=()=>{i++;draw()};say(v.w,'zh')};
+    hanzi(el,v.w,'recall',m=>{if(m===null){off=true;return}if(!shown)fin(m)});
+  };
+  draw();
+}
+
 /* Ghép cặp */
 function matchGame(box){
   const ov=OV,cards=uniqVi(gameCards());if(cards.length<3)return few(box,3);
@@ -1280,20 +1433,31 @@ function renderWriting(){
   <ul>${w.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   <h3>Cụm từ lấy về dùng</h3><ul>${w.phrases.map(p=>`<li><b>${esc(p.en)}</b>: ${esc(p.vi)}</li>`).join('')}</ul>`;
   $('#wTask').textContent=w.task;$('#wPrompt').textContent='Đề: '+w.task_prompt;
+  renderEn();
 }
 $('#wText').oninput=()=>{$('#wCount').textContent=($('#wText').value.trim().split(/\s+/).filter(Boolean).length)+' từ'};
 let tm=null;$('#timerBtn').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('#timerBtn').textContent='Bấm giờ 10:00';return}let s=600;tm=setInterval(()=>{s--;$('#timerBtn').textContent='Còn '+Math.floor(s/60)+':'+pad(s%60)+' · bấm để dừng';if(s<=0){clearInterval(tm);tm=null;$('#timerBtn').textContent='Hết giờ!'}},1000)};
+const ETYPES=['Mạo từ','Thì và dạng động từ','Hoà hợp chủ ngữ - động từ','Số ít / số nhiều','Giới từ','Collocation','Dùng từ sai nghĩa hoặc sắc thái','Lặp từ, thiếu đa dạng','Cấu trúc câu','Câu ghép sai hoặc quá dài','Dấu câu','Chính tả','Liên kết và từ nối','Lập luận chưa đủ hoặc lạc đề','Văn phong chưa trang trọng'];
 const RUBRIC=`Bạn là giám khảo IELTS Writing giàu kinh nghiệm. Chấm theo IELTS Writing Task 2 band descriptors công khai (bản cập nhật tháng 5/2023), 4 tiêu chí: TR (Task Response), CC (Coherence & Cohesion), LR (Lexical Resource), GRA (Grammatical Range & Accuracy). Người học đang ở band 7.0 và nhắm 8.5, nên hãy khắt khe như giám khảo thật, không thổi điểm, dùng bước 0.5. Toàn bộ nhận xét viết bằng tiếng Việt, ví dụ tiếng Anh giữ nguyên.
-Chỉ trả về JSON đúng dạng: {"overall":7,"criteria":{"TR":7,"CC":7,"LR":7,"GRA":7},"summary":"2-3 câu","errors":[{"quote":"đoạn trích nguyên văn","fix":"bản sửa","crit":"TR|CC|LR|GRA","why":"vì sao, 1 câu"}],"rewrite":"bản viết lại ở mức band 9, giữ ý của người viết","next":"1 việc cụ thể cần luyện tiếp"}. Tối đa 6 lỗi, ưu tiên lỗi kéo điểm xuống nhiều nhất.`;
+Chỉ trả về JSON đúng dạng: {"overall":7,"criteria":{"TR":7,"CC":7,"LR":7,"GRA":7},"summary":"2-3 câu","errors":[{"quote":"đoạn trích nguyên văn","fix":"bản sửa","crit":"TR|CC|LR|GRA","type":"một nhãn trong danh sách bên dưới","why":"vì sao, 1 câu"}],"phrases":[{"phrase":"cụm tiếng Anh band 8.5+","vi":"nghĩa tiếng Việt ngắn","orig":"cụm hoặc câu yếu hơn mà người viết đã dùng, trích nguyên văn","ex":"chính câu đó của người viết, viết lại có dùng cụm này","why":"vì sao nâng band, 1 câu"}],"targets":[{"phrase":"cụm mục tiêu","used":true,"ok":true,"note":"nhận xét 1 câu"}],"rewrite":"bản viết lại ở mức band 9, giữ ý của người viết","next":"1 việc cụ thể cần luyện tiếp"}. Tối đa 6 lỗi, ưu tiên lỗi kéo điểm xuống nhiều nhất.
+"type" của mỗi lỗi chọn đúng một nhãn: ${ETYPES.join(', ')}.
+"phrases": tối đa 3 cách diễn đạt ở mức band 8.5+ mà người viết CHƯA dùng nhưng lẽ ra dùng được ngay trong bài này. Ưu tiên collocation học thuật, cấu trúc nhượng bộ, cách nêu quan điểm và nối ý dùng lại được cho nhiều đề khác nhau; không chọn từ vựng chỉ dùng cho riêng chủ đề này. Ghi cụm kèm khung ngữ pháp (ví dụ "pose a threat to sth", "be conducive to sth / doing sth"); trong "vi" ghi thêm sắc thái nếu cần (trang trọng, nhấn mạnh). Tuyệt đối không đưa cụm sáo rỗng hoặc học thuộc lòng mà giám khảo không cho điểm (ví dụ "In this day and age", "every coin has two sides", "a double-edged sword").
+"targets": chỉ điền khi có mục CỤM MỤC TIÊU bên dưới, đúng thứ tự và đúng số lượng như danh sách đó, "phrase" chép nguyên văn; với mỗi cụm cho biết người viết đã dùng chưa (used) và dùng có đúng, tự nhiên không (ok). Không có mục đó thì để mảng rỗng.`;
 async function grade(kind,prompt,text,out){
   if(!text.trim()){toast('Bạn chưa viết gì');return}
   const scope=kind==='intro'?'Đây chỉ là đoạn MỞ BÀI. Chấm chủ yếu theo việc nó trả lời đề, nêu quan điểm và báo trước ý; ghi điểm ước lượng cho 4 tiêu chí nếu bài này mở đầu một bài viết hoàn chỉnh.':'Đây là bài Task 2 đầy đủ.';
-  const input=RUBRIC+'\n'+scope+'\n\nĐỀ: '+prompt+'\n\nBÀI VIẾT:\n'+text;
+  const tg=TGT.slice();
+  const input=RUBRIC+'\n'+scope+(tg.length?'\n\nCỤM MỤC TIÊU (người viết được giao thử dùng trong bài này):\n'+tg.map(p=>'- '+p).join('\n'):'')+'\n\nĐỀ: '+prompt+'\n\nBÀI VIẾT:\n'+text;
   let fin=false;
   const done=r=>{
-    if(fin)return;fin=true;
-    showRes(r,out);
-    bankAdd({at:Date.now(),date:today(),day:curL('w').day,kind,prompt,text,res:r});
+    if(fin)return;
+    const A=x=>Array.isArray(x)?x.filter(o=>o&&typeof o==='object'):[];
+    r={...r,errors:A(r.errors),phrases:A(r.phrases).slice(0,3),targets:A(r.targets)};
+    const at=Date.now(),hk=hashS(text),dup=bank.some(b=>b&&b.hk===hk);
+    const got=dup?{np:0,nx:0,hit:[],dup:true}:learnFrom(r,today(),at,tg);
+    fin=true;
+    showRes(r,out,got);
+    bankAdd({at,hk,date:today(),day:curL('w').day,kind,prompt,text,res:r});renderEn();
     const first=mark('w',15);
     if(first&&kind==='intro'&&st.pw<L.length){st.pw++}
     if(first){earn(8);gift()}save();renderToday();
@@ -1319,10 +1483,80 @@ async function grade(kind,prompt,text,out){
   }catch(e){out.innerHTML='<p class="muted">Chưa chấm được ('+esc(e&&e.code||'lỗi')+'). Thử lại sau ít phút.</p>'}
   finally{delete out.dataset.busy}
 }
-function showRes(r,out){
+/* ---------- Writing: lỗi và cụm band 8.5+ thành thẻ ôn chủ động ---------- */
+let TGT=[];
+const pkey=s=>String(s||'').replace(/\|/g,'/').replace(/\s+/g,' ').trim().slice(0,90);
+function addPhrase(p,date){
+  if(!p||!p.phrase)return 0;const k=pkey(p.phrase);if(!k)return 0;let n=0;
+  const S=(x,n)=>String(x||'').slice(0,n);
+  if(!st.en.p[k]){st.en.p[k]={phrase:S(p.phrase,90),vi:S(p.vi,120),orig:S(p.orig,200),ex:S(p.ex,300),why:S(p.why,200),date,used:0};n=1}
+  const id='en|p|'+k;if(!st.srs[id])st.srs[id]={b:0,due:addD(today(),1)};return n;
+}
+function addErr(e,date,key){
+  if(!e||!e.quote||!e.fix||st.en.x[key])return 0;
+  const S=(x,n)=>String(x||'').slice(0,n);
+  st.en.x[key]={quote:S(e.quote,200),fix:S(e.fix,200),why:S(e.why,200),crit:S(e.crit,6),type:ETYPES.includes(e.type)?e.type:'Khác',date};
+  st.srs['en|x|'+key]={b:0,due:addD(today(),1)};return 1;
+}
+// Sau mỗi lần chấm: cụm mới và lỗi thành thẻ ôn; cụm mục tiêu dùng đúng thì được tính là đã dùng thật.
+function hashS(s){let h=5381;s=String(s).replace(/\s+/g,' ').trim();for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+s.length}
+function learnFrom(r,date,at,tg){
+  let np=0,nx=0,hit=[];const eid=at.toString(36);
+  r.phrases.forEach(p=>{np+=addPhrase(p,date)});
+  r.errors.forEach((e,i)=>{nx+=addErr(e,date,'x'+eid+i)});
+  st.en.imp[at]=1;
+  // chỉ chấm các cụm đã giao, theo đúng thứ tự giao
+  (tg||[]).forEach((ph,i)=>{
+    const t=r.targets[i]||r.targets.find(x=>normEn(x.phrase)===normEn(ph));if(!t)return;
+    const k=pkey(ph),o=st.en.p[k];if(!o)return;const id='en|p|'+k;
+    if(t.used===true&&t.ok===true){
+      o.usedIn={...(o.usedIn||{}),[eid]:1};o.used=Object.keys(o.usedIn).length;hit.push(o.phrase);
+      const c=st.srs[id]||{b:0},b=Math.min((c.b||0)+2,7);st.srs[id]={b,due:addD(today(),IV[b]),t:Date.now()};
+    }else if(t.used===true){
+      o.note=String(t.note||'').slice(0,200);st.srs[id]={b:0,due:today(),t:Date.now()};
+    }
+  });
+  save();return {np,nx,hit};
+}
+// Bài đã chấm từ trước khi có tính năng này: đưa lỗi vào thẻ ôn một lần.
+function importBank(){
+  let n=0;bank.forEach(b=>{if(!b||!b.at||st.en.imp[b.at]||!b.res)return;(Array.isArray(b.res.errors)?b.res.errors:[]).forEach((e,i)=>{n+=addErr(e,b.date||today(),'x'+Number(b.at).toString(36)+i)});(Array.isArray(b.res.phrases)?b.res.phrases:[]).forEach(p=>{n+=addPhrase(p,b.date||today())});st.en.imp[b.at]=1});
+  if(n){save();renderEn()}
+}
+function pickTargets(){
+  const t=today(),ps=Object.entries(st.en.p).filter(([k,o])=>(o.used||0)<2);
+  ps.sort((a,b)=>(a[1].used||0)-(b[1].used||0)||((st.srs['en|p|'+a[0]]||{}).due||t).localeCompare((st.srs['en|p|'+b[0]]||{}).due||t));
+  return ps.slice(0,3).map(([k,o])=>o.phrase);
+}
+function renderEn(){
+  if(!$('#enP'))return;
+  TGT=pickTargets();
+  $('#wTgt').innerHTML=TGT.length?`<div class="tgt"><b>Thử thách hôm nay:</b> dùng ít nhất 1–2 cụm này trong bài, một cách tự nhiên. Khi chấm, Claude sẽ kiểm tra bạn dùng đúng chưa.<ul>${TGT.map(p=>`<li><b>${esc(p)}</b>: ${esc((st.en.p[pkey(p)]||{}).vi||'')}</li>`).join('')}</ul></div>`:'';
+  const ps=Object.values(st.en.p).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const due=dueCards('en').length;
+  $('#enP').innerHTML=`<div class="row" style="margin-top:0"><button class="pri" id="enGo" ${due?'':'disabled'}>Luyện cụm và lỗi · ${due} thẻ đến hạn</button><button class="ghost" id="enLs">Thêm cụm của bài học hôm nay</button></div>`+
+    (ps.length?`<div class="card">${ps.slice(0,30).map(o=>`<div class="enp"><b>${esc(o.phrase)}</b> · ${esc(o.vi)} <span class="muted">· ${(o.used||0)>=2?'<b style="color:var(--leaf)">đã làm chủ ✓</b>':`đã dùng đúng ${o.used||0}/2 bài`}</span>${o.note?`<div class="muted">Lần trước: ${esc(o.note)}</div>`:''}${o.orig?`<div class="muted">Thay cho: <s>${esc(o.orig)}</s></div>`:''}${o.ex?`<div>${esc(o.ex)}</div>`:''}</div>`).join('')}</div>`:'<p class="muted">Chưa có cụm nào. Chấm bài đầu tiên, hoặc bấm "Thêm cụm của bài học hôm nay".</p>');
+  $('#enGo').onclick=()=>{const q=shuffle(dueCards('en')).slice(0,15);openOverlay([{t:'Luyện Writing',r:box=>{box.innerHTML='<span class="steptag">Luyện cụm band 8.5+ và sửa lỗi của chính bạn</span><h2>Viết lại, rồi lật thẻ để so</h2><div id="enrv"></div>';runReview($('#enrv'),q,()=>{$('#enrv').insertAdjacentHTML('beforeend',nextBtn('Xong'))})}}])};
+  $('#enLs').onclick=()=>{const w=curL('w').ielts;let n=0;(w.phrases||[]).forEach(p=>{n+=addPhrase({phrase:p.en,vi:p.vi},today())});save();toast(n?`Đã thêm ${n} cụm vào thẻ ôn`:'Các cụm này đã có trong thẻ ôn');renderEn()};
+  // phân tích lỗi theo loại
+  const xs=Object.values(st.en.x);
+  if(!xs.length){$('#enX').innerHTML='<p class="muted">Chưa có lỗi nào được lưu. Mỗi lỗi khi chấm bài sẽ được xếp loại ở đây và thành một thẻ "sửa lỗi" để bạn tự sửa lại.</p>';return}
+  const by={};xs.forEach(x=>{(by[x.type]=by[x.type]||[]).push(x)});
+  const rows=Object.entries(by).sort((a,b)=>b[1].length-a[1].length),max=rows[0][1].length;
+  const recent=d=>xs.filter(x=>x.date&&diff(x.date,today())<=14&&x.type===d).length;
+  $('#enX').innerHTML=`<div class="card"><p class="muted" style="margin-top:0">${xs.length} lỗi từ ${new Set(xs.map(x=>x.date)).size} ngày viết. Lỗi lặp lại nhiều nhất là thứ đáng luyện nhất.</p>
+    ${rows.map(([t,a])=>`<div class="etype"><span>${esc(t)}</span><div class="bar"><i style="width:${a.length/max*100}%;background:var(--pink)"></i></div><span>${a.length}</span></div>`).join('')}
+    <h3 style="margin-top:14px">3 lỗi bạn hay mắc nhất</h3>
+    ${rows.slice(0,3).map(([t,a])=>`<div class="enp" style="border-color:var(--pink);background:#fff7f8"><b>${esc(t)}</b> · ${a.length} lần${recent(t)?` (${recent(t)} lần trong 2 tuần gần đây)`:''}${a.slice(-2).map(x=>`<div><s>${esc(x.quote)}</s> → <b style="color:#2f8f6b">${esc(x.fix)}</b></div>`).join('')}</div>`).join('')}
+    <p class="muted">Mỗi lỗi đã thành một thẻ "sửa lỗi" trong phần ôn: bạn tự sửa câu cũ của mình trước khi xem đáp án.</p></div>`;
+}
+function showRes(r,out,got){
   const c=r.criteria||{};
   out.innerHTML=`<div class="score"><div><b>${esc(r.overall)}</b>Tổng</div>${['TR','CC','LR','GRA'].map(k=>`<div><b>${esc(c[k])}</b>${k}</div>`).join('')}</div>
   <p>${esc(r.summary)}</p>${(r.errors||[]).map(e=>`<div class="err"><span class="tag">${esc(e.crit)}</span> <s>${esc(e.quote)}</s> → <em>${esc(e.fix)}</em><div class="muted">${esc(e.why)}</div></div>`).join('')}
+  ${(r.targets||[]).length?`<h3>Thử thách cụm mục tiêu</h3>${r.targets.map(t=>`<div class="enp" style="${t.used&&t.ok?'':'border-color:var(--pink);background:#fff7f8'}"><b>${esc(t.phrase)}</b> · ${t.used?(t.ok?'✓ dùng đúng':'dùng chưa tự nhiên'):'chưa dùng'}<div class="muted">${esc(t.note)}</div></div>`).join('')}`:''}
+  ${(r.phrases||[]).length?`<h3>Cụm band 8.5+ bạn có thể đã dùng</h3>${r.phrases.map(p=>`<div class="enp"><b>${esc(p.phrase)}</b> · ${esc(p.vi)}${p.orig?`<div class="muted">Thay cho: <s>${esc(p.orig)}</s></div>`:''}<div>${esc(p.ex)}</div>${p.why?`<div class="muted">${esc(p.why)}</div>`:''}</div>`).join('')}`:''}
+  ${got&&got.dup?'<p class="tgt">Bài này đã chấm trước đó, nên không lưu thêm thẻ ôn lần nữa.</p>':''}${got&&!got.dup?`<p class="tgt">Đã lưu ${got.np} cụm mới và ${got.nx} lỗi thành thẻ ôn${got.hit.length?`. Dùng đúng cụm mục tiêu: ${got.hit.map(esc).join(', ')}`:''}. Từ mai, chúng sẽ quay lại để bạn tự viết lại.</p>`:''}
   <div class="ex s"><b>Bản viết lại band 9</b>${esc(r.rewrite)}</div><p><b>Luyện tiếp:</b> ${esc(r.next)}</p><p class="muted">Điểm là ước lượng theo band descriptors, không thay giám khảo thật.</p>`;
 }
 $('#gradeBtn').onclick=()=>grade('intro',curL('w').ielts.task_prompt,$('#wText').value,$('#wRes'));
@@ -1341,7 +1575,7 @@ async function loadBank(){
     for(const x of loc)if(!bank.some(b=>b.at===x.at)){bank.push(x);try{await c.doc('e'+x.at).set(x)}catch(e){}}
     bank.sort((a,b)=>b.at-a.at)}catch(e){}}
   else{try{bank=JSON.parse(localStorage.getItem('langlab-bank')||'[]')}catch(e){}}
-  renderBank();
+  renderBank();importBank();
 }
 function bankErrors(){const g={TR:[],CC:[],LR:[],GRA:[]};bank.forEach(b=>(b.res.errors||[]).forEach(e=>(g[e.crit]||(g[e.crit]=[])).push({...e,date:b.date})));return g}
 function renderBank(){
@@ -1416,7 +1650,7 @@ function renderAll(){renderToday();renderWriting();renderStudio();head()}
 
 /* ---------- khởi động ---------- */
 fetch('lessons.json').then(r=>r.json()).then(d=>{
-  L=d;refill();renderAll();route();loadBank();
+  L=d;refill();backfillW();renderAll();route();loadBank();
 }).catch(()=>{$('#title').textContent='Không tải được bài học. Thử tải lại trang.'});
 
 (async()=>{
@@ -1438,7 +1672,7 @@ async function attach(r,col){
   const snap=await ref.get();clearTimeout(timer);
   if(snap.exists)st=merge(st,snap.data());
   clean();ready=true;$('#sync').textContent='Đã đồng bộ điện thoại ↔ máy tính';
-  refill();if(L.length)renderAll();
+  refill();if(L.length)backfillW();if(L.length)renderAll();
   dirty=true;flush();loadBank();
 }
 function standalone(){
