@@ -248,6 +248,21 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 .hzrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .hz{width:150px;height:150px;border:2px solid var(--line);border-radius:18px;touch-action:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 50H100M50 0V100M0 0L100 100M100 0L0 100' stroke='%23efe5d6' stroke-width='.8' stroke-dasharray='3 3' fill='none'/%3E%3C/svg%3E") center/100% 100%}
 .hz.cur{border-color:var(--pink)}
+.hzk{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin:8px 0;text-align:left}
+.hzeq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 6px;font-weight:800;color:var(--mute)}
+.hzeq .g{font-size:42px;line-height:1;color:var(--ink);margin-right:4px}
+.hzc{display:inline-flex;flex-direction:column;align-items:center;background:var(--mint2);border:2px solid transparent;border-radius:14px;padding:4px 10px;min-width:58px;color:var(--ink);font:inherit}
+.hzc b{font-size:26px;line-height:1.15}.hzc small{font-size:11px;color:var(--mute);font-weight:700;text-align:center;line-height:1.2}
+.hzc.am{background:#ffeccc}
+button.hzc{cursor:pointer;min-height:0}button.hzc.no{border-color:var(--red);animation:shake .3s}button.hzc.ok{border-color:var(--leaf)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hzt{display:inline-block;font-size:12px;font-weight:800;border-radius:10px;padding:2px 8px;background:#ece6ff;color:#5b4bb0}
+.hzfam{font-size:14px;margin-top:6px}
+.hzslots{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.hzslots span{width:62px;height:62px;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;font-size:30px;font-weight:700;background:#fff}
+.hzslots span.f{border-style:solid;border-color:var(--leaf)}
+.hzhint{width:100%;text-align:center}.hzhint button{min-height:34px;padding:4px 12px;font-size:14px}
+.hzhint [data-ht]{margin-top:6px}
 @media(max-width:380px){.hz{width:130px;height:130px}}
 .tag.en{background:var(--butter);color:#7a5b00}
 .flash textarea{min-height:90px;margin-top:8px;text-align:left}
@@ -714,7 +729,7 @@ function cardBack(c,typed){
     if(c.t==='p')return `<span class="tag en">Cụm band 8.5+</span><div class="big2">${esc(c.w)}</div>${c.ex?`<div class="ex s" style="text-align:left">${esc(c.ex)}</div>`:''}${c.why?`<p class="muted">${esc(c.why)}</p>`:''}${you}`;
     return `<span class="tag en">Bản sửa</span><div style="text-align:left;margin-top:8px"><s style="color:var(--mute)">${esc(c.quote)}</s><div class="big2" style="font-size:20px;color:#2f8f6b">${esc(c.w)}</div>${c.why?`<p class="muted">${esc(c.why)}</p>`:''}</div>${you}`;
   }
-  if(c.t==='w')return `<div class="hzrow" data-hza></div><div class="r">${esc(c.r)}</div><div>${esc(c.vi)}${c.hv?' · Hán Việt: '+esc(c.hv):''}</div>`;
+  if(c.t==='w')return `<div class="hzrow" data-hza></div><div class="r">${esc(c.r)}</div><div>${esc(c.vi)}${c.hv?' · Hán Việt: '+esc(c.hv):''}</div>${hzWord(c,'back')}`;
   return cardBackX(c);
 }
 function cardBackX(c){return `<div class="big" style="font-size:${c.t==='s'?28:44}px">${esc(c.w)}</div><div class="r">${esc(c.r)}</div><div>${esc(c.vi)}</div>${c.hv?`<div class="muted">Hán Việt: ${esc(c.hv)}</div>`:''}`}
@@ -910,6 +925,51 @@ function openSession(g){
 }
 
 /* ---------- chữ Hán: thứ tự nét, tô theo, viết không nhìn (thư viện Hanzi Writer, MIT) ---------- */
+/* Cách nhớ chữ: bộ kiện, mẹo nhớ, gia đình chữ (hanzi.json) */
+let HZ=null;
+const LAY={lr:'trái → phải',tb:'trên → dưới',enc:'bao ngoài → trong',tl:'góc trên trái bao xuống',one:'một khối'};
+const HZT={'Tượng hình':'vẽ lại hình sự vật','Chỉ sự':'dùng dấu hiệu để chỉ ý','Hội ý':'ghép các phần để ra nghĩa','Hình thanh':'một phần chỉ nghĩa, một phần gợi âm','Giản thể':'chữ đã giản lược, nhớ theo hình'};
+function hzLoad(){return fetch('hanzi.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{HZ=d}).catch(()=>{})}
+const hzOf=ch=>HZ&&HZ.char?HZ.char[ch]:null;
+function hzChip(p,role,tag){const c=(HZ&&HZ.comp[p])||{};tag=tag||'span';
+  return `<${tag} class="hzc ${role==='âm'?'am':''}" data-p="${esc(p)}"><b>${esc(p)}</b><small>${esc([c.hv,c.vi].filter(Boolean).join(' · '))}${role?` · <i>${role}</i>`:''}</small></${tag}>`}
+function hzEq(ch,noG){const d=hzOf(ch);if(!d)return '';const split=d.parts.length>1||d.parts[0]!==ch;
+  return `<div class="hzeq">${noG?'':`<span class="g">${esc(ch)}</span>${split?'=':''}`}${split?d.parts.map(p=>hzChip(p,(d.role||{})[p])).join('<span>+</span>'):''}</div>`}
+// mode: full (học lần đầu) · trace (tô) · back (mặt sau thẻ ôn)
+function hzCard(ch,mode){const d=hzOf(ch);if(!d)return '';
+  const fam=d.fam&&d.fam.length?`<div class="hzfam"><b>Gia đình chữ:</b> ${d.fam.map(f=>`<b>${esc(f[0])}</b> ${esc(f[1])} <span class="r">${esc(f[2])}</span> (${esc(f[3])})`).join(' · ')}${d.famNote?`<div class="muted">${esc(d.famNote)}</div>`:''}</div>`:'';
+  return `<div class="hzk">${hzEq(ch)}<div>${d.type?`<span class="hzt">${esc(d.type)}</span> <span class="muted">${esc(HZT[d.type]||'')} · </span>`:''}<span class="muted">bố cục ${LAY[d.lay]||''}</span></div>
+    ${mode!=='trace'?`<p style="margin:6px 0"><b>Mẹo nhớ:</b> ${esc(d.story)}</p>`:''}
+    ${mode!=='back'&&d.tip?`<p style="margin:6px 0">✍️ ${esc(d.tip)}</p>`:''}
+    ${mode==='full'?(d.note?`<p class="muted" style="margin:4px 0">${esc(d.note)}</p>`:'')+fam:''}</div>`}
+function hzWord(v,mode){const cs=[...new Set([...v.w])].filter(ch=>hzOf(ch));
+  if(cs.length)return cs.map(ch=>hzCard(ch,mode)).join('');
+  return v.parts&&mode!=='back'?`<div class="enp" style="margin-top:8px">${esc(v.parts)}</div>`:''}
+// Ghép bộ kiện: biết chữ gồm những phần nào, theo thứ tự viết, trước khi phải viết từ trí nhớ.
+function asmStep(box,words,done){
+  const ov=OV,items=shuffle([...new Set(words.flatMap(v=>[...v.w]))].filter(ch=>{const d=hzOf(ch);return d&&d.parts.length>1})).slice(0,6);
+  if(!items.length)return done();
+  let i=0;
+  const draw=()=>{
+    if(OV!==ov)return;if(i>=items.length)return done();
+    const ch=items[i],d=hzOf(ch),need=d.parts,got=[];
+    const uniq=[...new Set(need)],others=shuffle(Object.keys(HZ.comp).filter(p=>!need.includes(p))),pool=shuffle(uniq.concat(others.slice(0,Math.max(3,6-uniq.length))));
+    box.innerHTML=`<span class="steptag">Ghép bộ kiện · ${i+1}/${items.length}</span><h2 style="margin-bottom:2px">${esc(d.vi)}</h2><div class="r">Hán Việt: ${esc(d.hv)}</div>
+      <p class="muted">Chữ này gồm ${need.length} phần, bố cục ${LAY[d.lay]||''}. Chạm các phần theo thứ tự viết.</p>
+      <div class="hzslots">${need.map(()=>'<span>?</span>').join('')}</div>
+      <div class="hzeq" style="justify-content:center">${pool.map(p=>hzChip(p,'','button')).join('')}</div><div id="asmR"></div>`;
+    box.querySelectorAll('button.hzc').forEach(b=>b.onclick=()=>{
+      if(got.length>=need.length)return;const p=b.dataset.p;
+      if(p===need[got.length]){got.push(p);const s=box.querySelectorAll('.hzslots span')[got.length-1];s.textContent=p;s.classList.add('f');b.classList.add('ok');$('#asmR').innerHTML='';
+        if(got.length===need.length){
+          $('#asmR').innerHTML=`<div class="hzk" style="text-align:center"><div style="font-size:64px;line-height:1.1">${esc(ch)}</div><p style="margin:6px 0"><b>Mẹo nhớ:</b> ${esc(d.story)}</p></div><div class="row" style="justify-content:center"><button class="pri" id="asmN">${i+1<items.length?'Chữ tiếp →':'Giờ tự viết lại →'}</button></div>`;
+          say(ch,'zh');$('#asmN').onclick=()=>{i++;draw()}}}
+      else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+        $('#asmR').innerHTML=`<p class="muted" style="text-align:center">${need.includes(p)?`Đúng là có ${esc(p)}, nhưng chưa đến lượt: viết ${LAY[d.lay]||''}.`:'Chữ này không có phần đó. Nghĩ lại mẹo nhớ nhé.'}</p>`}
+    });
+  };
+  draw();
+}
 let HWp=null;
 function loadHW(){
   if(window.HanziWriter)return Promise.resolve(window.HanziWriter);
@@ -930,7 +990,19 @@ async function hanzi(el,word,mode,onDone){
   const sz=hzSize(),bad=new Set();
   const ws=el._ws=chars.map((ch,i)=>{const d=el.querySelector(`[data-hz="${i}"]`);return HW.create(d,ch,{width:sz,height:sz,padding:10,strokeColor:'#33403b',radicalColor:'#2f9f73',outlineColor:'#e6dccd',drawingColor:'#ff6f8a',drawingWidth:20,highlightColor:'#ffb8a8',strokeAnimationSpeed:1.1,delayBetweenStrokes:200,showCharacter:mode==='anim',showOutline:mode!=='recall',
     onLoadCharDataError:()=>{bad.add(i);if(mode!=='anim'&&i===k)setTimeout(next,0)}})});
-  let done=false,miss=0,k=0;const fin=m=>{if(done||el._g!==g)return;done=true;el.querySelectorAll('.hz').forEach(d=>d.classList.remove('cur'));onDone&&onDone(m)};
+  let done=false,miss=0,k=0;
+  if(mode==='recall'){
+    el.insertAdjacentHTML('beforeend',`<div class="hzhint"><button class="ghost" data-h1>💡 Gợi ý bộ kiện</button> <button class="ghost" data-h2>👁 Hiện nét mờ</button><div class="muted" data-ht></div></div>`);
+    const used={},ht=el.querySelector('[data-ht]');
+    el.querySelector('[data-h1]').onclick=e=>{e.stopPropagation();if(done)return;const ch=chars[k],d=hzOf(ch);
+      if(!used[k+'a']){used[k+'a']=1;miss+=1}
+      ht.innerHTML=d?`${hzEq(ch,true)}Bố cục ${LAY[d.lay]||''}. ${esc(d.story)}`:'Chưa có mẹo cho chữ này. Thử nhớ lại bộ thủ (phần màu xanh khi xem thứ tự nét).'};
+    el.querySelector('[data-h2]').onclick=e=>{e.stopPropagation();if(done||!ws[k])return;
+      if(!used[k+'b']){used[k+'b']=1;miss+=3}try{ws[k].showOutline()}catch(_){}
+      ht.textContent='Đã hiện nét mờ: tô theo cho xong, chữ này sẽ quay lại thẻ ôn sớm hơn.'};
+    el._hint=()=>{ht.innerHTML=''};
+  }else el._hint=null;
+  const fin=m=>{if(done||el._g!==g)return;done=true;el.querySelectorAll('.hz').forEach(d=>d.classList.remove('cur'));onDone&&onDone(m)};
   if(mode==='anim'){for(const w of ws){if(el._g!==g||!el.isConnected)return;try{await w.animateCharacter()}catch(e){}}
     if(bad.size===ws.length)return offline();fin(0);return}
 
@@ -939,6 +1011,7 @@ async function hanzi(el,word,mode,onDone){
     while(k<ws.length&&bad.has(k))k++;
     if(k>=ws.length){if(bad.size===ws.length)return offline();return fin(miss)}
     el.querySelectorAll('.hz').forEach((d,j)=>d.classList.toggle('cur',j===k));
+    if(el._hint)el._hint();
     const kk=k;
     try{ws[k].quiz({showHintAfterMisses:mode==='recall'?3:2,highlightOnComplete:true,onMistake:()=>{miss++},onComplete:()=>{if(k===kk){k++;setTimeout(next,400)}}})}
     catch(e){bad.add(k);k++;next()}
@@ -949,7 +1022,7 @@ async function hanzi(el,word,mode,onDone){
 function writeStep(box,words,k,phase,order){
   const N=words.length;
   if(phase===2&&!order)order=shuffle(words.map((_,i)=>i));
-  if(k>=N&&phase<2)return writeStep(box,words,0,2);
+  if(k>=N&&phase<2)return asmStep(box,words,()=>writeStep(box,words,0,2));
   if(k>=N){box.innerHTML=`<span class="steptag">Viết chữ Hán</span><h2>Xong phần viết chữ!</h2><p>Bạn vừa xem, tô và tự viết lại ${N} từ. Từ mai, thẻ "viết chữ" sẽ quay lại trong phần ôn để bạn viết từ trí nhớ.</p><p class="muted">Mẹo: nhớ chữ theo bộ phận + âm Hán Việt. 问 = 门 + 口: thấy 门 (môn) bên ngoài, bạn đoán được âm wèn và vấn.</p>${nextBtn()}`;return}
   const v=words[phase===2?order[k]:k],chars=[...v.w],hv=(v.hv||'').split(' ');
   const ov=OV;
@@ -972,7 +1045,7 @@ function writeStep(box,words,k,phase,order){
   box.innerHTML=`<span class="steptag">Viết chữ Hán · lượt 1 · từ ${k+1}/${N} · ${P[phase]}</span>
     <h2 style="margin-bottom:2px">${esc(v.w)} <span class="r">${esc(v.r)}</span></h2><p style="margin:0">${esc(v.vi)}${v.hv?` · Hán Việt: <b>${esc(v.hv)}</b>`:''}</p>
     ${chars.length>1&&hv.length===chars.length?`<p class="muted" style="margin:2px 0 0">${chars.map((ch,i)=>`${esc(ch)} = ${esc(hv[i])}`).join(' · ')}</p>`:''}
-    ${v.parts?`<div class="enp" style="margin-top:8px">${esc(v.parts)}</div>`:''}
+    ${hzWord(v,phase===0?'full':'trace')}
     <div class="hzrow" id="hzw"></div><p class="muted" id="hzm" style="text-align:center">${tip}</p>
     <div class="row" style="justify-content:center"><button class="ghost" id="hzL">Nghe</button>${phase===0?'<button class="ghost" id="hzA">Xem lại</button>':''}<button class="${phase===0?'pri':'ghost'}" id="hzN">${phase===0?'Tô theo →':'Từ tiếp →'}</button></div>
     <div class="row" style="justify-content:flex-end"><button class="ghost" data-next="1">Bỏ qua phần viết hôm nay</button></div>`;
@@ -2014,7 +2087,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function renderAll(){renderToday();renderWriting();renderStudio();head()}
 
 /* ---------- khởi động ---------- */
-setTimeout(()=>loadIP(),0);
+setTimeout(()=>{loadIP();hzLoad()},0);
 fetch('lessons.json').then(r=>r.json()).then(d=>{
   L=d;refill();backfillW();renderAll();route();loadBank();if(IP){renderToday();if($('#review').classList.contains('on'))renderReview()}
 }).catch(()=>{$('#title').textContent='Không tải được bài học. Thử tải lại trang.'});

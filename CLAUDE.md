@@ -64,6 +64,10 @@ Giới hạn, phải bù:
 
 ## Quy trình kỹ thuật
 
-- Nội dung: `hub/lessons.json` (Hàn/Trung/IELTS) và `hub/interp.json` (phiên dịch). Âm thanh: chạy `tools/make-audio.ps1` (lưu UTF-8 có BOM).
+- Mỗi chữ Hán mới trong bài tiếng Trung phải có mục trong `hub/hanzi.json`:
+  - Các trường: bộ kiện, vai trò nghĩa/âm, loại chữ, bố cục, mẹo nhớ, lưu ý khi viết, gia đình chữ (ưu tiên những chữ có âm Hán Việt giống nhau).
+  - Bộ kiện mới thì thêm vào `comp`.
+  - Phần nào nêu như sự thật (từ nguyên, thứ tự nét) phải nhờ subagent chuyên gia soát. Mẹo nhớ thì được tự sáng tác.
+- Nội dung: `hub/lessons.json` (Hàn/Trung/IELTS), `hub/interp.json` (phiên dịch) và `hub/hanzi.json` (cách nhớ chữ Hán). Âm thanh: chạy `tools/make-audio.ps1` (lưu UTF-8 có BOM).
 - Đẩy lên GitHub bằng tab Terminal của người dùng (`git push origin main`). Commit dùng tên langlabthuyai và email noreply.
 - Thay đổi lớn: thử trên máy (localhost), nhờ subagent soát code và nội dung, sửa xong mới đẩy, rồi kiểm tra trang thật.
