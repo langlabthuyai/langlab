@@ -1657,7 +1657,7 @@ function renderEn(){
   const by={};xs.forEach(x=>{(by[x.type]=by[x.type]||[]).push(x)});
   const rows=Object.entries(by).sort((a,b)=>b[1].length-a[1].length),max=rows[0][1].length;
   const recent=d=>xs.filter(x=>x.date&&diff(x.date,today())<=14&&x.type===d).length;
-  $('#enX').innerHTML=`<div class="card"><p class="muted" style="margin-top:0">${xs.length} lỗi từ ${new Set(xs.map(x=>x.date)).size} ngày viết. Lỗi lặp lại nhiều nhất là thứ đáng luyện nhất.</p>
+  $('#enX').innerHTML=`<div class="card"><p class="muted" style="margin-top:0">${xs.length} lỗi từ ${new Set(xs.map(x=>x.date)).size} ngày viết${xs.some(x=>x.src==='ip')?`, trong đó ${xs.filter(x=>x.src==='ip').length} lỗi từ bài dịch Việt→Anh`:''}. Lỗi lặp lại nhiều nhất là thứ đáng luyện nhất.</p>
     ${rows.map(([t,a])=>`<div class="etype"><span>${esc(t)}</span><div class="bar"><i style="width:${a.length/max*100}%;background:var(--pink)"></i></div><span>${a.length}</span></div>`).join('')}
     <h3 style="margin-top:14px">3 lỗi bạn hay mắc nhất</h3>
     ${rows.slice(0,3).map(([t,a])=>`<div class="enp" style="border-color:var(--pink);background:#fff7f8"><b>${esc(t)}</b> · ${a.length} lần${recent(t)?` (${recent(t)} lần trong 2 tuần gần đây)`:''}${a.slice(-2).map(x=>`<div><s>${esc(x.quote)}</s> → <b style="color:#2f8f6b">${esc(x.fix)}</b></div>`).join('')}</div>`).join('')}
@@ -1821,6 +1821,7 @@ let IPR=null;
 function renderIpSub(){
   const d=ipDraft(),dir=d.dir||'ev',ses=d.ses||ipSes();
   $('#ipSub').innerHTML=`<p class="muted" style="margin-top:0">Nghe đoạn gốc một lần, vừa nghe vừa ghi chú. Rồi bấm ghi âm và <b>dịch nói</b>: máy vừa thu âm vừa ghi ra chữ. Sửa phần chữ cho <b>đúng như bạn đã nói</b>, giữ cả chỗ ấp úng và tự sửa, rồi copy gửi thầy.</p>
+    <div id="ipEn"></div>
     <div class="row"><select id="ipDir">${Object.entries(IPDIR).map(([k,v])=>`<option value="${k}" ${k===dir?'selected':''}>${v}</option>`).join('')}</select>
     <select id="ipSes"><option value="sang" ${ses==='sang'?'selected':''}>Buổi sáng</option><option value="toi" ${ses==='toi'?'selected':''}>Buổi tối</option></select></div>
     <textarea id="ipSrc" placeholder="Bản gốc: dán transcript hoặc link clip (nếu có)">${esc(d.src||'')}</textarea>
@@ -1832,12 +1833,17 @@ function renderIpSub(){
     <p class="muted" id="ipNote">${window.SpeechRecognition||window.webkitSpeechRecognition?'':'Trình duyệt này chưa ghi ra chữ được. Bạn vẫn thu âm được, rồi tự gõ lại.'}</p>`;
   const upd=()=>{$('#ipCopy').disabled=!($('#ipOk').checked&&$('#ipTr').value.trim())};
   ['ipSrc','ipTr'].forEach(id=>$('#'+id).oninput=()=>{ipDraftSave({src:$('#ipSrc').value,tr:$('#ipTr').value});upd()});
-  $('#ipDir').onchange=e=>ipDraftSave({dir:e.target.value});$('#ipSes').onchange=e=>ipDraftSave({ses:e.target.value});
+  const enBox=()=>{const b=$('#ipEn');if(!b)return;const d=$('#ipDir').value;if(d==='ev'){b.innerHTML='';return}
+    const tg=pickTargets(),top=ipTopEn();
+    b.innerHTML=tg.length||top.length?`<div class="tgt"><b>Trước khi nói tiếng Anh</b> (dùng chung với Writing)${tg.length?`<div>Thử dùng 1 cụm band 8.5+ nếu tự nhiên: ${tg.map(p=>`<b>${esc(p)}</b>`).join(' · ')}</div>`:''}${top.length?`<div>Lỗi tiếng Anh hay mắc nhất: ${top.map(t=>esc(t)).join(' · ')}</div>`:''}</div>`:''};
+  enBox();
+  $('#ipDir').onchange=e=>{ipDraftSave({dir:e.target.value});enBox()};$('#ipSes').onchange=e=>ipDraftSave({ses:e.target.value});
   $('#ipOk').onchange=upd;
   $('#ipRec').onclick=()=>IPR?ipStop():ipStart();
   $('#ipClr').onclick=()=>{if(IPR)ipStop();localStorage.removeItem(DK);renderIpSub()};
   $('#ipCopy').onclick=()=>{const day=st.ip.day,s=$('#ipSes').value==='sang'?'sáng':'tối';
-    copyT(`Ngày ${day} – ${s}\nBài nộp từ LangLab · ${IPDIR[$('#ipDir').value]}\n\nBản gốc:\n${$('#ipSrc').value.trim()||'(như thầy đã giao)'}\n\nBản dịch nói (gõ lại đúng như mình đã nói, giữ chỗ ấp úng và tự sửa):\n${$('#ipTr').value.trim()}\n\nChấm xong thầy gửi kèm khối LANGLAB để mình dán vào app nhé.`)};
+    const tg=$('#ipDir').value==='ev'?[]:pickTargets();
+    copyT(`Ngày ${day} – ${s}\nBài nộp từ LangLab · ${IPDIR[$('#ipDir').value]}${tg.length?`\nCụm 8.5+ mình thử dùng (thầy kiểm tra giúp, ghi vào "targets"): ${tg.join(' | ')}`:''}\n\nBản gốc:\n${$('#ipSrc').value.trim()||'(như thầy đã giao)'}\n\nBản dịch nói (gõ lại đúng như mình đã nói, giữ chỗ ấp úng và tự sửa):\n${$('#ipTr').value.trim()}\n\nChấm xong thầy gửi kèm khối LANGLAB để mình dán vào app nhé.`)};
 }
 async function ipStart(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition,ta=$('#ipTr'),btn=$('#ipRec');
@@ -1876,6 +1882,9 @@ function ipBlocks(txt){
   }
   return out;
 }
+// 2 loại lỗi tiếng Anh lặp lại nhiều nhất trong 30 ngày (Writing và dịch Việt→Anh)
+function ipTopEn(){const by={};Object.values(st.en.x).forEach(x=>{if(x.date&&diff(x.date,today())<=30&&x.type!=='Khác')by[x.type]=(by[x.type]||0)+1});
+  return Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([t,n])=>`${t} (${n})`)}
 function ipSave(o){
   const A=x=>Array.isArray(x)?x.filter(v=>v&&typeof v==='object'):[],S=(x,n)=>String(x??'').slice(0,n);
   const sc=parseFloat(String(o.score??''));if(!isFinite(sc))return null;
@@ -1887,11 +1896,21 @@ function ipSave(o){
   let nx=0,nt=0;
   A(o.errors).forEach((e,i)=>{if(!e.said||!e.fix)return;const k=`d${id}-${i}`;if(st.ip.x[k])return;
     st.ip.x[k]={said:S(e.said,240),problem:S(e.problem,240),fix:S(e.fix,240),type:IPET.includes(e.type)?e.type:'Khác',day,date:today()};st.srs['ip|x|'+k]={b:0,due:addD(today(),1)};nx++});
+  // Tiếng Anh dùng chung: lỗi khi dịch Việt→Anh vào nhật ký lỗi Writing (không thêm thẻ trùng), cụm 8.5+ vào kho cụm Writing
+  const XM={'Văn phong, collocation':'Collocation','Ngữ pháp':'Cấu trúc câu','Dịch từng chữ':'Dùng từ sai nghĩa hoặc sắc thái','Thuật ngữ':'Dùng từ sai nghĩa hoặc sắc thái'};
+  let ne=0,np=0,hit=[];
+  A(o.errors).forEach((e,i)=>{if(!e.said||!e.fix)return;const wt=ETYPES.includes(e.wtype)?e.wtype:(o.dir==='ve'?XM[e.type]:'');if(!wt)return;
+    const k=`i${id}-${i}`;if(st.en.x[k])return;
+    st.en.x[k]={quote:S(e.said,200),fix:S(e.fix,200),why:S(e.problem,200),crit:'',type:wt==='Collocation'&&!/colloc|kết hợp từ/i.test(e.problem||'')?'Văn phong chưa trang trọng':wt,date:today(),src:'ip'};ne++});
+  A(o.phrases).forEach(p=>{np+=addPhrase({phrase:p.phrase||p.en,vi:p.vi,orig:p.orig,ex:p.ex,why:p.why},today())});
+  A(o.targets).forEach(t=>{const k=pkey(t.phrase),ph=st.en.p[k];if(!ph||t.used!==true)return;const cid='en|p|'+k;
+    if(t.ok===true){ph.usedIn={...(ph.usedIn||{}),['ip'+id]:1};ph.used=Object.keys(ph.usedIn).length;hit.push(ph.phrase);const c=st.srs[cid]||{b:0},b=Math.min((c.b||0)+2,7);st.srs[cid]={b,due:addD(today(),IV[b]),t:Date.now()}}
+    else{ph.note=S(t.note,200);st.srs[cid]={b:0,due:today(),t:Date.now()}}});
   A(o.terms).forEach(t=>{if(!t.en||!t.vi)return;const k=ikey(t.en);if(!IPT[k]&&!st.ip.t[k])st.ip.t[k]={en:S(t.en,90),vi:S(t.vi,120),note:S(t.note,200)};
     ['e','v'].forEach(tp=>{if(!st.srs['ip|'+tp+'|'+k]){st.srs['ip|'+tp+'|'+k]={b:0,due:addD(today(),1)};if(tp==='e')nt++}})});
   {const td=today();st.days[td]=st.days[td]||{};st.days[td]['ip_'+ses]=1}
   const nd=ses==='toi'?Math.min(30,day+1):day;if(nd>st.ip.day){st.ip.day=nd;st.ip.dt=Date.now()}
-  return {id,isNew,score,nx,nt,boss:!!o.boss,win:score>=75&&!o.fail};
+  return {id,isNew,score,nx,nt,ne,np,hit,boss:!!o.boss,win:score>=75&&!o.fail};
 }
 function renderIpScore(){
   $('#ipScore').innerHTML=`<p class="muted" style="margin-top:0">Chấm xong, thầy gửi một khối bắt đầu bằng <b>LANGLAB</b>. Dán cả tin nhắn của thầy vào đây: app lưu điểm, cộng XP, và biến lỗi thành thẻ ôn.</p>
@@ -1903,7 +1922,7 @@ function renderIpScore(){
     if(!rs.length){toast('Khối LANGLAB thiếu điểm (score). Nhờ thầy gửi lại nhé.');return}
     const first=mark('ip',15);if(first){earn(8)}
     const lva=ipLv(ipXP());
-    const resH=`<div class="tgt">${rs.map(r=>`<div><b>${esc(r.id)}</b>: ${r.score}/100${r.isNew?'':' (cập nhật điểm bài đã lưu)'}${r.boss?(r.win?' · <b style="color:var(--leaf)">Thắng trận boss! Mở chương sau.</b>':' · Chưa thắng trận boss (cần từ 75 điểm và không vi phạm đạo đức nghề)'):''} · ${r.nx} lỗi, ${r.nt} thuật ngữ mới thành thẻ ôn</div>`).join('')}${first?`<div>+8 🐟 cho ${esc(st.pet.name)}</div>`:''}</div>`;
+    const resH=`<div class="tgt">${rs.map(r=>`<div><b>${esc(r.id)}</b>: ${r.score}/100${r.isNew?'':' (cập nhật điểm bài đã lưu)'}${r.boss?(r.win?' · <b style="color:var(--leaf)">Thắng trận boss! Mở chương sau.</b>':' · Chưa thắng trận boss (cần từ 75 điểm và không vi phạm đạo đức nghề)'):''} · ${r.nx} lỗi, ${r.nt} thuật ngữ mới thành thẻ ôn${r.np?` · ${r.np} cụm 8.5+ vào kho Writing`:''}${r.ne?` · ${r.ne} lỗi tiếng Anh vào nhật ký Writing`:''}${r.hit.length?` · dùng đúng: ${esc(r.hit.join(', '))} ✓`:''}</div>`).join('')}${first?`<div>+8 🐟 cho ${esc(st.pet.name)}</div>`:''}</div>`;
     if(lva>lvb){$('#mI').innerHTML='<div style="font-size:64px">'+IPLV[lva][2]+'</div>';$('#mT').textContent='Lên cấp: '+IPLV[lva][1];$('#mB').textContent='Khu vườn XP vừa lớn thêm. Tự thưởng cho mình món quà bạn đã hứa nhé!';$('#modal').classList.add('on')}
     renderInterp();renderToday();$('#ipRes').innerHTML=resH;$('#ipRes').scrollIntoView({block:'center'});
   };
@@ -1983,10 +2002,10 @@ const VIEWS=['today','review','writing','interp','studio','caidat'];
 function route(){
   const h=(location.hash||'#today').slice(1);const v=VIEWS.includes(h)?h:'today';
   VT++;stopAudio();
-  VT++;stopAudio();
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   if(v==='review')renderReview();
+  if(v==='writing')renderEn();
   if(v==='interp')renderInterp();else if(IPR)ipStop();
 }
 addEventListener('pagehide',()=>{if(IPR)ipStop()});
