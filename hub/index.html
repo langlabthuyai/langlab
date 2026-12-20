@@ -625,7 +625,7 @@ async function playFile(path,slow){
       return await new Promise(res=>{const s=actx.createBufferSource();s.buffer=BUF[url];s.playbackRate.value=slow?.8:1;s.connect(actx.destination);s.onended=()=>{if(curSrc===s)curSrc=null;res(true)};curSrc=s;s.start()});
     }catch(e){if(my!==PT)return true}
   }
-  try{if(!AU[url])AU[url]=URL.createObjectURL(new Blob([await bytes(url)],{type:'audio/wav'}))}catch(e){return my!==PT}
+  try{if(!AU[url])AU[url]=URL.createObjectURL(new Blob([await bytes(url)],{type:/\.m4a/.test(url)?'audio/mp4':'audio/wav'}))}catch(e){return my!==PT}
   if(my!==PT)return true;
   return new Promise(res=>{
     const a=new Audio(AU[url]);curAudio=a;a.playbackRate=slow?.75:1;a.preservesPitch=true;
@@ -1156,7 +1156,8 @@ function toneStep(box,T){
 
 /* ---------- mẫu câu ---------- */
 const DS={};
-const drillSent=(g,it)=>g==='ko'?'저는 '+it.n+it.ans+'.':it.tiles.join('')+'。';
+// Câu đầy đủ để đọc: it.s nếu có; tiếng Hàn ráp từ pre + n + ans + post (mặc định "저는 … .")
+const drillSent=(g,it)=>it.s||(g==='ko'?(it.pre??'저는 ')+it.n+it.ans+(it.post??'.'):it.tiles.join('')+'。');
 function patternHTML(l,g){
   const p=l[g].pattern;if(!p)return '';
   return `<div class="pat"><span class="tag ${g}">Mẫu câu hôm nay</span><h3 style="margin-top:8px">${esc(p.name)}</h3><p class="muted" style="margin:0">Trong truyện: ${esc(p.from)}</p>
@@ -1172,7 +1173,7 @@ function renderDrill(l,g){
   if(s.i>=d.items.length){box.innerHTML=`<h3>Luyện tập xong: đúng ${s.score}/${d.items.length} ngay lần đầu</h3><button class="ghost" data-dr="1">Làm lại</button>`;return}
   const it=d.items[s.i];let body='';
   if(d.type==='ending'){
-    body=`<div class="slot">저는 ${esc(it.n)}${s.done?`<span class="ok">${esc(it.ans)}</span>.`:' ___'}</div><p class="muted" style="margin:0">${esc(it.r)} · ${esc(it.vi)}${it.hv?' · '+esc(it.hv):''}</p>
+    body=`<div class="slot">${esc(it.pre??'저는 ')}${esc(it.n)}${s.done?`<span class="ok">${esc(it.ans)}</span>`:' ___'}${esc(it.post??'.')}</div><p class="muted" style="margin:0">${esc(it.r)} · ${esc(it.vi)}${it.hv?' · '+esc(it.hv):''}</p>
       ${s.done?`<p class="r">${esc(it.rr)}</p>`:`<div class="row">${d.choices.map(c=>`<button class="ghost" data-dc="1" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}`;
   }else{
     const all=it.tiles.concat(it.extra||[]);
@@ -1186,7 +1187,7 @@ function drillClick(l,g,b){
   const d=l[g].pattern.drill,s=DS[g],it=d.items[s.i];
   if(b.dataset.dc){
     if(b.dataset.v===it.ans){if(!s.miss)s.score++;s.done=true;say(drillSent(g,it),g)}
-    else{s.miss=true;toast('Chưa đúng: '+it.n+' kết thúc bằng '+(it.ans==='이에요'?'phụ âm → 이에요':'nguyên âm → 예요'));return}
+    else{s.miss=true;toast(it.why||('Chưa đúng: '+it.n+' kết thúc bằng '+(it.ans==='이에요'?'phụ âm → 이에요':'nguyên âm → 예요')));return}
   }
   if(b.dataset.dt){
     const all=it.tiles.concat(it.extra||[]);
@@ -1195,7 +1196,7 @@ function drillClick(l,g,b){
       const got=s.picked.map(k=>all[k]).join('|');
       const okSets=[it.tiles].concat(it.alts||[]).map(a=>a.join('|'));
       if(okSets.includes(got)){if(!s.miss)s.score++;s.done=true;say(drillSent(g,it),g)}
-      else{s.miss=true;s.picked=[];toast('Chưa đúng. Nhớ: thời gian, rồi 在 + nơi chốn, rồi động từ; bỏ ô thừa')}
+      else{s.miss=true;s.picked=[];toast(d.hint||'Chưa đúng. Nhớ: thời gian, rồi 在 + nơi chốn, rồi động từ; bỏ ô thừa')}
     }
   }
   if(b.dataset.dr0)s.picked=[];

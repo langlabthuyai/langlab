@@ -6,6 +6,7 @@
 # Chạy lại mỗi khi thêm bài mới: chỉ tạo file cho câu chưa có.
 param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string[]]$Redo = @())
 Add-Type -AssemblyName System.Speech
+. (Join-Path $PSScriptRoot 'to-m4a.ps1')   # nén WAV → M4A (AAC 32 kbps), nhỏ hơn ~10 lần
 $hub = Join-Path $Root 'hub'
 $outDir = Join-Path $hub 'audio'
 New-Item -ItemType Directory -Force $outDir | Out-Null
@@ -30,7 +31,8 @@ foreach ($l in @($lessons)) {
     if ($p) {
       foreach ($x in $p.examples) { Add-Item $g $x.t }
       foreach ($x in $p.drill.items) {
-        if ($p.drill.type -eq 'ending') { Add-Item $g ('저는 ' + $x.n + $x.ans + '.') }
+        if ($x.s) { Add-Item $g $x.s }
+        elseif ($p.drill.type -eq 'ending') { $pre = if ($null -ne $x.pre) { $x.pre } else { '저는 ' }; $post = if ($null -ne $x.post) { $x.post } else { '.' }; Add-Item $g ($pre + $x.n + $x.ans + $post) }
         else { Add-Item $g ((@($x.tiles) -join '') + '。') }
       }
     }
@@ -58,14 +60,14 @@ $slow = @{ ko = 0.76; zh = 1; en = 1 }   # hệ số phát chậm (đổi tần 
 if ($Redo.Count) { $man['_v'] = [int]$man['_v'] + 1 }   # đổi số phiên bản để máy người dùng tải lại file mới
 foreach ($lg in $Redo) {
   foreach ($k in @($man.Keys)) { if ($k.StartsWith("$lg|")) { $man.Remove($k) } }
-  Get-ChildItem $outDir -Filter "$lg-*.wav" | Remove-Item -Force
+  Get-ChildItem $outDir -Filter "$lg-*.*" | Remove-Item -Force
 }
 $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(22050, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
 $n = 0
 foreach ($it in $items) {
   $lang = $it[0]; $text = $it[1]; $cat = $it[2] -eq 'cat'; $key = "$lang|$text"
   if ($man.ContainsKey($key) -and (Test-Path (Join-Path $hub $man[$key]))) { continue }
-  $i = 1; while (Test-Path (Join-Path $outDir ("{0}-{1:D4}.wav" -f $lang, $i))) { $i++ }
+  $i = 1; while ((Test-Path (Join-Path $outDir ("{0}-{1:D4}.wav" -f $lang, $i))) -or (Test-Path (Join-Path $outDir ("{0}-{1:D4}.m4a" -f $lang, $i)))) { $i++ }
   $name = "{0}-{1:D4}.wav" -f $lang, $i
   $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
   $s.SetOutputToWaveFile((Join-Path $outDir $name), $fmt)
@@ -76,7 +78,18 @@ foreach ($it in $items) {
     $f = Join-Path $outDir $name; $b = [IO.File]::ReadAllBytes($f); $sr = [int](22050 * $slow[$lang])
     [BitConverter]::GetBytes($sr).CopyTo($b, 24); [BitConverter]::GetBytes($sr * 2).CopyTo($b, 28); [IO.File]::WriteAllBytes($f, $b)
   }
-  $man[$key] = "audio/$name"; $n++
+  $wav = Join-Path $outDir $name; $m4a = [IO.Path]::ChangeExtension($wav, '.m4a')
+  ConvertTo-M4a $wav $m4a; Remove-Item $wav -Force
+  $man[$key] = "audio/" + (Split-Path $m4a -Leaf); $n++
 }
+# File WAV cũ (trước khi có bước nén): nén sang M4A, đổi số phiên bản để máy người dùng tải file mới.
+$conv = 0
+foreach ($k in @($man.Keys)) {
+  if ($k -eq '_v' -or -not ($man[$k] -like '*.wav')) { continue }
+  $wav = Join-Path $hub $man[$k]; if (-not (Test-Path $wav)) { continue }
+  $m4a = [IO.Path]::ChangeExtension($wav, '.m4a'); ConvertTo-M4a $wav $m4a; Remove-Item $wav -Force
+  $man[$k] = [IO.Path]::ChangeExtension($man[$k], '.m4a'); $conv++
+}
+if ($conv) { $man['_v'] = [int]$man['_v'] + 1; "Đã nén $conv file WAV cũ sang M4A." }
 $man | ConvertTo-Json | Set-Content $manPath -Encoding UTF8
 "Đã tạo $n file mới; tổng $($man.Count) mục."

@@ -68,6 +68,7 @@ Giới hạn, phải bù:
   - Các trường: bộ kiện, vai trò nghĩa/âm, loại chữ, bố cục, mẹo nhớ, lưu ý khi viết, gia đình chữ (ưu tiên những chữ có âm Hán Việt giống nhau).
   - Bộ kiện mới thì thêm vào `comp`.
   - Phần nào nêu như sự thật (từ nguyên, thứ tự nét) phải nhờ subagent chuyên gia soát. Mẹo nhớ thì được tự sáng tác.
-- Nội dung: `hub/lessons.json` (Hàn/Trung/IELTS), `hub/interp.json` (phiên dịch) và `hub/hanzi.json` (cách nhớ chữ Hán). Âm thanh: chạy `tools/make-audio.ps1` (lưu UTF-8 có BOM).
+- Nội dung: `hub/lessons.json` (Hàn/Trung/IELTS), `hub/interp.json` (phiên dịch) và `hub/hanzi.json` (cách nhớ chữ Hán). Âm thanh: chạy `tools/make-audio.ps1` (lưu UTF-8 có BOM); file được nén sang M4A (AAC 32 kbps) bằng `tools/to-m4a.ps1`.
+- Soạn bài theo từng tuần (7 bài), mỗi tuần: chuyên gia soạn Hàn / Trung / IELTS song song, chuyên gia khác soát độc lập, rồi mới ghép vào `lessons.json`. Bài tập mẫu câu: mỗi câu có trường `s` (câu đầy đủ); tiếng Hàn dạng điền có thể dùng `pre`, `post`, `why`; dạng xếp câu có `hint`.
 - Đẩy lên GitHub bằng tab Terminal của người dùng (`git push origin main`). Commit dùng tên langlabthuyai và email noreply.
 - Thay đổi lớn: thử trên máy (localhost), nhờ subagent soát code và nội dung, sửa xong mới đẩy, rồi kiểm tra trang thật.
