@@ -1,7 +1,7 @@
 {
 "plan": [
-  {"d":1,"s":"Bài test đầu vào: sight translation 2 đoạn (Anh→Việt, Việt→Anh)","t":"Test consecutive đầu vào: 2 clip × 1 phút, mỗi chiều một clip (điểm baseline)"},
-  {"d":2,"s":"Làm lại baseline sight translation bằng DỊCH NÓI (2 đoạn mới) + 7 nguyên tắc ghi chú (Rozan) + 15 ký hiệu đầu","t":"Consecutive 1 phút, chỉ được ghi bằng ký hiệu"},
+  {"d":1,"s":"Bài test đầu vào: sight translation DỊCH NÓI 2 đoạn (Anh→Việt, Việt→Anh), có thu âm","t":"Test consecutive đầu vào: 2 clip × 1 phút, mỗi chiều một clip (điểm baseline)"},
+  {"d":2,"s":"7 nguyên tắc ghi chú (Rozan) + 15 ký hiệu đầu tiên","t":"Consecutive 1 phút, chỉ được ghi bằng ký hiệu"},
   {"d":3,"s":"15 ký hiệu tiếp theo + cách ghi số và đơn vị","t":"Drill số liệu: tỷ/triệu ↔ billion/million, %, tăng giảm (cả hai chiều)"},
   {"d":4,"s":"Sight translation: hồ sơ giới thiệu công ty","t":"Consecutive 1,5 phút: phát biểu khai mạc sự kiện"},
   {"d":5,"s":"Ôn lỗi trong tuần + glossary","t":"Nghỉ"},
@@ -292,22 +292,5 @@
     {"t":"Nói thẳng giới hạn của mình, từ chối hoặc giới thiệu người phù hợp.","ok":true},
     {"t":"Nhận và nhờ máy dịch hỗ trợ trong cabin.","ok":false}],
    "why":"Biết giới hạn năng lực là nguyên tắc nghề. Dịch sai ở hội thảo y khoa có thể gây hại thật, và làm hỏng tên tuổi bạn trên thị trường.","p":"Biết giới hạn năng lực"}
-],
-"baseErrors": [
-  {"said":"Kính thưa các công sự","problem":"\"công sự\" sai chữ; \"cộng sự\" là đồng nghiệp, không phải đối tác.","fix":"Kính gửi Quý đối tác (thư) / Kính thưa Quý đối tác (phát biểu)","type":"Văn phong, collocation"},
-  {"said":"chào mừng tất cả các bạn","problem":"\"các bạn\" quá thân mật trong thư trang trọng.","fix":"chào mừng Quý vị","type":"Văn phong, collocation"},
-  {"said":"cấu kiện chính xác (precision components)","problem":"\"cấu kiện\" là từ ngành xây dựng.","fix":"linh kiện chính xác","type":"Thuật ngữ"},
-  {"said":"nhà máy đầu tiên của Đông Nam Á (our first Southeast Asian plant)","problem":"Sai nghĩa: đây là nhà máy đầu tiên của công ty ở Đông Nam Á.","fix":"nhà máy đầu tiên của chúng tôi tại khu vực Đông Nam Á","type":"Sai nghĩa"},
-  {"said":"sự tự tin của chúng tôi về nguồn nhân lực (confidence in)","problem":"confidence in … là tin tưởng vào (ai, cái gì), không phải \"sự tự tin\".","fix":"niềm tin của chúng tôi vào nguồn nhân lực","type":"Sai nghĩa"},
-  {"said":"tạo ra khoảng 1200 công việc (jobs)","problem":"jobs (tạo ra) là việc làm.","fix":"tạo ra khoảng 1.200 việc làm","type":"Thuật ngữ"},
-  {"said":"khi nó hoạt động hết công năng (full capacity)","problem":"\"nó\" suồng sã, \"công năng\" sai từ.","fix":"khi đạt công suất tối đa","type":"Văn phong, collocation"},
-  {"said":"has the total area of 450 hectares","problem":"Sai mạo từ, động từ yếu.","fix":"covers a total area of 450 hectares","type":"Ngữ pháp"},
-  {"said":"35km away from Noi Bai (cách ... khoảng 35 km)","problem":"Bỏ mất \"khoảng\".","fix":"about 35 km from Noi Bai","type":"Bỏ từ chỉ mức độ"},
-  {"said":"among which 70% are FDI projects (hơn 70%)","problem":"Bỏ mất \"hơn\", làm sai lệch số liệu.","fix":"more than 70% of which are foreign-invested","type":"Bỏ từ chỉ mức độ"},
-  {"said":"electric and engineering precision (điện tử và cơ khí chính xác)","problem":"electric ≠ electronics; trật tự từ bị ngược.","fix":"electronics and precision engineering","type":"Thuật ngữ"},
-  {"said":"business tax exemption (miễn thuế TNDN)","problem":"Sai thuật ngữ.","fix":"corporate income tax (CIT) exemption","type":"Thuật ngữ"},
-  {"said":"50% discount (giảm 50%)","problem":"discount là giảm giá bán hàng.","fix":"a 50% reduction","type":"Thuật ngữ"},
-  {"said":"The management commit to supporting full package of granting investment permit","problem":"Sai ngữ pháp, dịch từng chữ.","fix":"The management board is committed to providing one-stop support for investment licensing","type":"Dịch từng chữ"},
-  {"said":"helping businesses operate soon","problem":"Chưa tự nhiên.","fix":"so that businesses can start operations quickly","type":"Văn phong, collocation"}
 ]
 }

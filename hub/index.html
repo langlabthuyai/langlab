@@ -469,7 +469,12 @@ function clean(){for(const k in st.srs)if(!k.includes('|'))delete st.srs[k];['pk
   ['earn','fed'].forEach(k=>{if(typeof st.pet[k]!=='number')st.pet[k]=0});['e','f'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k]!=='object')st.pet[k]={}});
   st.en=Object.assign({p:{},x:{},imp:{}},st.en||{});['p','x','imp'].forEach(k=>{if(!st.en[k]||typeof st.en[k]!=='object')st.en[k]={}});
   st.ip=Object.assign(clone(DEF.ip),st.ip||{});['log','x','t','eth'].forEach(k=>{if(!st.ip[k]||typeof st.ip[k]!=='object')st.ip[k]={}});
-  st.ip.day=Math.max(1,Math.min(30,+st.ip.day||1))}
+  st.ip.day=Math.max(1,Math.min(30,+st.ip.day||1));
+  // Học lại từ đầu (20/12/2026): bỏ điểm và lỗi baseline cũ đã nạp sẵn, trên mọi máy.
+  let pg=0;['1-sang-A','1-sang-B'].forEach(k=>{if(st.ip.log[k]){delete st.ip.log[k];pg++}});
+  for(const k in st.ip.x)if(/^b\d+$/.test(k)){delete st.ip.x[k];pg++}
+  for(const k in st.srs)if(/^ip\|x\|b\d+$/.test(k)){delete st.srs[k];pg++}
+  if(pg)try{localStorage.setItem('langlab',JSON.stringify(st))}catch(e){}}
 clean();
 
 /* ---------- lưu & đồng bộ ---------- */
@@ -1702,14 +1707,7 @@ const ipLv=x=>{let i=0;IPLV.forEach(([n],k)=>{if(x>=n)i=k});return i};
 const ipTerm=k=>IPT[k]||st.ip.t[k]||null;
 const ipSes=()=>new Date().getHours()<14?'sang':'toi';
 function loadIP(){return fetch('interp.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{IP=d;d.sets.forEach(s=>s.terms.forEach(t=>{IPT[ikey(t.en)]={...t,day:s.day,set:s.name}}));ipSeed();renderInterp();if(L.length){renderToday();if($('#review').classList.contains('on'))renderReview()}}).catch(()=>{const b=$('#ipBan');if(b)b.innerHTML=foxSVG()+'<div class="ipbub">Chưa tải được khoá phiên dịch. Kiểm tra mạng rồi tải lại trang.</div>'})}
-// Lần đầu: nạp điểm baseline ngày 1 và các lỗi đã chữa thành thẻ ôn.
-function ipSeed(){
-  if(!IP||st.ip.seed)return;
-  st.ip.log['1-sang-A']={day:1,ses:'sang',part:'A',title:'Baseline sight translation (làm dạng dịch viết)',dir:'ev',score:80,crit:{acc:32,comp:24,lang:12,pres:12},date:'2026-12-04',at:1};
-  st.ip.log['1-sang-B']={day:1,ses:'sang',part:'B',title:'Baseline sight translation (làm dạng dịch viết)',dir:'ve',score:76,crit:{acc:30,comp:22,lang:12,pres:12},date:'2026-12-04',at:1};
-  (IP.baseErrors||[]).forEach((e,i)=>{const k='b'+i;if(!st.ip.x[k]){st.ip.x[k]={...e,day:1,date:'2026-12-04'};if(!st.srs['ip|x|'+k])st.srs['ip|x|'+k]={b:0,due:today()}}});
-  st.ip.seed=1;save();
-}
+function ipSeed(){}
 const ipNew=()=>{if(!IP)return [];const out=[];IP.sets.filter(s=>s.day<=st.ip.day).forEach(s=>s.terms.forEach(t=>{const k=ikey(t.en);if(!st.srs['ip|e|'+k])out.push(k)}));return out};
 function ipAdd(n){const ks=ipNew().slice(0,n);ks.forEach(k=>['e','v'].forEach(t=>{if(!st.srs['ip|'+t+'|'+k])st.srs['ip|'+t+'|'+k]={b:0,due:today()}}));save();return ks.length}
 function ipTodayCard(d){
@@ -1858,7 +1856,7 @@ function renderIpScore(){
 }
 function renderIpLog(){
   const rows=Object.entries(st.ip.log).sort((a,b)=>a[1].day-b[1].day||(a[1].ses>b[1].ses?-1:1)||a[0].localeCompare(b[0]));
-  $('#ipLog').innerHTML=rows.length?`<div class="card" style="overflow-x:auto"><table class="iplog"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th><th>CX/40 · ĐĐ/25 · NN/20 · TB/15</th></tr>${rows.map(([id,o])=>`<tr><td>${o.day} ${o.ses==='toi'?'tối':'sáng'}${o.part&&o.part!=='1'?' · '+esc(o.part):''}</td><td>${esc(o.title||IPDIR[o.dir]||'')}${o.boss?(o.score>=75&&!o.fail?' 🏆':' ⚔'):''}</td><td><b>${o.score}</b></td><td>${o.crit.acc} · ${o.crit.comp} · ${o.crit.lang} · ${o.crit.pres}</td></tr>`).join('')}</table></div>`:'<p class="muted">Chưa có điểm nào.</p>';
+  $('#ipLog').innerHTML=rows.length?`<div class="card" style="overflow-x:auto"><table class="iplog"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th><th>CX/40 · ĐĐ/25 · NN/20 · TB/15</th></tr>${rows.map(([id,o])=>`<tr><td>${o.day} ${o.ses==='toi'?'tối':'sáng'}${o.part&&o.part!=='1'?' · '+esc(o.part):''}</td><td>${esc(o.title||IPDIR[o.dir]||'')}${o.boss?(o.score>=75&&!o.fail?' 🏆':' ⚔'):''}</td><td><b>${o.score}</b></td><td>${o.crit.acc} · ${o.crit.comp} · ${o.crit.lang} · ${o.crit.pres}</td></tr>`).join('')}</table></div>`:'<p class="muted">Chưa có điểm nào. Bài đầu tiên: test đầu vào Ngày 1.</p>';
   const xs=Object.values(st.ip.x);
   if(!xs.length){$('#ipErr').innerHTML='<p class="muted">Chưa có lỗi nào được lưu.</p>';return}
   const by={};xs.forEach(x=>{(by[x.type]=by[x.type]||[]).push(x)});
