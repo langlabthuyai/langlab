@@ -218,6 +218,16 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 .dmg{font-weight:800;color:var(--red);font-size:15px;min-height:22px}
 .hpw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800}.hp i{background:var(--pink)}
 .tfb{min-height:64px;font-size:20px}
+/* lịch hôm nay */
+.prow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px dashed var(--line)}
+.prow:last-of-type{border-bottom:0}
+.prow .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff}
+.prow.done .ck{background:var(--leaf);border-color:var(--leaf)}
+.prow.done .pl b{text-decoration:line-through;color:var(--mute)}
+.prow.now{background:#fff8e6;border-radius:16px}
+.prow .pl{font-size:15px;line-height:1.35}.prow .pl small{display:block;color:var(--mute);font-weight:700;font-size:12px}
+.prow button{min-height:38px;padding:6px 14px}
+.pwarn{background:#ffe1e6;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;margin:6px 0}
 /* phiên dịch */
 .tag.ip{background:#EAF3DE;color:#27500A}
 .ipban{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(#E6F1FB,#EAF3DE);margin-top:8px}
@@ -302,6 +312,9 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 
 <main class="wrap">
 <section id="today">
+  <h2 style="margin-top:6px">Lịch hôm nay</h2>
+  <div class="card" id="plan"></div>
+  <h2>Bài học</h2>
   <div class="start" id="start"></div>
   <button class="tired" id="tiredBtn">Hôm nay mệt · Ôn 5 thẻ trong 2 phút, vẫn giữ chuỗi</button>
   <h2>Mèo của quán</h2>
@@ -734,8 +747,48 @@ function runReview(box,queue,onDone){
 }
 
 /* ---------- trang Hôm nay ---------- */
+/* Lịch hôm nay: cả 4 kỹ năng, khoảng 2 giờ chia nhỏ.
+   Hàn/Trung: bài mới cách ngày (hôm qua học bài mới thì hôm nay chỉ ôn thẻ), dừng bài mới khi thẻ dồn quá 150. */
+const LOADMAX=150;
+function renderPlan(){
+  const box=$('#plan');if(!box)return;
+  const td=today(),d=st.days[td]||{},y=st.days[addD(td,-1)]||{},dueAll=dueCards().length,heavy=dueAll>LOADMAX;
+  const p=IP?IP.plan[st.ip.day-1]||{}:{},ipRest=/^Nghỉ/.test(p.t||'');
+  const lang=g=>{const due=dueCards(g).length,fin=allDone(g),rv=heavy||fin||y[g+'n'];
+    const why=heavy?'thẻ đang dồn, hôm nay chỉ ôn':fin?'đã học hết bài hiện có':y[g+'n']?'hôm qua đã học bài mới':'';
+    return {k:g,t:'Giờ nghỉ · 15 phút',n:(g==='ko'?'Tiếng Hàn':'Tiếng Trung')+(rv?' · ôn thẻ':' · bài mới'),s:rv?`${due} thẻ đến hạn${why?' · '+why:''}`:`Bài ${curL(g).day}: ${curL(g).title}${due?' · ôn '+due+' thẻ trước':''}`,
+      done:!!(d[g]||d[g+'r']||(rv&&!due)),btn:rv?'Ôn':'Học',go:()=>rv?langReview(g):openSession(g)}};
+  const rows=[
+    {t:'5:30 · 30 phút',n:'Phiên dịch · Nạp',s:IP?`Ngày ${st.ip.day}: ${p.s||''}`:'với thầy ở Claude Code',done:!!d.ip_sang,btn:'Mở',go:()=>location.hash='interp'},
+    lang('ko'),lang('zh'),
+    ipRest?{t:'Tối · 40 phút',n:'IELTS · Task 2 đầy đủ, bấm giờ',s:'Tối nay nghỉ phiên dịch theo lộ trình: viết cả bài',done:!!d.w,btn:'Viết',go:()=>location.hash='writing'}
+      :{t:'Chiều tối · 20 phút',n:'IELTS · viết 1 đoạn',s:'Mở bài hoặc 1 đoạn thân bài, chấm ngay',done:!!d.w,btn:'Viết',go:()=>location.hash='writing'},
+    ipRest?{t:'21:30',n:'Phiên dịch · nghỉ tối nay',s:'Theo lộ trình khoá phiên dịch',done:true,btn:'',go:null}
+      :{t:'21:30 · 30 phút',n:'Phiên dịch · Thực chiến',s:IP?`Ngày ${st.ip.day}: ${p.t||''}`:'ghi âm, nộp bài, dán phiếu điểm',done:!!d.ip_toi,btn:'Mở',go:()=>location.hash='interp'}
+  ];
+  const nDone=rows.filter(r=>r.done).length,nowI=rows.findIndex(r=>!r.done);
+  box.innerHTML=`<p class="muted" style="margin-top:0">Khoảng 2 giờ, chia thành 5 khoảng ngắn. Xong <b>${nDone}/5</b>. Hàn và Trung học bài mới cách ngày để thẻ ôn không dồn.</p>
+    ${heavy?`<div class="pwarn">Đang có ${dueAll} thẻ đến hạn. Hôm nay chỉ ôn thẻ, chưa học bài mới Hàn/Trung.</div>`:''}
+    ${rows.map((r,i)=>`<div class="prow ${r.done?'done':''} ${i===nowI?'now':''}"><span class="ck">${r.done?'✓':''}</span><div class="pl"><small>${esc(r.t)}</small><b>${esc(r.n)}</b><small>${esc(r.s)}</small></div>${r.go&&!r.done?`<button class="${i===nowI?'pri':'ghost'}" data-pi="${i}">${r.btn}</button>`:'<span></span>'}</div>`).join('')}
+    <div class="row" style="margin-top:8px"><button class="ghost" id="busyBtn">Ngày bận · 15 phút ôn thẻ cả 4 kỹ năng</button></div>`;
+  box.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>rows[+b.dataset.pi].go());
+  $('#busyBtn').onclick=busyDay;
+}
+function langReview(g){
+  const q=shuffle(dueCards(g)).slice(0,40);
+  if(!q.length){toast('Hết thẻ đến hạn rồi!');return}
+  openOverlay([{t:'Ôn '+LN[g],r:box=>{box.innerHTML=`<span class="steptag">Ôn thẻ ${LN[g]}</span><h2>Nhớ lại, rồi lật thẻ</h2><div id="lrv"></div>`;
+    runReview($('#lrv'),q,n=>{if(mark(g+'r',5))earn(2);$('#lrv').insertAdjacentHTML('beforeend',nextBtn('Xong'))})}}]);
+}
+// Ngày bận: tối đa 10 thẻ mỗi kỹ năng, vẫn giữ chuỗi.
+function busyDay(){
+  const q=shuffle(['ko','zh','en','ip'].flatMap(g=>shuffle(dueCards(g)).slice(0,10)));
+  if(!q.length){toast('Không còn thẻ nào đến hạn. Hôm nay nghe lại một đoạn truyện là đủ!');return}
+  openOverlay([{t:'Ngày bận',r:box=>{box.innerHTML=`<span class="steptag">Ngày bận · ${q.length} thẻ của cả 4 kỹ năng</span><h2>15 phút là đủ giữ nhịp</h2><p class="muted">Ôn ít mà đều nhớ lâu hơn bỏ hẳn một ngày.</p><div id="brv"></div>`;
+    runReview($('#brv'),q,()=>{if(mark('busy',10))earn(3);$('#brv').insertAdjacentHTML('beforeend',nextBtn('Xong, đã giữ chuỗi'))})}}]);
+}
 function renderToday(){
-  const d=st.days[today()]||{};
+  const d=st.days[today()]||{};renderPlan();
   $('#start').innerHTML=['ko','zh'].map(g=>{
     const l=curL(g),due=dueCards(g).length,fin=allDone(g),dn=d[g];
     return `<div class="sc ${g} ${dn?'done':''}"><span class="tag ${g}">${LN[g][0].toUpperCase()+LN[g].slice(1)} · ${g==='ko'?'Minh':'Mini'}</span>
@@ -747,8 +800,8 @@ function renderToday(){
   $('#start').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const g=b.dataset.start;if(allDone(g)){location.hash='review';return}openSession(g)});
   $('#start').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
   // mục tiêu tuần
-  const wk=weekKey(),goals=[['ko','Tiếng Hàn',5],['zh','Tiếng Trung',5],['w','Writing',4],['ip','Phiên dịch',6],['v','Video',4]];
-  const cnt=k=>Object.entries(st.days).filter(([dd,o])=>dd>=wk&&o[k]).length;
+  const wk=weekKey(),goals=[['ko','Tiếng Hàn',5],['zh','Tiếng Trung',5],['w','Writing',6],['ip','Phiên dịch',6],['v','Video',4]];
+  const cnt=k=>Object.entries(st.days).filter(([dd,o])=>dd>=wk&&(o[k]||o[k+'r'])).length;
   $('#week').innerHTML=goals.map(([k,n,g])=>{const c=Math.min(cnt(k),g);return `<div class="wkr"><span>${n}</span><div class="bar"><i style="width:${c/g*100}%"></i></div><span>${c}/${g}</span></div>`}).join('')+'<p class="muted" style="margin:4px 0 0">Không cần học đủ 4 việc mỗi ngày. Đạt mục tiêu tuần là được; chỉ cần 1 việc mỗi ngày để giữ chuỗi.</p>';
   const k=known(),M=[10,25,50,100,200,500,1000],nx=M.find(m=>m>k)||k,pv=[...M].reverse().find(m=>m<=k)||0;
   $('#mile').innerHTML=`<h3>Đã thuộc ${k} từ</h3><div class="bar"><i style="width:${(k-pv)/Math.max(nx-pv,1)*100}%"></i></div><p class="muted" style="margin:6px 0 0">Mốc tiếp theo: ${nx} từ. Một từ được tính là thuộc khi bạn nhớ đúng ít nhất 2 lần cách nhau.</p>`;
@@ -848,7 +901,7 @@ function openSession(g){
   steps.push({t:'Nói',r:box=>speakStep(box,c,g,0)});
   steps.push({t:'Xong',r:box=>{
     const first=curIdx(g)===st[LK[g]]&&!allDone(g);
-    if(first){addCards(g,l);st[LK[g]]++}
+    if(first){addCards(g,l);st[LK[g]]++;const td=today();st.days[td]=st.days[td]||{};st.days[td][g+'n']=1}
     const got=mark(g,20);if(got)earn(10);save();
     box.innerHTML=`<div class="card flash"><div class="big2">Xong bài ${l.day} ${LN[g]}!</div><p>${first?`${c.core.length} từ mới${g==='zh'?' (cả thẻ viết chữ)':''} và ${(c.say||[]).length} câu đã vào thẻ ôn. Ngày mai chúng sẽ quay lại.`:'Bạn vừa học lại bài này.'}</p>${got?`<p><b>+10 🐟 cho ${esc(st.pet.name)}</b>. Về trang chính để cho mèo ăn nhé!</p>`:''}<p class="muted">Ngày nào bận, chỉ cần bấm "Hôm nay mệt" để giữ chuỗi.</p></div>${nextBtn('Về trang chính')}`;
     if(got)setTimeout(()=>gift('Hoàn thành bài'),400);
@@ -1836,6 +1889,7 @@ function ipSave(o){
     st.ip.x[k]={said:S(e.said,240),problem:S(e.problem,240),fix:S(e.fix,240),type:IPET.includes(e.type)?e.type:'Khác',day,date:today()};st.srs['ip|x|'+k]={b:0,due:addD(today(),1)};nx++});
   A(o.terms).forEach(t=>{if(!t.en||!t.vi)return;const k=ikey(t.en);if(!IPT[k]&&!st.ip.t[k])st.ip.t[k]={en:S(t.en,90),vi:S(t.vi,120),note:S(t.note,200)};
     ['e','v'].forEach(tp=>{if(!st.srs['ip|'+tp+'|'+k]){st.srs['ip|'+tp+'|'+k]={b:0,due:addD(today(),1)};if(tp==='e')nt++}})});
+  {const td=today();st.days[td]=st.days[td]||{};st.days[td]['ip_'+ses]=1}
   const nd=ses==='toi'?Math.min(30,day+1):day;if(nd>st.ip.day){st.ip.day=nd;st.ip.dt=Date.now()}
   return {id,isNew,score,nx,nt,boss:!!o.boss,win:score>=75&&!o.fail};
 }
