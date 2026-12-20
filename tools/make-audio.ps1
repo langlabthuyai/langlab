@@ -42,11 +42,19 @@ foreach ($l in @($lessons)) {
 # Câu mèo Mochi nói khi bấm vào mèo: giọng cao, nhí nhảnh, không hạ giọng như Minh.
 foreach ($x in @(@('ko','야옹'),@('ko','고양이'),@('ko','배고파요'),@('zh','喵'),@('zh','猫'),@('zh','我饿了'))) { Add-Item $x[0] $x[1] 'cat' }
 
-$voice = @{ ko = 'Microsoft Heami Desktop'; zh = 'Microsoft Huihui Desktop' }
-$xmlLang = @{ ko = 'ko-KR'; zh = 'zh-CN' }
-$pitch = @{ ko = '-20%'; zh = '+0%' }
-$rate = @{ ko = '+30%'; zh = '+0%' }
-$slow = @{ ko = 0.76; zh = 1 }   # hệ số phát chậm (đổi tần số mẫu trong header WAV)
+# Khoá phiên dịch (hub/interp.json): thuật ngữ và câu số liệu tiếng Anh, giọng nam (Henrik).
+$ipPath = Join-Path $hub 'interp.json'
+if (Test-Path $ipPath) {
+  $ipd = Get-Content $ipPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  foreach ($s in $ipd.sets) { foreach ($t in $s.terms) { Add-Item 'en' $t.en } }
+  foreach ($x in $ipd.numbers) { if ($x.from -eq 'en') { Add-Item 'en' $x.src } }
+}
+
+$voice = @{ ko = 'Microsoft Heami Desktop'; zh = 'Microsoft Huihui Desktop'; en = 'Microsoft David Desktop' }
+$xmlLang = @{ ko = 'ko-KR'; zh = 'zh-CN'; en = 'en-US' }
+$pitch = @{ ko = '-20%'; zh = '+0%'; en = '+0%' }
+$rate = @{ ko = '+30%'; zh = '+0%'; en = '+0%' }
+$slow = @{ ko = 0.76; zh = 1; en = 1 }   # hệ số phát chậm (đổi tần số mẫu trong header WAV)
 if ($Redo.Count) { $man['_v'] = [int]$man['_v'] + 1 }   # đổi số phiên bản để máy người dùng tải lại file mới
 foreach ($lg in $Redo) {
   foreach ($k in @($man.Keys)) { if ($k.StartsWith("$lg|")) { $man.Remove($k) } }

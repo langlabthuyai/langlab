@@ -74,8 +74,8 @@ h3{font-size:17px;margin:0 0 8px;font-weight:800}
 .br .two span{display:block;font-size:22px}
 .explain{background:var(--mint2)!important;border:0!important}
 .explain p{margin:6px 0}
-nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:999px;padding:6px;box-shadow:0 6px 24px rgba(60,80,70,.15);z-index:5}
-nav a{color:var(--mute);text-decoration:none;text-align:center;font-size:14px;font-weight:800;padding:10px 2px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:999px;padding:6px;box-shadow:0 6px 24px rgba(60,80,70,.15);z-index:5}
+nav a{color:var(--mute);text-decoration:none;text-align:center;font-size:clamp(12px,3.4vw,14px);font-weight:800;padding:10px 2px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:380px){nav a{font-size:12.5px}}
 nav a.on{color:#fff;background:var(--leaf)}
 section{display:none}section.on{display:block}
@@ -218,6 +218,22 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
 .dmg{font-weight:800;color:var(--red);font-size:15px;min-height:22px}
 .hpw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800}.hp i{background:var(--pink)}
 .tfb{min-height:64px;font-size:20px}
+/* phiên dịch */
+.tag.ip{background:#EAF3DE;color:#27500A}
+.ipban{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(#E6F1FB,#EAF3DE);margin-top:8px}
+.ipban svg{display:block;width:100%;height:auto}
+.ipbub{position:absolute;left:12px;top:10px;max-width:60%;background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 4px 14px rgba(40,80,20,.12)}
+.ipchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.chip{background:#EAF3DE;color:#27500A;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
+.chip.y{background:#FAEEDA;color:#854F0B}.chip.p{background:#EEEDFE;color:#534AB7}
+.garden{display:flex;justify-content:space-between;font-size:26px;margin:6px 2px 0}.garden span{text-align:center;font-size:11px;font-weight:800;color:#27500A;line-height:1.2}.garden b{display:block;font-size:26px}
+.garden .off{opacity:.3;filter:grayscale(1)}
+.iprec.on{background:var(--red)!important;color:#fff!important}
+.ipopt{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal;line-height:1.4}
+.ipopt.ok{background:var(--mint)!important;border-color:var(--leaf)!important}.ipopt.no{background:#ffe1e6!important}
+.iplog{width:100%;border-collapse:collapse;font-size:14px}.iplog td,.iplog th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.iplog th{color:var(--mute);font-size:12px}
+.ipsrc{font-size:19px;line-height:1.5;font-weight:700;background:#E6F1FB;border-radius:16px;padding:12px 14px;margin:8px 0}
+.ipsrc.hid{color:transparent;text-shadow:0 0 12px rgba(4,44,83,.35);user-select:none}
 /* chữ Hán */
 .hzrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .hz{width:150px;height:150px;border:2px solid var(--line);border-radius:18px;touch-action:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 50H100M50 0V100M0 0L100 100M100 0L0 100' stroke='%23efe5d6' stroke-width='.8' stroke-dasharray='3 3' fill='none'/%3E%3C/svg%3E") center/100% 100%}
@@ -344,6 +360,24 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
   <div id="bank"></div>
 </section>
 
+<section id="interp">
+  <div class="ipban" id="ipBan"></div>
+  <div id="ipHead"></div>
+  <h2>Hôm nay theo lộ trình</h2>
+  <div class="card" id="ipToday"></div>
+  <h2>Luyện mỗi ngày</h2>
+  <p class="muted">Phần lặp lại để nhớ lâu: thuật ngữ hai chiều, số liệu, tình huống nghề và lỗi cũ của chính bạn. Bài giảng, role-play và chấm điểm vẫn do thầy ở Claude Code làm.</p>
+  <div class="games" id="ipPlay"></div>
+  <h2>Nộp bài dịch nói cho thầy</h2>
+  <div class="card" id="ipSub"></div>
+  <h2>Dán phiếu điểm của thầy</h2>
+  <div class="card" id="ipScore"></div>
+  <h2>Bảng điểm</h2>
+  <div id="ipLog"></div>
+  <h2>Nhật ký lỗi lặp lại</h2>
+  <div id="ipErr"></div>
+</section>
+
 <section id="studio">
   <h2>Studio video</h2>
   <p class="muted">Video series Hàn và Trung cho kênh, gợi ý 4–5 video mỗi tuần, quay dồn cuối tuần. Cách làm: 1) Bấm Phát toàn màn hình và quay màn hình điện thoại. 2) Mở CapCut, thu giọng theo lời đọc bên dưới. 3) Xuất file, tải riêng lên TikTok và lên Facebook (không chia sẻ từ TikTok sang).</p>
@@ -386,6 +420,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800}
   <a href="#today" data-v="today">Hôm nay</a>
   <a href="#review" data-v="review">Ôn tập</a>
   <a href="#writing" data-v="writing">Writing</a>
+  <a href="#interp" data-v="interp">Phiên dịch</a>
   <a href="#studio" data-v="studio">Studio</a>
 </nav>
 
@@ -424,7 +459,7 @@ const FACTS=[
  '민이에요 đọc là [미니에요]: nối âm làm "Tôi là Min" nghe y như "Tôi là Mini".'
 ];
 
-const DEF={start:today(),streak:0,best:0,last:'',frz:0,fw:'',xp:0,days:{},srs:{},pk:0,pz:0,pw:0,posted:{},showR:null,en:{p:{},x:{},imp:{}},pet:{name:"Mochi",earn:0,fed:0,e:{},f:{},wear:"",ts:0,gd:{d:"",n:0},de:{d:"",n:0}}};
+const DEF={start:today(),streak:0,best:0,last:'',frz:0,fw:'',xp:0,days:{},srs:{},pk:0,pz:0,pw:0,posted:{},showR:null,en:{p:{},x:{},imp:{}},ip:{day:1,dt:0,seed:0,log:{},x:{},t:{},eth:{}},pet:{name:"Mochi",earn:0,fed:0,e:{},f:{},wear:"",ts:0,gd:{d:"",n:0},de:{d:"",n:0}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let dlCap=null,st=clone(DEF),L=[],db=null,ref=null,uid=null,tts=null,sample=null,dict=null,ready=false;
 try{const ls=localStorage.getItem('langlab');if(ls)st=Object.assign(st,JSON.parse(ls))}catch(e){}
@@ -432,7 +467,9 @@ function clean(){for(const k in st.srs)if(!k.includes('|'))delete st.srs[k];['pk
   st.pet=Object.assign(clone(DEF.pet),st.pet||{});
   ['gd','de'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k].n!=='number')st.pet[k]={d:'',n:0}});
   ['earn','fed'].forEach(k=>{if(typeof st.pet[k]!=='number')st.pet[k]=0});['e','f'].forEach(k=>{if(!st.pet[k]||typeof st.pet[k]!=='object')st.pet[k]={}});
-  st.en=Object.assign({p:{},x:{},imp:{}},st.en||{});['p','x','imp'].forEach(k=>{if(!st.en[k]||typeof st.en[k]!=='object')st.en[k]={}})}
+  st.en=Object.assign({p:{},x:{},imp:{}},st.en||{});['p','x','imp'].forEach(k=>{if(!st.en[k]||typeof st.en[k]!=='object')st.en[k]={}});
+  st.ip=Object.assign(clone(DEF.ip),st.ip||{});['log','x','t','eth'].forEach(k=>{if(!st.ip[k]||typeof st.ip[k]!=='object')st.ip[k]={}});
+  st.ip.day=Math.max(1,Math.min(30,+st.ip.day||1))}
 clean();
 
 /* ---------- lưu & đồng bộ ---------- */
@@ -457,6 +494,10 @@ function merge(a,b){
   ["gd","de"].forEach(k=>{const x=pa[k]||{d:"",n:0},y=pb[k]||{d:"",n:0};r.pet[k]=x.d===y.d?{d:x.d,n:Math.max(x.n||0,y.n||0)}:(x.d>y.d?x:y)});
   const ea=a.en||{},eb=b.en||{};r.en={p:{...(eb.p||{}),...(ea.p||{})},x:{...(eb.x||{}),...(ea.x||{})},imp:{...(eb.imp||{}),...(ea.imp||{})}};
   for(const k in r.en.p){const x=(ea.p||{})[k],y=(eb.p||{})[k];if(x&&y){const u={...(y.usedIn||{}),...(x.usedIn||{})};r.en.p[k]={...x,usedIn:u,used:Math.max(x.used||0,y.used||0,Object.keys(u).length)}}}
+  const ia=a.ip||{},ib=b.ip||{};r.ip={...clone(DEF.ip),...ia,seed:Math.max(ia.seed||0,ib.seed||0)};
+  if((ib.dt||0)>(ia.dt||0)){r.ip.day=ib.day;r.ip.dt=ib.dt}
+  ['log','x','t','eth'].forEach(k=>r.ip[k]={...(ib[k]||{}),...(ia[k]||{})});
+  for(const k in r.ip.log){const x=(ia.log||{})[k],y=(ib.log||{})[k];if(x&&y&&(y.at||0)>(x.at||0))r.ip.log[k]=y}
   if(a.showR===null&&b.showR!==undefined)r.showR=b.showR;
   return r;
 }
@@ -503,7 +544,7 @@ const allDone=g=>(st[LK[g]]||0)>=L.length;
 const learned=g=>L.slice(0,Math.min(st[LK[g]]||0,L.length));
 
 /* ---------- âm thanh ---------- */
-const VC={ko:{g:'m',who:'Minh',lang:'tiếng Hàn',test:'안녕하세요. 저는 민이에요.'},zh:{g:'f',who:'Mini',lang:'tiếng Trung',test:'大家好，我叫Mini。'}};
+const VC={ko:{g:'m',who:'Minh',lang:'tiếng Hàn',test:'안녕하세요. 저는 민이에요.'},zh:{g:'f',who:'Mini',lang:'tiếng Trung',test:'大家好，我叫Mini。'},en:{g:'m',who:'Henrik',lang:'tiếng Anh',test:'Welcome to Nordvik.'}};
 const FEM=/xiaoxiao|xiaoyi|xiaohan|xiaomo|xiaoxuan|xiaorui|xiaochen|xiaoyan|huihui|yaoyao|tingting|meijia|lili|sunhi|heami|yuna|jimin|seoyeon|sora|female|女|google 普通话|google 한국의/i;
 const MAL=/yunxi|yunjian|yunyang|yunxia|yunye|yunfeng|yunhao|kangkang|injoon|hyunsu|bongjin|gookmin|minsu|\bmale|男/i;
 const CV=['buttery','airy','glassy','rounded'];
@@ -595,6 +636,10 @@ if(hasSS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 const IV=[0,1,3,7,14,30,60,120];
 function cardInfo(id){
   const [g,t,key]=id.split('|');
+  if(g==='ip'){
+    if(t==='x'){const o=st.ip.x[key];return o?{id,g,t,key,w:o.fix,quote:o.said,why:o.problem,type:o.type}:null}
+    const o=ipTerm(key);return o?{id,g,t,key,w:t==='e'?o.en:o.vi,en:o.en,vi:o.vi,note:o.note}:null;
+  }
   if(g==='en'){
     if(t==='p'){const o=st.en.p[key];return o?{id,g,t,key,w:o.phrase,vi:o.vi,orig:o.orig,ex:o.ex,why:o.why}:null}
     const o=st.en.x[key];return o?{id,g,t,key,w:o.fix,quote:o.quote,why:o.why,type:o.type}:null;
@@ -625,6 +670,10 @@ function rate(id,q,queue){
   save();
 }
 function cardFront(c){
+  if(c.g==='ip'){
+    if(c.t==='x')return `<span class="tag ip">Phiên dịch · sửa lỗi${c.type?' · '+esc(c.type):''}</span><p class="muted">Lần trước bạn dịch thế này. Dịch lại cho đúng:</p><div class="big2" style="font-size:20px">${esc(c.quote)}</div><textarea data-en placeholder="Nói to bản dịch đúng (hoặc gõ vào đây), rồi lật thẻ"></textarea>`;
+    return `<span class="tag ip">Phiên dịch · ${c.t==='e'?'Anh → Việt':'Việt → Anh'}</span><p class="muted">Nói to bản dịch thật nhanh, rồi lật thẻ.</p><div class="big2">${esc(c.t==='e'?c.en:c.vi)}</div>`;
+  }
   if(c.g==='en'){
     if(c.t==='p')return `<span class="tag en">Writing · cụm band 8.5+</span>${c.orig?`<p class="muted">Viết lại cho hay hơn, dùng một cụm có nghĩa “${esc(c.vi)}”:</p><div class="big2" style="font-size:20px">${esc(c.orig)}</div>`:`<p class="muted">Cụm band 8.5+ nào có nghĩa:</p><div class="big2" style="font-size:22px">${esc(c.vi)}</div><p class="muted">Nhớ ra cụm đó rồi đặt một câu IELTS của bạn có dùng nó.</p>`}<textarea data-en placeholder="Gõ câu của bạn (hoặc nói to), rồi lật thẻ"></textarea>`;
     return `<span class="tag en">Writing · sửa lỗi${c.type?' · '+esc(c.type):''}</span><p class="muted">Câu này của bạn có lỗi. Sửa lại:</p><div class="big2" style="font-size:20px">${esc(c.quote)}</div><textarea data-en placeholder="Gõ câu đã sửa (hoặc nghĩ trong đầu), rồi lật thẻ"></textarea>`;
@@ -638,6 +687,10 @@ function cardFront(c){
 }
 const normEn=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 function cardBack(c,typed){
+  if(c.g==='ip'){
+    if(c.t==='x')return `<span class="tag ip">Nên dịch</span><div style="text-align:left;margin-top:8px"><s style="color:var(--mute)">${esc(c.quote)}</s><div class="big2" style="font-size:20px;color:#2f8f6b">${esc(c.w)}</div>${c.why?`<p class="muted">${esc(c.why)}</p>`:''}</div>${typed&&typed.trim()?`<p class="muted">Bạn dịch: ${esc(typed)}</p>`:''}`;
+    return `<span class="tag ip">${c.t==='e'?'Tiếng Việt':'Tiếng Anh'}</span><div class="big2">${esc(c.t==='e'?c.vi:c.en)}</div><p class="muted">${esc(c.t==='e'?c.en:c.vi)}</p>${c.note?`<p class="muted">${esc(c.note)}</p>`:''}`;
+  }
   if(c.g==='en'){
     const you=typed&&typed.trim()?`<p class="muted" style="margin:8px 0 0">Bạn viết: ${esc(typed)}${c.t==='p'&&normEn(typed).includes(normEn(c.w))?' <b style="color:var(--leaf)">✓ có dùng cụm này</b>':''}</p>`:'';
     if(c.t==='p')return `<span class="tag en">Cụm band 8.5+</span><div class="big2">${esc(c.w)}</div>${c.ex?`<div class="ex s" style="text-align:left">${esc(c.ex)}</div>`:''}${c.why?`<p class="muted">${esc(c.why)}</p>`:''}${you}`;
@@ -656,6 +709,8 @@ function cardMount(box,c,flip){
     const m=box._hzm;if(m!=null){const q=m===0?2:m<3?1:0,b=box.querySelector(`[data-q="${q}"]`);if(b){box.querySelectorAll('[data-q]').forEach(x=>x.className='ghost');b.className='pri'}}}
 }
 const typedVal=box=>{const t=box.querySelector('[data-en]');return t?t.value:''};
+function sayC(c){if(c.g==='en')return;if(c.g==='ip'){if(c.t!=='x')say(c.en,'en');return}say(c.w,c.g)}
+const noAud=c=>c.g==='en'||(c.g==='ip'&&c.t!=='e');
 function runReview(box,queue,onDone){
   let i=0,flip=false,typed='';const total=queue.length;
   const draw=()=>{
@@ -663,11 +718,11 @@ function runReview(box,queue,onDone){
     if(box.dataset.bar)$(box.dataset.bar).style.width=(total?Math.min(i,total)/Math.max(queue.length,1)*100:100)+'%';
     if(!id){box.innerHTML='<div class="card flash"><div class="big2">Xong phần ôn!</div><p class="muted">Thẻ sẽ quay lại đúng lúc bạn sắp quên.</p></div>';onDone&&onDone(total);return}
     const c=cardInfo(id);if(!c){i++;draw();return}
-    box.innerHTML=`<div class="card flash">${flip?cardBack(c,typed):cardFront(c)}</div><div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi</button>':`${c.g==='en'?'':'<button class="ghost" data-a="1">Nghe</button>'}<button class="pri" data-f="1">Lật thẻ</button>`}</div><p class="muted" style="text-align:center">${i+1}/${queue.length}</p>`;
+    box.innerHTML=`<div class="card flash">${flip?cardBack(c,typed):cardFront(c)}</div><div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi</button>':`${noAud(c)?'':'<button class="ghost" data-a="1">Nghe</button>'}<button class="pri" data-f="1">Lật thẻ</button>`}</div><p class="muted" style="text-align:center">${i+1}/${queue.length}</p>`;
     cardMount(box,c,flip);
     if(!flip&&c.t==='l')say(c.w,c.g);
-    box.querySelector('[data-a]')&&(box.querySelector('[data-a]').onclick=()=>say(c.w,c.g));
-    box.querySelector('[data-f]')&&(box.querySelector('[data-f]').onclick=()=>{typed=typedVal(box);flip=true;draw();if(c.t!=='l'&&c.g!=='en')say(c.w,c.g)});
+    box.querySelector('[data-a]')&&(box.querySelector('[data-a]').onclick=()=>sayC(c));
+    box.querySelector('[data-f]')&&(box.querySelector('[data-f]').onclick=()=>{typed=typedVal(box);flip=true;draw();if(c.t!=='l')sayC(c)});
     box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{rate(id,+b.dataset.q,queue);i++;flip=false;typed='';draw()});
   };
   draw();
@@ -683,11 +738,11 @@ function renderToday(){
       <div class="meta">${due?`<b>${due} thẻ</b> cần ôn · `:''}${fin?'bài mới sắp có, hôm nay ôn tập':'khoảng 15 phút · '+l[g].core.length+' từ mới · 1 mẫu câu'}</div>
       ${dn?'<div class="meta" style="color:var(--leaf);font-weight:800">Hôm nay đã học ✓</div>':''}
       <button class="${dn?'ghost':'pri'}" data-start="${g}">${fin?'Ôn tập':dn?'Học tiếp bài sau':'Bắt đầu'}</button></div>`;
-  }).join('')+`<div class="sc"><span class="tag" style="background:var(--butter);color:#7a5b00">Writing</span><h3>${esc(curL('w').ielts.skill)}</h3><div class="meta">tự học buổi tối · khoảng 25 phút</div>${d.w?'<div class="meta" style="color:var(--leaf);font-weight:800">Hôm nay đã làm ✓</div>':''}<button class="ghost" data-go="writing">Mở Writing</button></div>`;
+  }).join('')+`<div class="sc"><span class="tag" style="background:var(--butter);color:#7a5b00">Writing</span><h3>${esc(curL('w').ielts.skill)}</h3><div class="meta">tự học buổi tối · khoảng 25 phút</div>${d.w?'<div class="meta" style="color:var(--leaf);font-weight:800">Hôm nay đã làm ✓</div>':''}<button class="ghost" data-go="writing">Mở Writing</button></div>`+ipTodayCard(d);
   $('#start').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const g=b.dataset.start;if(allDone(g)){location.hash='review';return}openSession(g)});
   $('#start').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
   // mục tiêu tuần
-  const wk=weekKey(),goals=[['ko','Tiếng Hàn',5],['zh','Tiếng Trung',5],['w','Writing',4],['v','Video',4]];
+  const wk=weekKey(),goals=[['ko','Tiếng Hàn',5],['zh','Tiếng Trung',5],['w','Writing',4],['ip','Phiên dịch',6],['v','Video',4]];
   const cnt=k=>Object.entries(st.days).filter(([dd,o])=>dd>=wk&&o[k]).length;
   $('#week').innerHTML=goals.map(([k,n,g])=>{const c=Math.min(cnt(k),g);return `<div class="wkr"><span>${n}</span><div class="bar"><i style="width:${c/g*100}%"></i></div><span>${c}/${g}</span></div>`}).join('')+'<p class="muted" style="margin:4px 0 0">Không cần học đủ 4 việc mỗi ngày. Đạt mục tiêu tuần là được; chỉ cần 1 việc mỗi ngày để giữ chuỗi.</p>';
   const k=known(),M=[10,25,50,100,200,500,1000],nx=M.find(m=>m>k)||k,pv=[...M].reverse().find(m=>m<=k)||0;
@@ -717,7 +772,7 @@ $('#tiredBtn').onclick=()=>{
 /* ---------- khung buổi học từng bước ---------- */
 let OV=null;
 function openOverlay(steps){OV={steps,i:0};$('#sess').classList.add('on');document.body.style.overflow='hidden';drawStep()}
-function closeOverlay(){stopAudio();document.querySelectorAll('#sbody .hzrow').forEach(hzStop);$('#sbody').innerHTML='';$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday();if($('#review').classList.contains('on'))renderGames()}
+function closeOverlay(){stopAudio();document.querySelectorAll('#sbody .hzrow').forEach(hzStop);$('#sbody').innerHTML='';$('#sess').classList.remove('on');document.body.style.overflow='';OV=null;renderToday();if($('#review').classList.contains('on'))renderGames();if($('#interp').classList.contains('on'))renderInterp()}
 $('#sx').onclick=()=>closeOverlay();
 function drawStep(){
   const s=OV.steps[OV.i];
@@ -996,7 +1051,7 @@ function speakStep(box,c,g,k){
 function renderReview(){
   const q=shuffle(dueCards());
   const by=g=>q.filter(id=>id.startsWith(g+'|')).length;
-  $('#revInfo').textContent=q.length?`${q.length} thẻ đến hạn · Hàn ${by('ko')} · Trung ${by('zh')}${by('en')?' · Writing '+by('en'):''}. Thẻ gồm: nhìn-hiểu, nghe-hiểu, nói từ, nói câu, viết chữ Hán, cụm và lỗi Writing.`:'Không còn thẻ nào đến hạn. Thẻ mới vào sau mỗi bài học.';
+  $('#revInfo').textContent=q.length?`${q.length} thẻ đến hạn · Hàn ${by('ko')} · Trung ${by('zh')}${by('en')?' · Writing '+by('en'):''}${by('ip')?' · Phiên dịch '+by('ip'):''}. Thẻ gồm: nhìn-hiểu, nghe-hiểu, nói từ, nói câu, viết chữ Hán, cụm và lỗi Writing, thuật ngữ và lỗi phiên dịch.`:'Không còn thẻ nào đến hạn. Thẻ mới vào sau mỗi bài học.';
   const box=$('#revBox');box.dataset.bar='#revBar';
   if(q.length)runReview(box,q.slice(0,30),()=>{});else{box.innerHTML='';$('#revBar').style.width='100%'}
   renderGames();
@@ -1191,11 +1246,11 @@ function bossGame(box){
     box.innerHTML=`<div class="hpw"><span>👾 Quái Quên</span><div class="bar hp"><i style="width:${hp/max*100}%"></i></div><span>${hp}/${max}</span></div>
       <div class="bossw">${bossSVG(hp/max,hit)}<div class="dmg">${last}</div></div>
       <div class="card flash" style="min-height:190px">${flip?cardBack(c,typed):cardFront(c)}</div>
-      <div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi ⚔</button>':`${c.g==='en'?'':'<button class="ghost" data-a="1">Nghe</button>'}<button class="pri" data-f="1">Lật thẻ</button>`}</div>`;
+      <div class="row" style="justify-content:center">${flip?'<button class="ghost" data-q="0">Quên</button><button class="ghost" data-q="1">Khó</button><button class="pri" data-q="2">Nhớ rồi ⚔</button>':`${noAud(c)?'':'<button class="ghost" data-a="1">Nghe</button>'}<button class="pri" data-f="1">Lật thẻ</button>`}</div>`;
     last='';cardMount(box,c,flip);
     if(!flip&&c.t==='l')say(c.w,c.g);
-    const a=box.querySelector('[data-a]');if(a)a.onclick=()=>say(c.w,c.g);
-    const f=box.querySelector('[data-f]');if(f)f.onclick=()=>{typed=typedVal(box);flip=true;draw();if(c.t!=='l'&&c.g!=='en')say(c.w,c.g)};
+    const a=box.querySelector('[data-a]');if(a)a.onclick=()=>sayC(c);
+    const f=box.querySelector('[data-f]');if(f)f.onclick=()=>{typed=typedVal(box);flip=true;draw();if(c.t!=='l')sayC(c)};
     box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
       const v=+b.dataset.q;
       if(!practice)rate(id,v,q);else if(v===0)q.push(id);
@@ -1635,8 +1690,244 @@ $('#playV').onclick=()=>play(true);$('#prevV').onclick=()=>play(false);
 $('#copyCap').onclick=async()=>{try{await navigator.clipboard.writeText($('#cap').textContent);toast('Đã copy caption')}catch(e){toast('Không copy được')}};
 $('#posted').onclick=()=>{const v=vids()[vi];if(!v||st.posted[v.id])return;st.posted[v.id]=today();if(mark('v',10)){earn(5);gift('Đăng video')}save();renderStudio();renderToday()};
 
+/* ---------- Phiên dịch Anh–Việt: khoá 30 ngày, thầy ở Claude Code, phần luyện lặp lại ở đây ---------- */
+let IP=null;const IPT={};
+const ikey=s=>String(s||'').replace(/\|/g,'/').replace(/\s+/g,' ').trim().slice(0,90);
+const IPLV=[[0,'Thực tập sinh','🌱'],[800,'Phiên dịch xưởng','🌿'],[1800,'Phiên dịch dự án','🌳'],[3000,'Phiên dịch đàm phán','🌸'],[4200,'Phiên dịch cấp cao','🌲']];
+const IPCH=d=>d<=7?'Chương 1 · Thử việc':d<=14?'Chương 2 · Nhà máy':d<=21?'Chương 3 · Tiền':'Chương 4 · Ký kết';
+const IPET=['Sai nghĩa','Sai số liệu','Bỏ từ chỉ mức độ','Sót ý','Thuật ngữ','Văn phong, collocation','Ngữ pháp','Dịch từng chữ','Trình bày','Đạo đức, xử lý tình huống','Khác'];
+const IPDIR={ev:'Anh → Việt',ve:'Việt → Anh',rp:'Role-play hai chiều'};
+const ipXP=()=>Object.values(st.ip.log).reduce((a,o)=>a+(+o.score||0),0);
+const ipLv=x=>{let i=0;IPLV.forEach(([n],k)=>{if(x>=n)i=k});return i};
+const ipTerm=k=>IPT[k]||st.ip.t[k]||null;
+const ipSes=()=>new Date().getHours()<14?'sang':'toi';
+function loadIP(){return fetch('interp.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{IP=d;d.sets.forEach(s=>s.terms.forEach(t=>{IPT[ikey(t.en)]={...t,day:s.day,set:s.name}}));ipSeed();renderInterp();if(L.length){renderToday();if($('#review').classList.contains('on'))renderReview()}}).catch(()=>{const b=$('#ipBan');if(b)b.innerHTML=foxSVG()+'<div class="ipbub">Chưa tải được khoá phiên dịch. Kiểm tra mạng rồi tải lại trang.</div>'})}
+// Lần đầu: nạp điểm baseline ngày 1 và các lỗi đã chữa thành thẻ ôn.
+function ipSeed(){
+  if(!IP||st.ip.seed)return;
+  st.ip.log['1-sang-A']={day:1,ses:'sang',part:'A',title:'Baseline sight translation (làm dạng dịch viết)',dir:'ev',score:80,crit:{acc:32,comp:24,lang:12,pres:12},date:'2026-12-04',at:1};
+  st.ip.log['1-sang-B']={day:1,ses:'sang',part:'B',title:'Baseline sight translation (làm dạng dịch viết)',dir:'ve',score:76,crit:{acc:30,comp:22,lang:12,pres:12},date:'2026-12-04',at:1};
+  (IP.baseErrors||[]).forEach((e,i)=>{const k='b'+i;if(!st.ip.x[k]){st.ip.x[k]={...e,day:1,date:'2026-12-04'};if(!st.srs['ip|x|'+k])st.srs['ip|x|'+k]={b:0,due:today()}}});
+  st.ip.seed=1;save();
+}
+const ipNew=()=>{if(!IP)return [];const out=[];IP.sets.filter(s=>s.day<=st.ip.day).forEach(s=>s.terms.forEach(t=>{const k=ikey(t.en);if(!st.srs['ip|e|'+k])out.push(k)}));return out};
+function ipAdd(n){const ks=ipNew().slice(0,n);ks.forEach(k=>['e','v'].forEach(t=>{if(!st.srs['ip|'+t+'|'+k])st.srs['ip|'+t+'|'+k]={b:0,due:today()}}));save();return ks.length}
+function ipTodayCard(d){
+  if(!IP)return '';const p=IP.plan[st.ip.day-1]||{};
+  return `<div class="sc"><span class="tag ip">Phiên dịch · Ngày ${st.ip.day}</span><h3>${esc(p.s||'')}</h3><div class="meta">Tối: ${esc(p.t||'')}</div>${d.ip?'<div class="meta" style="color:var(--leaf);font-weight:800">Hôm nay đã nộp điểm ✓</div>':''}<button class="ghost" data-go="interp">Mở Phiên dịch</button></div>`;
+}
+function foxSVG(){
+  return `<svg viewBox="0 0 340 150" role="img" aria-label="Cáo Láo Nháo trên đồng cỏ">
+  <circle cx="300" cy="30" r="18" fill="#FAC775"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="236" cy="30" rx="22" ry="9"/><ellipse cx="252" cy="24" rx="14" ry="9"/></g>
+  <path d="M0 112q70-34 150-6t190-14v58H0z" fill="#C0DD97"/><path d="M0 128q90-22 180-2t160-8v32H0z" fill="#97C459"/>
+  <g><circle cx="40" cy="128" r="5" fill="#F4C0D1"/><circle cx="40" cy="128" r="2" fill="#FAC775"/><circle cx="96" cy="136" r="5" fill="#CECBF6"/><circle cx="96" cy="136" r="2" fill="#FAC775"/><circle cx="160" cy="132" r="5" fill="#F5C4B3"/><circle cx="160" cy="132" r="2" fill="#FAC775"/></g>
+  <path d="M206 96q4-8 9 0q5-8 9 0" stroke="#534AB7" stroke-width="2" fill="#EEEDFE"/>
+  <g transform="translate(262 72)">
+    <path d="M30 52q40 6 34-26q-10 18-30 14z" fill="#F0883A"/><path d="M58 30q8-4 6-12q-6 6-10 8z" fill="#fff"/>
+    <ellipse cx="22" cy="52" rx="22" ry="17" fill="#F0883A"/><ellipse cx="22" cy="58" rx="11" ry="9" fill="#FFF4EA"/>
+    <path d="M2 8l8 20 10-12zM42 8l-8 20-10-12z" fill="#F0883A"/><path d="M6 13l5 11 5-6zM38 13l-5 11-5-6z" fill="#4A1B0C" opacity=".55"/>
+    <circle cx="22" cy="28" r="20" fill="#F0883A"/><path d="M8 34q14 16 28 0q-4 12-14 12t-14-12z" fill="#FFF4EA"/>
+    <circle cx="15" cy="26" r="2.6" fill="#33403b"/><circle cx="29" cy="26" r="2.6" fill="#33403b"/><circle cx="22" cy="35" r="2.4" fill="#33403b"/>
+    <ellipse cx="10" cy="33" rx="4" ry="2.4" fill="#F4A3B8"/><ellipse cx="34" cy="33" rx="4" ry="2.4" fill="#F4A3B8"/>
+  </g></svg>`;
+}
+function renderInterp(){
+  if(!$('#ipBan'))return;
+  if(!IP){$('#ipBan').innerHTML=foxSVG()+'<div class="ipbub">Đang tải khoá phiên dịch…</div>';return}
+  const day=st.ip.day,xp=ipXP(),lv=ipLv(xp),nx=IPLV[lv+1],p=IP.plan[day-1]||{};
+  const msgs=[`Chào bạn! Hôm nay là Ngày ${day}. Cáo tha thuật ngữ tới rồi đây.`,`Ngày ${day} rồi! Nhớ giữ chữ "hơn" và "khoảng" nhé.`,`Cáo nghe nói hôm nay có số liệu khó. Bắt số thử không?`];
+  $('#ipBan').innerHTML=foxSVG()+`<div class="ipbub">${msgs[day%msgs.length]}</div>`;
+  $('#ipHead').innerHTML=`<div class="ipchips"><span class="chip">${IPCH(day)}</span><span class="chip y">Ngày ${day}/30</span><span class="chip p">${IPLV[lv][2]} ${IPLV[lv][1]}</span><span class="chip">${xp} XP</span></div>
+    <div class="bar"><i style="width:${nx?Math.min(100,(xp-IPLV[lv][0])/(nx[0]-IPLV[lv][0])*100):100}%;background:#97C459"></i></div>
+    <div class="garden">${IPLV.map(([n,name,e],i)=>`<span class="${i>lv?'off':''}"><b>${e}</b>${n}</span>`).join('')}</div>
+    <p class="muted" style="margin:4px 0 0">${nx?`Còn ${nx[0]-xp} XP để lên ${esc(nx[1])}. XP là tổng điểm các bài thầy chấm.`:'Bạn đã lên cấp cao nhất!'}</p>`;
+  $('#ipToday').innerHTML=`<div class="row" style="margin-top:0;align-items:center"><label for="ipDay"><b>Bạn đang học ngày</b></label><select id="ipDay">${IP.plan.map(x=>`<option value="${x.d}" ${x.d===day?'selected':''}>Ngày ${x.d}</option>`).join('')}</select></div>
+    <p><b>Sáng 5:30 · Nạp:</b> ${esc(p.s)}</p><p><b>Tối 21:30 · Thực chiến:</b> ${esc(p.t)}</p>
+    <p class="muted">Mở Claude Code trong thư mục <b>interpreting-coach</b>, gõ câu dưới đây để thầy giao bài:</p>
+    <div class="row"><button class="ghost" data-cmd="sáng">Copy "Ngày ${day} – sáng"</button><button class="ghost" data-cmd="tối">Copy "Ngày ${day} – tối"</button></div>`;
+  $('#ipDay').onchange=e=>{st.ip.day=+e.target.value;st.ip.dt=Date.now();save();renderInterp();renderToday()};
+  $('#ipToday').querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>copyT(`Ngày ${day} – ${b.dataset.cmd}`));
+  const due=dueCards('ip').length,nw=ipNew().length;
+  $('#ipPlay').innerHTML=[['rv','🗂️','Ôn thuật ngữ và lỗi',due?`${due} thẻ đến hạn`:'Chưa có thẻ đến hạn'],['add','🌱','Thêm 10 thuật ngữ mới',nw?`còn ${nw} từ của các ngày đã học`:'Đã thêm hết từ của các ngày đã học'],['num','🔢','Bắt số liệu','Nghe hoặc đọc lướt, rồi dịch số cho chuẩn'],['eth','🧭','Tình huống nghề','Chọn cách xử lý đúng đạo đức nghề']]
+    .map(([k,e,n,d])=>`<button class="gm" data-ip="${k}"><span class="ge">${e}</span><b>${n}</b><small>${d}</small></button>`).join('');
+  $('#ipPlay').querySelectorAll('[data-ip]').forEach(b=>b.onclick=()=>{const k=b.dataset.ip;
+    if(k==='add'){const n=ipAdd(10);toast(n?`Đã thêm ${n} thuật ngữ, ôn được ngay hôm nay`:'Không còn từ mới. Chuyển sang ngày học tiếp theo để mở thêm.');renderInterp();return}
+    if(k==='rv'){const q=shuffle(dueCards('ip')).slice(0,30);if(!q.length){toast('Chưa có thẻ đến hạn. Bấm "Thêm 10 thuật ngữ mới" nhé.');return}
+      openOverlay([{t:'Ôn phiên dịch',r:box=>{box.innerHTML='<span class="steptag">Phiên dịch · thuật ngữ và lỗi cũ</span><h2>Nói to bản dịch, rồi lật thẻ</h2><div id="iprv"></div>';runReview($('#iprv'),q,()=>{$('#iprv').insertAdjacentHTML('beforeend',nextBtn('Xong'))})}}]);return}
+    if(k==='num')openOverlay([{t:'Bắt số liệu',r:box=>numGame(box)}]);
+    if(k==='eth')openOverlay([{t:'Tình huống nghề',r:box=>ethGame(box)}]);
+  });
+  renderIpSub();renderIpScore();renderIpLog();
+}
+async function copyT(t){try{await navigator.clipboard.writeText(t);toast('Đã copy: '+t.slice(0,40)+(t.length>40?'…':''))}catch(e){toast('Không copy được, hãy chọn và copy tay')}}
+
+/* Ghi âm + máy ghi lại lời nói, để gõ lại ĐÚNG như đã nói rồi gửi thầy */
+const DK='langlab-ipdraft';
+function ipDraft(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
+function ipDraftSave(o){try{localStorage.setItem(DK,JSON.stringify({...ipDraft(),...o}))}catch(e){}}
+let IPR=null;
+function renderIpSub(){
+  const d=ipDraft(),dir=d.dir||'ev',ses=d.ses||ipSes();
+  $('#ipSub').innerHTML=`<p class="muted" style="margin-top:0">Nghe đoạn gốc một lần, vừa nghe vừa ghi chú. Rồi bấm ghi âm và <b>dịch nói</b>: máy vừa thu âm vừa ghi ra chữ. Sửa phần chữ cho <b>đúng như bạn đã nói</b>, giữ cả chỗ ấp úng và tự sửa, rồi copy gửi thầy.</p>
+    <div class="row"><select id="ipDir">${Object.entries(IPDIR).map(([k,v])=>`<option value="${k}" ${k===dir?'selected':''}>${v}</option>`).join('')}</select>
+    <select id="ipSes"><option value="sang" ${ses==='sang'?'selected':''}>Buổi sáng</option><option value="toi" ${ses==='toi'?'selected':''}>Buổi tối</option></select></div>
+    <textarea id="ipSrc" placeholder="Bản gốc: dán transcript hoặc link clip (nếu có)">${esc(d.src||'')}</textarea>
+    <div class="row" style="align-items:center"><button class="pri iprec${IPR?' on':''}" id="ipRec">${IPR?'■ Dừng':'🎙 Ghi âm và dịch nói'}</button><b id="ipTime"></b></div>
+    <audio id="ipAud" controls style="display:none;width:100%;margin-top:6px"></audio>
+    <textarea id="ipTr" style="min-height:140px" placeholder="Bản dịch nói của bạn (máy ghi lại, bạn sửa cho đúng như đã nói)">${esc(d.tr||'')}</textarea>
+    <label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:700"><input type="checkbox" id="ipOk"> Mình đã dịch NÓI và thu âm (không gõ trước)</label>
+    <div class="row"><button class="pri" id="ipCopy" disabled>Sao chép bài nộp</button><button class="ghost" id="ipClr">Xoá bài nháp</button></div>
+    <p class="muted" id="ipNote">${window.SpeechRecognition||window.webkitSpeechRecognition?'':'Trình duyệt này chưa ghi ra chữ được. Bạn vẫn thu âm được, rồi tự gõ lại.'}</p>`;
+  const upd=()=>{$('#ipCopy').disabled=!($('#ipOk').checked&&$('#ipTr').value.trim())};
+  ['ipSrc','ipTr'].forEach(id=>$('#'+id).oninput=()=>{ipDraftSave({src:$('#ipSrc').value,tr:$('#ipTr').value});upd()});
+  $('#ipDir').onchange=e=>ipDraftSave({dir:e.target.value});$('#ipSes').onchange=e=>ipDraftSave({ses:e.target.value});
+  $('#ipOk').onchange=upd;
+  $('#ipRec').onclick=()=>IPR?ipStop():ipStart();
+  $('#ipClr').onclick=()=>{if(IPR)ipStop();localStorage.removeItem(DK);renderIpSub()};
+  $('#ipCopy').onclick=()=>{const day=st.ip.day,s=$('#ipSes').value==='sang'?'sáng':'tối';
+    copyT(`Ngày ${day} – ${s}\nBài nộp từ LangLab · ${IPDIR[$('#ipDir').value]}\n\nBản gốc:\n${$('#ipSrc').value.trim()||'(như thầy đã giao)'}\n\nBản dịch nói (gõ lại đúng như mình đã nói, giữ chỗ ấp úng và tự sửa):\n${$('#ipTr').value.trim()}\n\nChấm xong thầy gửi kèm khối LANGLAB để mình dán vào app nhé.`)};
+}
+async function ipStart(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,ta=$('#ipTr'),btn=$('#ipRec');
+  const dir=$('#ipDir').value,r={on:true,t0:Date.now(),rec:null,mr:null,stream:null,chunks:[],base:ta.value.trim()?ta.value.trim()+' ':'',fin:''};IPR=r;
+  btn.classList.add('on');btn.textContent='■ Dừng';
+  r.tm=setInterval(()=>{const s=Math.floor((Date.now()-r.t0)/1000);const el=$('#ipTime');if(el)el.textContent=Math.floor(s/60)+':'+pad(s%60)},500);
+  try{r.stream=await navigator.mediaDevices.getUserMedia({audio:true});if(IPR!==r){r.stream.getTracks().forEach(t=>t.stop());return}
+    if(window.MediaRecorder){r.mr=new MediaRecorder(r.stream);r.mr.ondataavailable=e=>{if(e.data.size)r.chunks.push(e.data)};
+      r.mr.onstop=()=>{const a=$('#ipAud');if(a&&r.chunks.length){a.src=URL.createObjectURL(new Blob(r.chunks,{type:r.mr.mimeType||'audio/webm'}));a.style.display='block'}};r.mr.start()}}
+  catch(e){toast('Chưa bật được micro để thu âm. Kiểm tra quyền micro của trình duyệt.')}
+  if(SR){
+    const go=()=>{if(IPR!==r||!r.on)return;const rec=new SR();r.rec=rec;rec.lang=dir==='ve'?'en-US':'vi-VN';rec.continuous=true;rec.interimResults=true;
+      rec.onresult=e=>{let part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)r.fin+=x[0].transcript.trim()+' ';else part+=x[0].transcript}
+        const t=$('#ipTr');if(t){t.value=(r.base+r.fin+part).trim();ipDraftSave({tr:t.value});t.dispatchEvent(new Event('input'))}};
+      rec.onerror=e=>{if(e.error==='no-speech')return;r.on=false;const n=$('#ipNote');if(n)n.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Chưa được phép dùng micro để ghi chữ. Bạn vẫn thu âm được, rồi tự gõ lại.':'Máy tạm ngừng ghi chữ ('+e.error+'). Bản thu âm vẫn chạy; bấm Dừng rồi tự gõ phần còn thiếu.'};
+      rec.onend=()=>{if(IPR!==r||!r.on)return;const now=Date.now();r.rs=(r.rs||[]).filter(t=>now-t<10000);r.rs.push(now);if(r.rs.length>5){r.on=false;return}setTimeout(go,250)};
+      try{rec.start()}catch(e){}};
+    go();
+  }
+}
+function ipStop(){
+  const r=IPR;if(!r)return;IPR=null;r.on=false;clearInterval(r.tm);
+  try{r.rec&&r.rec.stop()}catch(e){}try{r.mr&&r.mr.state!=='inactive'&&r.mr.stop()}catch(e){}
+  setTimeout(()=>{try{r.stream&&r.stream.getTracks().forEach(t=>t.stop())}catch(e){}},300);
+  const b=$('#ipRec');if(b){b.classList.remove('on');b.textContent='🎙 Ghi âm lại (nối tiếp)'}
+}
+
+/* Phiếu điểm của thầy: một hoặc nhiều khối  LANGLAB {...}  */
+function ipBlocks(txt){
+  const out=[];let i=0;
+  while((i=txt.indexOf('LANGLAB',i))>=0){
+    let a=txt.indexOf('{',i);if(a<0)break;let dep=0,str=false,esc2=false,b=-1;
+    for(let j=a;j<txt.length;j++){const ch=txt[j];if(str){if(esc2)esc2=false;else if(ch==='\\')esc2=true;else if(ch==='"')str=false;continue}
+      if(ch==='"')str=true;else if(ch==='{')dep++;else if(ch==='}'){dep--;if(!dep){b=j;break}}}
+    if(b<0)break;try{out.push(JSON.parse(txt.slice(a,b+1)))}catch(e){}i=b+1;
+  }
+  return out;
+}
+function ipSave(o){
+  const A=x=>Array.isArray(x)?x.filter(v=>v&&typeof v==='object'):[],S=(x,n)=>String(x??'').slice(0,n);
+  const sc=parseFloat(String(o.score??''));if(!isFinite(sc))return null;
+  const sv=String(o.ses||'').toLowerCase().normalize('NFC'),ses=/toi|tối|even|night|pm/.test(sv)?'toi':'sang',part=S(o.part||'1',8).replace(/[|]/g,'')||'1';
+  const day=Math.max(1,Math.min(30,Math.round(parseFloat(o.day))||st.ip.day));
+  const score=Math.max(0,Math.min(100,Math.round(sc))),c=o.crit&&typeof o.crit==='object'?o.crit:{};
+  const id=`${day}-${ses}-${part}`,isNew=!st.ip.log[id];
+  st.ip.log[id]={day,ses,part,title:S(o.title,120),dir:IPDIR[o.dir]?o.dir:'',score,crit:{acc:parseFloat(c.acc)||0,comp:parseFloat(c.comp)||0,lang:parseFloat(c.lang)||0,pres:parseFloat(c.pres)||0},boss:!!o.boss,fail:!!o.fail,date:today(),at:Date.now()};
+  let nx=0,nt=0;
+  A(o.errors).forEach((e,i)=>{if(!e.said||!e.fix)return;const k=`d${id}-${i}`;if(st.ip.x[k])return;
+    st.ip.x[k]={said:S(e.said,240),problem:S(e.problem,240),fix:S(e.fix,240),type:IPET.includes(e.type)?e.type:'Khác',day,date:today()};st.srs['ip|x|'+k]={b:0,due:addD(today(),1)};nx++});
+  A(o.terms).forEach(t=>{if(!t.en||!t.vi)return;const k=ikey(t.en);if(!IPT[k]&&!st.ip.t[k])st.ip.t[k]={en:S(t.en,90),vi:S(t.vi,120),note:S(t.note,200)};
+    ['e','v'].forEach(tp=>{if(!st.srs['ip|'+tp+'|'+k]){st.srs['ip|'+tp+'|'+k]={b:0,due:addD(today(),1)};if(tp==='e')nt++}})});
+  const nd=ses==='toi'?Math.min(30,day+1):day;if(nd>st.ip.day){st.ip.day=nd;st.ip.dt=Date.now()}
+  return {id,isNew,score,nx,nt,boss:!!o.boss,win:score>=75&&!o.fail};
+}
+function renderIpScore(){
+  $('#ipScore').innerHTML=`<p class="muted" style="margin-top:0">Chấm xong, thầy gửi một khối bắt đầu bằng <b>LANGLAB</b>. Dán cả tin nhắn của thầy vào đây: app lưu điểm, cộng XP, và biến lỗi thành thẻ ôn.</p>
+    <textarea id="ipPaste" placeholder="Dán phiếu điểm của thầy (có LANGLAB {...})"></textarea><div class="row"><button class="pri" id="ipSaveB">Lưu điểm</button></div><div id="ipRes"></div>`;
+  $('#ipSaveB').onclick=()=>{
+    const bs=ipBlocks($('#ipPaste').value);
+    if(!bs.length){toast('Không tìm thấy khối LANGLAB {...}. Nhờ thầy gửi lại khối đó nhé.');return}
+    const lvb=ipLv(ipXP()),rs=bs.map(ipSave).filter(Boolean);save();
+    if(!rs.length){toast('Khối LANGLAB thiếu điểm (score). Nhờ thầy gửi lại nhé.');return}
+    const first=mark('ip',15);if(first){earn(8)}
+    const lva=ipLv(ipXP());
+    const resH=`<div class="tgt">${rs.map(r=>`<div><b>${esc(r.id)}</b>: ${r.score}/100${r.isNew?'':' (cập nhật điểm bài đã lưu)'}${r.boss?(r.win?' · <b style="color:var(--leaf)">Thắng trận boss! Mở chương sau.</b>':' · Chưa thắng trận boss (cần từ 75 điểm và không vi phạm đạo đức nghề)'):''} · ${r.nx} lỗi, ${r.nt} thuật ngữ mới thành thẻ ôn</div>`).join('')}${first?`<div>+8 🐟 cho ${esc(st.pet.name)}</div>`:''}</div>`;
+    if(lva>lvb){$('#mI').innerHTML='<div style="font-size:64px">'+IPLV[lva][2]+'</div>';$('#mT').textContent='Lên cấp: '+IPLV[lva][1];$('#mB').textContent='Khu vườn XP vừa lớn thêm. Tự thưởng cho mình món quà bạn đã hứa nhé!';$('#modal').classList.add('on')}
+    renderInterp();renderToday();$('#ipRes').innerHTML=resH;$('#ipRes').scrollIntoView({block:'center'});
+  };
+}
+function renderIpLog(){
+  const rows=Object.entries(st.ip.log).sort((a,b)=>a[1].day-b[1].day||(a[1].ses>b[1].ses?-1:1)||a[0].localeCompare(b[0]));
+  $('#ipLog').innerHTML=rows.length?`<div class="card" style="overflow-x:auto"><table class="iplog"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th><th>CX/40 · ĐĐ/25 · NN/20 · TB/15</th></tr>${rows.map(([id,o])=>`<tr><td>${o.day} ${o.ses==='toi'?'tối':'sáng'}${o.part&&o.part!=='1'?' · '+esc(o.part):''}</td><td>${esc(o.title||IPDIR[o.dir]||'')}${o.boss?(o.score>=75&&!o.fail?' 🏆':' ⚔'):''}</td><td><b>${o.score}</b></td><td>${o.crit.acc} · ${o.crit.comp} · ${o.crit.lang} · ${o.crit.pres}</td></tr>`).join('')}</table></div>`:'<p class="muted">Chưa có điểm nào.</p>';
+  const xs=Object.values(st.ip.x);
+  if(!xs.length){$('#ipErr').innerHTML='<p class="muted">Chưa có lỗi nào được lưu.</p>';return}
+  const by={};xs.forEach(x=>{(by[x.type]=by[x.type]||[]).push(x)});
+  const rs=Object.entries(by).sort((a,b)=>b[1].length-a[1].length),max=rs[0][1].length;
+  $('#ipErr').innerHTML=`<div class="card"><p class="muted" style="margin-top:0">${xs.length} lỗi đã thành thẻ "sửa lỗi". Loại lỗi lặp nhiều nhất là thứ cần luyện trước.</p>
+    ${rs.map(([t,a])=>`<div class="etype"><span>${esc(t)}</span><div class="bar"><i style="width:${a.length/max*100}%;background:#F0883A"></i></div><span>${a.length}</span></div>`).join('')}
+    <h3 style="margin-top:14px">3 lỗi lặp lại nhiều nhất</h3>
+    ${rs.slice(0,3).map(([t,a])=>`<div class="enp" style="border-color:#F0883A;background:#FAECE7"><b>${esc(t)}</b> · ${a.length} lần${a.slice(-2).map(x=>`<div><s>${esc(x.said)}</s> → <b style="color:#2f8f6b">${esc(x.fix)}</b></div>`).join('')}</div>`).join('')}</div>`;
+}
+
+/* Bắt số liệu: nghe (Anh) hoặc đọc lướt (Việt), dịch, máy kiểm tra số và từ chỉ mức độ */
+// Số: dấu phân cách theo sau đúng 3 chữ số là hàng nghìn (bỏ đi); còn lại là dấu thập phân (đổi thành ".").
+function nk(s){
+  s=String(s||'').toLowerCase().normalize('NFC').replace(/tỉ/g,'tỷ').replace(/ngàn/g,'nghìn');
+  let p;do{p=s;s=s.replace(/(\d)[.,](\d{3})(?![\d])/g,'$1$2')}while(s!==p);
+  s=s.replace(/(\d),(\d)/g,'$1.$2');
+  return s.replace(/[\s,\-–'’]/g,'').replace(/\.(?!\d)/g,'').replace(/(^|[^\d])\./g,'$1');
+}
+function nhas(v,k){k=nk(k);const e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp((/^\d/.test(k)?'(?<![\\d.])':'')+e+(/\d$/.test(k)?'(?![\\d]|\\.\\d)':'')).test(v)}
+function numGame(box){
+  const ov=OV,items=shuffle(IP.numbers.slice()).slice(0,8);let i=0,good=0,tmr=null;
+  const draw=()=>{
+    clearInterval(tmr);if(!alive(ov))return;
+    if(i>=items.length){const want=good>=7?3:good>=5?2:good>=3?1:0,got=gfish(want);
+      box.innerHTML=`<div class="card flash"><div style="font-size:44px">🔢</div><div class="big2">Bắt được ${good}/${items.length} câu</div><p>${good>=7?'Số liệu chắc tay!':'Những câu sai: số đã nghe đúng chưa, và có giữ được "hơn / khoảng / gần" không?'}</p><p><b>${got?`+${got} 🐟 cho ${esc(st.pet.name)}`:want?'Hôm nay đã nhận đủ cá từ trò chơi.':''}</b></p></div><div class="row" style="justify-content:center"><button class="pri" id="nAg">Chơi lại</button><button class="ghost" id="nBk">Đóng</button></div>`;
+      $('#nAg').onclick=()=>numGame(box);$('#nBk').onclick=()=>closeOverlay();return}
+    const it=items[i],en=it.from==='en',sec=Math.max(5,Math.round(it.src.split(/\s+/).length*.6));
+    box.innerHTML=`<span class="steptag">Bắt số liệu · ${i+1}/${items.length} · ${en?'Anh → Việt (nghe)':'Việt → Anh (đọc lướt)'}</span>
+      <h2>${en?'Nghe một lần, ghi chú số, rồi dịch sang tiếng Việt':`Đọc lướt ${sec} giây, chữ sẽ ẩn. Rồi dịch sang tiếng Anh`}</h2>
+      <div class="ipsrc ${en?'hid':''}" id="nSrc">${esc(it.src)}</div><p class="muted" id="nCnt"></p>
+      ${en?'<div class="row"><button class="ghost" id="nRe">Nghe lại (chỉ 1 lần)</button></div>':''}
+      <textarea id="nIn" placeholder="${en?'Gõ bản dịch tiếng Việt':'Type your English translation'}"></textarea>
+      <div class="row"><button class="pri" id="nCk">Kiểm tra</button></div><div id="nOut"></div>`;
+    if(en){say(it.src,'en');let used=false;$('#nRe').onclick=()=>{if(used)return;used=true;$('#nRe').disabled=true;say(it.src,'en')}}
+    else{let s=sec;const t=tmr=setInterval(()=>{if(!alive(ov)||!$('#nCnt')){clearInterval(t);return}$('#nCnt').textContent=`Còn ${s} giây`;if(s--<=0){clearInterval(t);$('#nSrc').classList.add('hid');$('#nCnt').textContent='Chữ đã ẩn. Dịch theo ghi chú của bạn.'}},1000)}
+    $('#nCk').onclick=()=>{
+      const v=nk($('#nIn').value);if(!v){toast('Bạn chưa dịch gì');return}clearInterval(tmr);
+      const miss=it.keys.filter(alts=>!alts.some(k=>nhas(v,k)));const ok=!miss.length;if(ok)good++;
+      $('#nSrc').classList.remove('hid');$('#nCk').remove();
+      $('#nOut').innerHTML=`<div class="enp" style="${ok?'':'border-color:var(--pink);background:#fff7f8'}"><b>${ok?'Chuẩn! Số và mức độ đều đúng.':'Còn thiếu hoặc sai: '+miss.map(a=>esc(a[0])).join(', ')}</b><div>Gợi ý: ${esc(it.ans)}</div>${it.tip?`<div class="muted">${esc(it.tip)}</div>`:''}</div><div class="row" style="justify-content:flex-end"><button class="pri" id="nNx">${i+1<items.length?'Câu tiếp →':'Xem kết quả'}</button></div>`;
+      $('#nNx').onclick=()=>{stopAudio();i++;draw()};
+    };
+  };
+  draw();
+}
+/* Tình huống nghề: chọn cách xử lý, xem nguyên tắc */
+function ethGame(box){
+  const ov=OV,all=IP.ethics.map((x,k)=>({...x,k})),fresh=all.filter(x=>!st.ip.eth[x.k]);
+  const items=shuffle(fresh.length>=4?fresh:all).slice(0,4);let i=0,good=0;
+  const draw=()=>{
+    if(!alive(ov))return;
+    if(i>=items.length){const want=good>=4?2:good>=2?1:0,got=gfish(want);
+      box.innerHTML=`<div class="card flash"><div style="font-size:44px">🧭</div><div class="big2">Xử lý đúng ${good}/${items.length} tình huống</div><p class="muted">Đã xem ${Object.keys(st.ip.eth).length}/${all.length} tình huống. Sáng thứ Ba, thầy phân tích sâu thêm một tình huống khó.</p><p><b>${got?`+${got} 🐟 cho ${esc(st.pet.name)}`:''}</b></p></div><div class="row" style="justify-content:center"><button class="pri" id="eAg">Chơi tiếp</button><button class="ghost" id="eBk">Đóng</button></div>`;
+      $('#eAg').onclick=()=>ethGame(box);$('#eBk').onclick=()=>closeOverlay();return}
+    const it=items[i],opts=shuffle(it.opts.slice());
+    box.innerHTML=`<span class="steptag">Tình huống nghề · ${i+1}/${items.length} · ${esc(it.who)}</span><h2 style="line-height:1.4">${esc(it.s)}</h2><p class="muted">Bạn làm gì?</p>
+      ${opts.map((o,j)=>`<button class="ghost ipopt" data-j="${j}">${esc(o.t)}</button>`).join('')}<div id="eOut"></div>`;
+    box.querySelectorAll('.ipopt').forEach(b=>b.onclick=()=>{
+      const o=opts[+b.dataset.j];if(o.ok)good++;st.ip.eth[it.k]=1;save();
+      box.querySelectorAll('.ipopt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.j].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');
+      $('#eOut').innerHTML=`<div class="enp"><b>${o.ok?'Chuẩn nghề!':'Chưa ổn.'}</b> ${esc(it.why)}<div class="muted">Nguyên tắc: ${esc(it.p)}</div></div><div class="row" style="justify-content:flex-end"><button class="pri" id="eNx">${i+1<items.length?'Tình huống tiếp →':'Xem kết quả'}</button></div>`;
+      $('#eNx').onclick=()=>{i++;draw()};
+    });
+  };
+  draw();
+}
+
 /* ---------- điều hướng ---------- */
-const VIEWS=['today','review','writing','studio','caidat'];
+const VIEWS=['today','review','writing','interp','studio','caidat'];
 function route(){
   const h=(location.hash||'#today').slice(1);const v=VIEWS.includes(h)?h:'today';
   VT++;stopAudio();
@@ -1644,13 +1935,17 @@ function route(){
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   if(v==='review')renderReview();
+  if(v==='interp')renderInterp();else if(IPR)ipStop();
 }
+addEventListener('pagehide',()=>{if(IPR)ipStop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&IPR)ipStop()});
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function renderAll(){renderToday();renderWriting();renderStudio();head()}
 
 /* ---------- khởi động ---------- */
+setTimeout(()=>loadIP(),0);
 fetch('lessons.json').then(r=>r.json()).then(d=>{
-  L=d;refill();backfillW();renderAll();route();loadBank();
+  L=d;refill();backfillW();renderAll();route();loadBank();if(IP){renderToday();if($('#review').classList.contains('on'))renderReview()}
 }).catch(()=>{$('#title').textContent='Không tải được bài học. Thử tải lại trang.'});
 
 (async()=>{
@@ -1672,7 +1967,7 @@ async function attach(r,col){
   const snap=await ref.get();clearTimeout(timer);
   if(snap.exists)st=merge(st,snap.data());
   clean();ready=true;$('#sync').textContent='Đã đồng bộ điện thoại ↔ máy tính';
-  refill();if(L.length)backfillW();if(L.length)renderAll();
+  refill();if(L.length)backfillW();if(IP)ipSeed();if(L.length)renderAll();if(IP&&$('#interp').classList.contains('on'))renderInterp();
   dirty=true;flush();loadBank();
 }
 function standalone(){

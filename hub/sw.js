@@ -1,8 +1,8 @@
 // Cho phép mở LangLab khi mất mạng.
 // Trang và bài học: lấy bản mới nhất khi có mạng, mất mạng thì dùng bản đã lưu.
 // Âm thanh: lưu lại sau lần nghe đầu tiên.
-const C = 'langlab-v3';
-const CORE = ['./', 'index.html', 'lessons.json', 'audio/manifest.json', 'fb.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png'];
+const C = 'langlab-v4';
+const CORE = ['./', 'index.html', 'lessons.json', 'interp.json', 'audio/manifest.json', 'fb.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
